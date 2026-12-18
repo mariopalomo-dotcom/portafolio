@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mario A. Palomo D. — Portafolio</title>
+  <title>Mario A. Palomo D. — CHERRY FILMS MX · HEYBETOONZ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #f5efe6;
       --cream-card: #fbf8f3;
       --burgundy: #4a1525;
+      --burgundy-dark: #2c0b15;
       --burgundy-soft: #6f243b;
       --ink: #241016;
       --muted: #6b585e;
@@ -19,6 +20,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--cream);
@@ -27,62 +29,254 @@
       line-height: 1.6;
     }
 
-    header {
-      max-width: 1080px;
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem 2rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Navegación */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 239, 230, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1.5rem;
-      align-items: flex-end;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      flex-wrap: wrap;
     }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--burgundy-soft);
-      margin-bottom: 0.5rem;
-    }
-
-    h1 {
+    .brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-size: 1.35rem;
       font-weight: 600;
-      line-height: 1.05;
+      color: var(--burgundy);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover { color: var(--burgundy); }
+
+    .btn {
+      display: inline-block;
+      background: var(--burgundy);
+      color: var(--cream);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid var(--burgundy);
+      cursor: pointer;
+    }
+
+    .btn.ghost {
+      background: transparent;
       color: var(--burgundy);
     }
 
-    .bio {
-      max-width: 440px;
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy-soft);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--burgundy);
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      max-width: 16ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      max-width: 58ch;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 1.02rem;
+      margin-bottom: 1.75rem;
     }
 
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* Cinta de colaboraciones (1 sola pasada limpia) */
+    .marquee {
+      border-bottom: 1px solid var(--line);
+      background: var(--cream-card);
+      overflow: hidden;
+      padding: 1rem 0;
     }
 
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      white-space: nowrap;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy-soft);
+      font-weight: 600;
+      padding: 0 1.5rem;
+      overflow-x: auto;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+    /* Sobre mí + métricas */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--cream-card);
+      color: var(--burgundy);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      padding: 1.25rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      color: var(--burgundy);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Cronología */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .milestone {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      padding: 1.35rem;
+    }
+
+    .year {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--burgundy-soft);
+      margin-bottom: 0.4rem;
+    }
+
+    .milestone h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .milestone p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Disciplinas numeradas (estilo InkkStudio) */
+    .disciplines {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .disc-card {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .disc-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--burgundy-soft);
+      letter-spacing: 0.12em;
+    }
+
+    .disc-card h3 { font-size: 1.65rem; }
+    .disc-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Proyectos filtrables */
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
     }
 
     .filter-btn {
       background: transparent;
       border: 1px solid var(--line);
       color: var(--burgundy);
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.95rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
     .filter-btn.active,
@@ -108,8 +302,7 @@
 
     .media {
       aspect-ratio: 16 / 10;
-      background: var(--burgundy);
-      position: relative;
+      background: var(--burgundy-dark);
       overflow: hidden;
     }
 
@@ -121,109 +314,330 @@
       display: block;
     }
 
-    .card-body {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
+    .card-body { padding: 1.25rem; }
     .tag {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--burgundy-soft);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      color: var(--burgundy);
-      font-weight: 600;
+    .card h3 { font-size: 1.7rem; margin: 0.25rem 0; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Reseñas + Tarjeta volteable */
+    .reviews-card-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
     }
 
-    .card p {
-      font-size: 0.9rem;
+    .quotes { display: grid; gap: 1rem; }
+
+    blockquote {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--burgundy);
+      padding: 1.15rem 1.35rem;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    blockquote footer {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
-    footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 3.5rem;
-      border-top: 1px solid var(--line);
+    .flip-wrap { perspective: 1000px; }
+
+    .flip-card {
+      width: 100%;
+      aspect-ratio: 1.65 / 1;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s ease;
+      cursor: pointer;
+    }
+
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 1.6rem;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
+      border: 1px solid rgba(245, 239, 230, 0.22);
+    }
+
+    .face.front {
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy-soft));
+      color: var(--cream);
+    }
+
+    .face.back {
+      background: var(--cream-card);
+      color: var(--burgundy);
+      border-color: var(--line);
+      transform: rotateY(180deg);
+    }
+
+    .flip-hint {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      padding: 2.5rem 0 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 1rem;
       font-size: 0.88rem;
       color: var(--muted);
     }
 
-    a { color: var(--burgundy); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    @media (max-width: 820px) {
+      .about-grid,
+      .reviews-card-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <p class="eyebrow">CHERRY FILMS MX · HEYBETOONZ</p>
-      <h1>Mario A. Palomo D.</h1>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio">CHERRY FILMS MX</a>
+      <div class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#disciplinas">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#tarjeta">Tarjeta</a>
+      </div>
+      <a class="btn" href="#contacto">Contacto</a>
     </div>
-    <p class="bio">
-      Dirección audiovisual, animación 2D/3D, rigging y narrativa visual. Selección de piezas, pilotos y reels.
-    </p>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="wrap">
+      <p class="eyebrow">2026 · Dirección Audiovisual · Animación 2D/3D · Rigging</p>
+      <h1>Narrativa visual con carácter editorial.</h1>
+      <p class="hero-sub">
+        Soy <strong>Mario A. Palomo D.</strong>, productor y director detrás de <strong>CHERRY FILMS MX</strong> y <strong>HEYBETOONZ</strong> en San Luis Potosí. Desarrollo piezas documentales, pilotos animados, rigging en Harmony y carpetas de producción.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="#tarjeta">Tarjeta interactiva</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="filters" role="tablist" aria-label="Filtrar proyectos">
-      <button class="filter-btn active" data-filter="all">Todo</button>
-      <button class="filter-btn" data-filter="cherry">CHERRY FILMS MX</button>
-      <button class="filter-btn" data-filter="animacion">Animación &amp; Rig</button>
-      <button class="filter-btn" data-filter="editorial">Editorial &amp; Arte</button>
+  <div class="marquee" aria-label="Marcas y espacios">
+    <div class="marquee-track">
+      <span>CHERRY FILMS MX</span>
+      <span>HEYBETOONZ</span>
+      <span>CEART SLP</span>
+      <span>FRAME 2026</span>
+      <span>UTMSLP</span>
+      <span>FUNDACIÓN ELIC</span>
+      <span>CANACINE SLP</span>
     </div>
+  </div>
 
-    <section class="grid" id="projects-grid">
-      <article class="card" data-category="cherry">
-        <div class="media">
-          <!-- Reemplaza poster y src con tu MP4 ligero o captura -->
-          <video controls preload="metadata" poster="assets/frame-doc.jpg">
-            <source src="assets/frame-doc.mp4" type="video/mp4" />
-          </video>
+  <section id="sobre-mi">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">Sobre mí</p>
+        <h2>Dirección, animación y sistema visual.</h2>
+        <p style="color: var(--muted); margin-top: 0.75rem;">
+          Trabajo entre dirección de producción, arte y pipeline técnico para que cada proyecto mantenga coherencia desde el guion hasta la entrega final.
+        </p>
+        <div class="tools">
+          <span class="chip">Toon Boom Harmony</span>
+          <span class="chip">Autodesk Maya</span>
+          <span class="chip">ZBrush</span>
+          <span class="chip">Premiere</span>
+          <span class="chip">Photoshop</span>
+          <span class="chip">Clip Studio Paint</span>
         </div>
-        <div class="card-body">
-          <span class="tag">CHERRY FILMS MX · Documental</span>
-          <h2>FRAME 2026</h2>
-          <p>Producción y dirección documental en CEART San Luis Potosí.</p>
-        </div>
-      </article>
+      </div>
 
-      <article class="card" data-category="animacion">
-        <div class="media">
-          <img src="assets/aetheris.jpg" alt="The World of Aetheris" />
-        </div>
-        <div class="card-body">
-          <span class="tag">Animación &amp; Rig · Piloto</span>
-          <h2>The World of Aetheris</h2>
-          <p>Desarrollo visual, personajes y producción general de serie animada.</p>
-        </div>
-      </article>
+      <div class="stats">
+        <div class="stat"><strong>2020</strong><span>Freelance visual y 3D</span></div>
+        <div class="stat"><strong>2022–23</strong><span>Dirección de animación</span></div>
+        <div class="stat"><strong>SAS</strong><span>CHERRY FILMS MX</span></div>
+        <div class="stat"><strong>2026</strong><span>FRAME &amp; entregas</span></div>
+      </div>
+    </div>
+  </section>
 
-      <article class="card" data-category="editorial">
-        <div class="media">
-          <img src="assets/colors.jpg" alt="Colors — Dossier" />
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Trayectoria</p>
+          <h2>Hitos recientes</h2>
         </div>
-        <div class="card-body">
-          <span class="tag">Editorial &amp; Arte · Guion</span>
-          <h2>Colors</h2>
-          <p>Largometraje dramático, beat sheet y carpeta de producción.</p>
-        </div>
-      </article>
-    </section>
-  </main>
+      </div>
+      <div class="timeline">
+        <article class="milestone">
+          <p class="year">2022 – 2023</p>
+          <h3>Los Electrónicos</h3>
+          <p>Dirección de producción animada para piloto de TV y web en San Luis Potosí.</p>
+        </article>
+        <article class="milestone">
+          <p class="year">2026</p>
+          <h3>Aetheris &amp; Colors</h3>
+          <p>Desarrollo de serie animada y carpeta/beat sheet de largometraje dramático.</p>
+        </article>
+        <article class="milestone">
+          <p class="year">NOV 2026</p>
+          <h3>FRAME 2026 &amp; ELIC</h3>
+          <p>Producción y dirección documental en CEART SLP y entrega audiovisual.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <footer>
+  <section id="disciplinas">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Servicios</p>
+          <h2>Disciplinas &amp; enfoque</h2>
+        </div>
+      </div>
+      <div class="disciplines">
+        <article class="disc-card">
+          <span class="disc-num">01</span>
+          <h3>Dirección</h3>
+          <p>Documentales, cobertura de festivales, identidad de estudio y narrativa.</p>
+        </article>
+        <article class="disc-card">
+          <span class="disc-num">02</span>
+          <h3>Rigging 2D</h3>
+          <p>Sistemas nodales, cut-out y personajes listos para producción.</p>
+        </article>
+        <article class="disc-card">
+          <span class="disc-num">03</span>
+          <h3>3D &amp; Lookdev</h3>
+          <p>Modelado, topología limpia, AOVs y piezas promocionales.</p>
+        </article>
+        <article class="disc-card">
+          <span class="disc-num">04</span>
+          <h3>Web &amp; Dossiers</h3>
+          <p>Bibles de producción, presentaciones y sitios estáticos ligeros.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Selección</p>
+          <h2>Proyectos</h2>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todo</button>
+          <button class="filter-btn" data-filter="cherry">CHERRY FILMS MX</button>
+          <button class="filter-btn" data-filter="animacion">Animación &amp; Rig</button>
+          <button class="filter-btn" data-filter="editorial">Editorial</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-category="cherry">
+          <div class="media">
+            <video controls preload="metadata" poster="assets/frame-doc.jpg">
+              <source src="assets/frame-doc.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="card-body">
+            <span class="tag">Documental</span>
+            <h3>FRAME 2026</h3>
+            <p>Producción y dirección en CEART San Luis Potosí.</p>
+          </div>
+        </article>
+
+        <article class="card" data-category="animacion">
+          <div class="media">
+            <img src="assets/aetheris.jpg" alt="The World of Aetheris" />
+          </div>
+          <div class="card-body">
+            <span class="tag">Piloto Animado</span>
+            <h3>The World of Aetheris</h3>
+            <p>Lore, diseño de personajes y producción general.</p>
+          </div>
+        </article>
+
+        <article class="card" data-category="editorial">
+          <div class="media">
+            <img src="assets/colors.jpg" alt="Colors" />
+          </div>
+          <div class="card-body">
+            <span class="tag">Guion &amp; Dossier</span>
+            <h3>Colors</h3>
+            <p>Largometraje dramático y carpeta de producción.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarjeta">
+    <div class="wrap reviews-card-grid">
+      <div>
+        <p class="eyebrow">Reseñas &amp; notas</p>
+        <h2>Espacio para créditos reales</h2>
+        <div class="quotes" style="margin-top: 1.25rem;">
+          <blockquote>
+            “Espacio reservado para citas verificadas de colegas, productores o clientes de tus entregas.”
+            <footer>— Agrega aquí nombres y cargos reales</footer>
+          </blockquote>
+          <blockquote>
+            “Enlace directo a tu reel o dossier completo cuando quieras compartirlo en pitch.”
+            <footer>— CHERRY FILMS MX</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div>
+        <div class="flip-wrap">
+          <div class="flip-card" id="bizCard" tabindex="0" role="button" aria-label="Girar tarjeta de presentación">
+            <div class="face front">
+              <span style="font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;">CHERRY FILMS MX</span>
+              <div>
+                <h3 style="color: var(--cream); font-size: 2rem;">Mario A. Palomo D.</h3>
+                <p style="font-size: 0.88rem; opacity: 0.88;">Productor · Director · Animación 2D/3D</p>
+              </div>
+              <span style="font-size: 0.8rem; opacity: 0.8;">HEYBETOONZ · SLP</span>
+            </div>
+            <div class="face back">
+              <span style="font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase;">Contacto directo</span>
+              <div>
+                <p style="font-weight: 600;">@hey._.betoonz</p>
+                <p style="font-size: 0.88rem; color: var(--muted);">mariopalomo-dotcom.github.io/portafolio/</p>
+              </div>
+              <span style="font-size: 0.78rem; color: var(--muted);">Toca para volver</span>
+            </div>
+          </div>
+        </div>
+        <p class="flip-hint">Haz clic en la tarjeta para girarla</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer wrap" id="contacto">
     <span>© 2026 CHERRY FILMS MX</span>
     <span>
       <a href="https://www.instagram.com/hey._.betoonz/" target="_blank" rel="noopener">Instagram</a> ·
@@ -232,20 +646,30 @@
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.card');
 
-    buttons.forEach((btn) => {
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
+        filterButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const filter = btn.dataset.filter;
 
-        cards.forEach((card) => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.style.display = match ? 'flex' : 'none';
+        projectCards.forEach((card) => {
+          const visible = filter === 'all' || card.dataset.category === filter;
+          card.style.display = visible ? 'flex' : 'none';
         });
       });
+    });
+
+    const bizCard = document.getElementById('bizCard');
+    const toggleFlip = () => bizCard.classList.toggle('is-flipped');
+    bizCard.addEventListener('click', toggleFlip);
+    bizCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
     });
   </script>
 </body>
