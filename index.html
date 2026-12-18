@@ -82,7 +82,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 0.85rem 0;
+      padding: 0.75rem 0;
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
@@ -94,8 +94,8 @@
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       letter-spacing: 0.04em;
-      font-size: 1rem;
-      opacity: 0.75;
+      font-size: 0.98rem;
+      opacity: 0.85;
       white-space: nowrap;
       flex-shrink: 0;
       transition: opacity 0.2s ease;
@@ -107,7 +107,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.95rem;
+      gap: 1.05rem;
       font-size: 0.86rem;
       color: var(--muted);
       flex-wrap: nowrap;
@@ -135,7 +135,7 @@
     .nav-links a:not(.btn):hover::after { width: 100%; }
 
     .nav-links .btn {
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 1.05rem;
       font-size: 0.82rem;
       white-space: nowrap;
       flex-shrink: 0;
@@ -148,8 +148,8 @@
       background: var(--accent);
       color: #0c0c0d;
       font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.72rem 1.3rem;
+      font-size: 0.86rem;
+      padding: 0.68rem 1.25rem;
       border-radius: 999px;
       border: 1px solid var(--accent);
       cursor: pointer;
@@ -172,10 +172,10 @@
       box-shadow: none;
     }
 
-    /* Hero más amplio para que la primera vista respire completa */
+    /* Primera vista exacta: Hero + Tira + Marquee al ras del viewport */
     .hero {
-      min-height: calc(100svh - 58px);
-      padding: 4.5rem 0 4rem;
+      min-height: calc(100svh - 102px);
+      padding: 2.2rem 0 2.2rem;
       border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
@@ -259,17 +259,17 @@
 
     .hero-top {
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 2.4rem;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2rem;
       align-items: center;
     }
 
     .hero-side {
       justify-self: end;
       display: grid;
-      gap: 1.1rem;
+      gap: 0.95rem;
       justify-items: end;
-      max-width: 310px;
+      max-width: 285px;
       width: 100%;
     }
 
@@ -278,9 +278,9 @@
       aspect-ratio: 1 / 1;
       background: var(--surface);
       border: 1px solid rgba(207, 216, 227, 0.26);
-      padding: 0.5rem;
+      padding: 0.45rem;
       display: grid;
-      gap: 0.5rem;
+      gap: 0.45rem;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
     }
 
@@ -295,21 +295,21 @@
       display: flex;
       justify-content: space-between;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.14em;
       color: var(--chrome);
       opacity: 0.82;
     }
 
     .hero-quote {
-      margin-top: 0.2rem;
-      max-width: 30ch;
+      margin-top: 0.15rem;
+      max-width: 28ch;
       text-align: right;
-      font-size: 0.92rem;
-      line-height: 1.55;
+      font-size: 0.86rem;
+      line-height: 1.5;
       color: var(--muted);
       border-right: 2px solid var(--accent);
-      padding-right: 0.95rem;
+      padding-right: 0.9rem;
       animation: floatQuote 5.5s ease-in-out infinite;
     }
 
@@ -325,13 +325,13 @@
       background: rgba(255, 92, 40, 0.14);
       border: 1px solid rgba(255, 92, 40, 0.5);
       color: var(--text);
-      padding: 0.38rem 0.9rem;
+      padding: 0.34rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.85rem;
     }
 
     .role-pill::before {
@@ -349,12 +349,12 @@
     }
 
     .kicker {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.75rem;
     }
 
     h1, h2, h3 {
@@ -366,27 +366,27 @@
     .hero h1 {
       font-family: 'Fredericka the Great', 'Syne', cursive;
       font-weight: 400;
-      font-size: clamp(3.1rem, 7.2vw, 5.6rem);
-      max-width: 16ch;
+      font-size: clamp(2.9rem, 5.8vw, 4.9rem);
+      max-width: 11ch;
       letter-spacing: 0.025em;
-      line-height: 1.06;
-      margin-bottom: 1.25rem;
+      line-height: 1.04;
+      margin-bottom: 1rem;
     }
 
     h1 .accent { color: var(--accent); }
 
     .hero-sub {
-      max-width: 64ch;
+      max-width: 58ch;
       color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 1.9rem;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
     }
 
     .hero-sub strong { color: var(--text); }
 
     .hero-actions {
       display: flex;
-      gap: 0.85rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
     }
 
@@ -420,31 +420,31 @@
     .grid-glow > * { position: relative; z-index: 1; }
 
     .direction-strip {
-      margin-top: 2.75rem;
+      margin-top: 2rem;
       background: rgba(21, 21, 24, 0.9);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 92, 40, 0.35);
       border-left: 4px solid var(--accent);
-      padding: 1.45rem 1.65rem;
+      padding: 1.25rem 1.5rem;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.35rem;
     }
 
     .direction-strip div strong {
       display: block;
       font-family: 'Syne', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1rem;
       color: var(--text);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.22rem;
     }
 
-    .direction-strip div span { font-size: 0.9rem; color: var(--muted); }
+    .direction-strip div span { font-size: 0.85rem; color: var(--muted); }
 
     .marquee {
       border-bottom: 1px solid var(--line);
       background: var(--surface);
-      padding: 0.95rem 0;
+      padding: 0.8rem 0;
       overflow: hidden;
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
       mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
@@ -456,7 +456,7 @@
       white-space: nowrap;
       width: max-content;
       padding-left: 1.5rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
