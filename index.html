@@ -627,7 +627,7 @@
       border: 1px solid rgba(255, 92, 40, 0.35);
       padding: 2rem;
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 1.5rem;
       align-items: start;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -641,14 +641,14 @@
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
 
-    .cherry-highlights { display: grid; gap: 0.9rem; }
+    .cherry-highlights { display: grid; gap: 0.85rem; }
 
     .highlight {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      padding: 1rem;
+      padding: 0.95rem 1rem;
       display: grid;
-      gap: 0.6rem;
+      gap: 0.35rem;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
@@ -658,28 +658,94 @@
     }
 
     .highlight strong { display: block; font-size: 0.94rem; color: var(--text); }
-    .highlight span { font-size: 0.84rem; color: var(--muted); }
+    .highlight span { font-size: 0.83rem; color: var(--muted); }
 
-    .mini-preview {
-      width: 100%;
-      aspect-ratio: 16 / 10;
+    /* Miniatura compacta horizontal con modal */
+    .mini-preview-row {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 0.95rem;
+      align-items: center;
+    }
+
+    .mini-thumb {
+      position: relative;
+      width: 148px;
+      aspect-ratio: 16 / 9;
       background: #0c0c0d;
       border: 1px solid var(--line);
       overflow: hidden;
+      cursor: pointer;
+      padding: 0;
     }
 
-    .mini-preview iframe {
+    .mini-thumb iframe {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+      pointer-events: none;
+    }
+
+    .mini-thumb-btn {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 12, 13, 0.45);
+      color: var(--text);
+      border: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-thumb:hover .mini-thumb-btn {
+      background: rgba(255, 92, 40, 0.85);
+      color: #0c0c0d;
+    }
+
+    .mini-meta {
+      display: grid;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .mini-open-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 92, 40, 0.55);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.24rem 0.7rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-open-btn:hover {
+      background: var(--accent);
+      color: #0c0c0d;
     }
 
     .highlight-link {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--accent-2);
       text-decoration: underline;
-      justify-self: start;
     }
 
     .aetheris-box {
@@ -882,6 +948,74 @@
       text-transform: uppercase;
     }
 
+    /* Modal reproductor ampliado */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .video-modal.is-open { display: flex; }
+
+    .video-modal-box {
+      width: min(940px, 100%);
+      background: var(--surface);
+      border: 1px solid rgba(255, 92, 40, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .video-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .video-modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .video-modal-close {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .video-modal-close:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .video-modal-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-modal-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     /* Cover Letter + Tarjeta volteable */
     .letter-grid {
       display: grid;
@@ -987,6 +1121,8 @@
 
     @media (max-width: 600px) {
       .direction-strip { grid-template-columns: 1fr; }
+      .mini-preview-row { grid-template-columns: 1fr; }
+      .mini-thumb { width: 100%; max-width: 240px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1208,31 +1344,43 @@
 
         <div class="cherry-highlights">
           <div class="highlight grid-glow">
-            <strong>Mini corto FRAME 2026 (Sello CHERRY FILMS MX)</strong>
-            <span>1 de los 4 mini cortos realizados para el evento.</span>
-            <div class="mini-preview">
-              <iframe
-                src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
-                title="Preview Mini corto FRAME 2026 — CHERRY FILMS MX"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                allowfullscreen
-                loading="lazy"></iframe>
+            <div class="mini-preview-row">
+              <div class="mini-thumb" data-vimeo-id="1256567103" data-vimeo-title="Mini corto FRAME 2026 — CHERRY FILMS MX">
+                <iframe
+                  src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                  title="Mini preview FRAME 2026"
+                  loading="lazy"></iframe>
+                <button type="button" class="mini-thumb-btn">▶ Ampliar</button>
+              </div>
+              <div class="mini-meta">
+                <strong>Mini corto FRAME 2026 (Sello CHERRY FILMS MX)</strong>
+                <span>1 de los 4 mini cortos realizados para el evento.</span>
+                <div class="mini-actions">
+                  <button type="button" class="mini-open-btn" data-vimeo-id="1256567103" data-vimeo-title="Mini corto FRAME 2026 — CHERRY FILMS MX">Abrir reproductor</button>
+                  <a class="highlight-link" href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
             </div>
-            <a class="highlight-link" href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Abrir en Vimeo ↗</a>
           </div>
 
           <div class="highlight grid-glow">
-            <strong>Piloto Fundación ELIC · 2026</strong>
-            <span>Producción audiovisual y desarrollo narrativo.</span>
-            <div class="mini-preview">
-              <iframe
-                src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
-                title="Preview Piloto Fundación ELIC 2026 — CHERRY FILMS MX"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
-                allowfullscreen
-                loading="lazy"></iframe>
+            <div class="mini-preview-row">
+              <div class="mini-thumb" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC 2026 — CHERRY FILMS MX">
+                <iframe
+                  src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                  title="Mini preview Piloto Fundación ELIC 2026"
+                  loading="lazy"></iframe>
+                <button type="button" class="mini-thumb-btn">▶ Ampliar</button>
+              </div>
+              <div class="mini-meta">
+                <strong>Piloto Fundación ELIC · 2026</strong>
+                <span>Producción audiovisual y desarrollo narrativo.</span>
+                <div class="mini-actions">
+                  <button type="button" class="mini-open-btn" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC 2026 — CHERRY FILMS MX">Abrir reproductor</button>
+                  <a class="highlight-link" href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
+                </div>
+              </div>
             </div>
-            <a class="highlight-link" href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Abrir en Vimeo ↗</a>
           </div>
         </div>
       </div>
@@ -1435,6 +1583,19 @@
     </div>
   </section>
 
+  <!-- Modal reproductor ampliado -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="video-modal-box">
+      <div class="video-modal-top">
+        <strong class="video-modal-title" id="videoModalTitle">Reproductor</strong>
+        <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Cerrar reproductor">✕</button>
+      </div>
+      <div class="video-modal-frame">
+        <iframe id="videoModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
   <section id="carta">
     <div class="wrap letter-grid">
       <div>
@@ -1613,6 +1774,41 @@
         el.style.removeProperty('--mx');
         el.style.removeProperty('--my');
       });
+    });
+
+    /* Modal de reproductor ampliado para mini previews */
+    const videoModal = document.getElementById('videoModal');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalIframe = document.getElementById('videoModalIframe');
+    const videoModalClose = document.getElementById('videoModalClose');
+
+    const openVideoModal = (id, title) => {
+      videoModalTitle.textContent = title || 'Reproductor';
+      videoModalIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=0&autoplay=1&player_id=0&app_id=58479`;
+      videoModal.classList.add('is-open');
+    };
+
+    const closeVideoModal = () => {
+      videoModal.classList.remove('is-open');
+      videoModalIframe.src = '';
+    };
+
+    document.querySelectorAll('.mini-thumb, .mini-open-btn').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.vimeoId;
+        const title = el.dataset.vimeoTitle;
+        if (id) openVideoModal(id, title);
+      });
+    });
+
+    videoModalClose.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal.classList.contains('is-open')) {
+        closeVideoModal();
+      }
     });
 
     /* Filtros de proyectos */
