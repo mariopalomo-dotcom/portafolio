@@ -877,6 +877,12 @@
       overflow: hidden;
     }
 
+    .media-slot.media-map {
+      background-image: linear-gradient(180deg, rgba(12, 13, 17, 0.45), rgba(12, 13, 17, 0.72)), url('Map%20Preview%20TOA.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
     .media-slot.media-embed {
       padding: 0;
       background: #0c0c0d;
@@ -1284,10 +1290,10 @@
 
       <div class="cherry-box grid-glow">
         <div>
-          <p class="step-meta">SAS · Obras bajo sello</p>
+          <p class="step-meta">SAS · Obras y desarrollo bajo sello</p>
           <h3>CHERRY FILMS MX</h3>
           <p>
-            Productora audiovisual fundada por Mario A. Palomo D. Aquí viven los <em>case studies</em> producidos bajo el sello, sin duplicarlos en la grilla inferior.
+            Productora audiovisual fundada por Mario A. Palomo D. Bajo el sello se agrupan los cortos entregados, <strong>The World of Aetheris</strong> y el <strong>cortometraje en proceso (guion)</strong>.
           </p>
         </div>
 
@@ -1344,10 +1350,10 @@
         <div class="aetheris-map-overlay" aria-hidden="true"></div>
 
         <div>
-          <p class="step-meta">Universo original · Piloto y Biblia en desarrollo</p>
+          <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
           <h3>The World of Aetheris</h3>
           <p>
-            Fantasía industrial animada concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.
+            Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.
           </p>
         </div>
 
@@ -1365,13 +1371,13 @@
 
       <div class="cherry-script-grid" id="cherry-guion">
         <div class="panel grid-glow">
-          <p class="kicker">CHERRY FILMS MX · Próximamente</p>
-          <h3>Escritura de guion</h3>
+          <p class="kicker">CHERRY FILMS MX · En proceso</p>
+          <h3>Cortometraje en proceso (Guion)</h3>
           <p style="color: var(--muted); margin-top: 0.65rem;">
-            Área en desarrollo dentro de CHERRY FILMS MX dedicada a biblias de serie, tratamientos, diálogos y guion técnico para animación y ficción.
+            Proyecto de cortometraje en desarrollo bajo CHERRY FILMS MX: tratamiento, diálogos, escaleta y guion técnico en escritura.
           </p>
           <div class="chips" style="margin-top: 1rem;">
-            <span class="chip">Biblia de serie</span>
+            <span class="chip">Cortometraje · Guion</span>
             <span class="chip">Guion técnico</span>
             <span class="chip">Escaleta</span>
           </div>
@@ -1421,12 +1427,13 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker">Selección activa · Sin duplicados de CHERRY</p>
+          <p class="kicker">Selección activa · Filtros por línea</p>
           <h2>Selección de piezas</h2>
         </div>
         <div class="filters">
           <button class="filter-btn active" data-filter="all">Todos</button>
           <button class="filter-btn" data-filter="personal">Personal</button>
+          <button class="filter-btn" data-filter="cherry">CHERRY FILMS MX</button>
           <button class="filter-btn" data-filter="editorial">Editorial</button>
         </div>
       </div>
@@ -1460,6 +1467,62 @@
           </div>
         </article>
 
+        <article class="card grid-glow" data-category="cherry">
+          <div class="media-slot media-embed">
+            <iframe
+              src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              title="Mini Corto FRAME 2026 — CHERRY FILMS MX"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <span class="asset-tag">CHERRY FILMS MX · Corto</span>
+            <h3>Mini Corto FRAME 2026</h3>
+            <p>Pieza breve desarrollada bajo el sello. <a href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener" style="color: var(--accent-2); text-decoration: underline;">Vimeo ↗</a></p>
+          </div>
+        </article>
+
+        <article class="card grid-glow" data-category="cherry">
+          <div class="media-slot media-embed">
+            <iframe
+              src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+          <div class="card-body">
+            <span class="asset-tag">CHERRY FILMS MX · Piloto</span>
+            <h3>Piloto Fundación ELIC (2026)</h3>
+            <p>Producción de piloto y desarrollo narrativo. <a href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener" style="color: var(--accent-2); text-decoration: underline;">Vimeo ↗</a></p>
+          </div>
+        </article>
+
+        <article class="card grid-glow" data-category="cherry">
+          <div class="media-slot media-map">
+            <strong>The World of Aetheris</strong>
+            <span>Biblia visual y desarrollo de lore</span>
+          </div>
+          <div class="card-body">
+            <span class="asset-tag">CHERRY FILMS MX · Universo</span>
+            <h3>The World of Aetheris</h3>
+            <p>Proyecto original de fantasía industrial animada bajo CHERRY FILMS MX.</p>
+          </div>
+        </article>
+
+        <article class="card grid-glow" data-category="cherry">
+          <div class="media-slot">
+            <strong>Cortometraje en proceso</strong>
+            <span>Guion · Escaleta y tratamiento</span>
+          </div>
+          <div class="card-body">
+            <span class="asset-tag">CHERRY FILMS MX · En desarrollo</span>
+            <h3>Cortometraje en proceso (Guion)</h3>
+            <p>Escritura de guion en curso para producción bajo CHERRY FILMS MX.</p>
+          </div>
+        </article>
+
         <article class="card grid-glow" data-category="editorial">
           <div class="media-slot">
             <strong>Libro Inclusión Social</strong>
@@ -1469,18 +1532,6 @@
             <span class="asset-tag">Editorial · 2026–2027</span>
             <h3>Ilustraciones Inclusión Social</h3>
             <p>Ilustraciones desarrolladas en 2026 para publicación estatal.</p>
-          </div>
-        </article>
-
-        <article class="card grid-glow" data-category="personal">
-          <div class="media-slot">
-            <strong>The World of Aetheris</strong>
-            <span>Biblia visual y desarrollo de lore</span>
-          </div>
-          <div class="card-body">
-            <span class="asset-tag">Personal · Universo</span>
-            <h3>The World of Aetheris</h3>
-            <p>Diseño de mundo, personajes y dirección de arte.</p>
           </div>
         </article>
       </div>
