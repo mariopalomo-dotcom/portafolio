@@ -144,12 +144,40 @@
       box-shadow: none;
     }
 
-    /* Hero */
+    /* Hero + cuadritos reactivos al cursor */
     .hero {
       padding: 3.5rem 0 3.25rem;
       border-bottom: 1px solid var(--line);
       position: relative;
+      overflow: hidden;
+      --gx: 50%;
+      --gy: 35%;
     }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(circle 340px at var(--gx) var(--gy), #000 0%, rgba(0, 0, 0, 0.28) 60%, transparent 100%);
+      mask-image: radial-gradient(circle 340px at var(--gx) var(--gy), #000 0%, rgba(0, 0, 0, 0.28) 60%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 280px at var(--gx) var(--gy), rgba(255, 92, 40, 0.14), transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero > .wrap { position: relative; z-index: 1; }
 
     .hero-top {
       display: grid;
@@ -256,6 +284,51 @@
       animation: heroEnter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
     }
 
+    /* Superficie con contorno iluminado por cursor + cuadrícula sutil */
+    .grid-glow {
+      position: relative;
+      --mx: 50%;
+      --my: 50%;
+      overflow: hidden;
+    }
+
+    .grid-glow::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .grid-glow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 154, 108, 0.9), rgba(255, 92, 40, 0.35) 45%, transparent 75%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .grid-glow:hover::before,
+    .grid-glow:hover::after {
+      opacity: 1;
+    }
+
+    .grid-glow > * { position: relative; z-index: 1; }
+
     .direction-strip {
       margin-top: 2.25rem;
       background: var(--surface);
@@ -286,12 +359,14 @@
       color: var(--muted);
     }
 
-    /* Marquee */
+    /* Marquee difuminado en ambos lados */
     .marquee {
       border-bottom: 1px solid var(--line);
       background: var(--surface);
       padding: 0.95rem 0;
       overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
     }
 
     .marquee-track {
@@ -733,7 +808,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track, .hero-quote, .role-pill::before, .hero h1, .hero-sub, .hero-actions { animation: none; }
-      .reveal, .card, .service-item, .panel, .btn, .flip-card, .scroll-line { transition: none; opacity: 1; transform: none; }
+      .reveal, .card, .service-item, .panel, .btn, .flip-card, .scroll-line, .grid-glow::before, .grid-glow::after { transition: none; opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -775,7 +850,7 @@
         <p class="hero-quote">“May everything turn out just as you always imagined.” — Isaías 60:22.</p>
       </div>
 
-      <div class="direction-strip">
+      <div class="direction-strip grid-glow">
         <div>
           <strong>Visión &amp; Concepto</strong>
           <span>Universos visuales, tono narrativo y sistemas coherentes.</span>
@@ -822,7 +897,7 @@
           </p>
         </div>
 
-        <div class="tools-group">
+        <div class="tools-group grid-glow">
           <div>
             <p class="tools-label">Animación &amp; Post</p>
             <div class="chips">
@@ -845,17 +920,17 @@
       </div>
 
       <div class="metrics">
-        <div class="metric"><strong>TSU</strong><span>Diseño Digital · UTMSLP</span></div>
-        <div class="metric"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
-        <div class="metric"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
-        <div class="metric"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
+        <div class="metric grid-glow"><strong>TSU</strong><span>Diseño Digital · UTMSLP</span></div>
+        <div class="metric grid-glow"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
+        <div class="metric grid-glow"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
+        <div class="metric grid-glow"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
       </div>
     </div>
   </section>
 
   <section id="trayectoria">
     <div class="wrap two-col">
-      <div class="panel">
+      <div class="panel grid-glow">
         <p class="kicker">Formación</p>
         <h3>Académica y cinematográfica</h3>
         <ul class="item-list">
@@ -878,7 +953,7 @@
         </ul>
       </div>
 
-      <div class="panel">
+      <div class="panel grid-glow">
         <p class="kicker">Experiencia y encuentros</p>
         <h3>Documentales, cortos, pilotos y visitas</h3>
         <ul class="item-list">
@@ -924,7 +999,7 @@
         </div>
       </div>
 
-      <div class="cherry-box">
+      <div class="cherry-box grid-glow">
         <div>
           <p class="step-meta">Sociedad por Acciones Simplificada · 2 cortos bajo sello</p>
           <h3>CHERRY FILMS MX</h3>
@@ -934,11 +1009,11 @@
         </div>
 
         <div class="cherry-highlights">
-          <div class="highlight">
+          <div class="highlight grid-glow">
             <strong>Mini corto FRAME 2026 (Sello CHERRY FILMS MX)</strong>
             <span>1 de los 4 mini cortos realizados para el evento.</span>
           </div>
-          <div class="highlight">
+          <div class="highlight grid-glow">
             <strong>Piloto Fundación ELIC · 2026</strong>
             <span>Producción audiovisual y desarrollo narrativo.</span>
           </div>
@@ -946,7 +1021,7 @@
       </div>
 
       <div class="cherry-script-grid" id="cherry-guion">
-        <div class="panel">
+        <div class="panel grid-glow">
           <p class="kicker">CHERRY FILMS MX · Próximamente</p>
           <h3>Escritura de guion</h3>
           <p style="color: var(--muted); margin-top: 0.65rem;">
@@ -959,7 +1034,7 @@
           </div>
         </div>
 
-        <div class="script-preview">
+        <div class="script-preview grid-glow">
           <span class="step-meta">Preview · Borrador en curso</span>
           <h3 style="font-size: 1.45rem;">Extracto de lectura (próximamente)</h3>
           <div class="script-lines">
@@ -984,14 +1059,14 @@
       </div>
 
       <div class="services-grid">
-        <article class="service-item"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
-        <article class="service-item"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
-        <article class="service-item"><span class="service-num">03</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
-        <article class="service-item"><span class="service-num">04</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
-        <article class="service-item"><span class="service-num">05</span><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></article>
-        <article class="service-item"><span class="service-num">06</span><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></article>
-        <article class="service-item"><span class="service-num">07</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
-        <article class="service-item"><span class="service-num">08</span><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">03</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">04</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">05</span><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">06</span><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">07</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
+        <article class="service-item grid-glow"><span class="service-num">08</span><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></article>
       </div>
     </div>
   </section>
@@ -1011,7 +1086,7 @@
       </div>
 
       <div class="cards">
-        <article class="card" data-category="cherry">
+        <article class="card grid-glow" data-category="cherry">
           <div class="media-slot">
             <strong>Mini Corto FRAME 2026</strong>
             <span>1 de 4 cortos · Sello CHERRY FILMS MX</span>
@@ -1023,7 +1098,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="cherry">
+        <article class="card grid-glow" data-category="cherry">
           <div class="media-slot">
             <strong>Piloto Fundación ELIC · 2026</strong>
             <span>Slot listo para video final</span>
@@ -1035,7 +1110,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="personal">
+        <article class="card grid-glow" data-category="personal">
           <div class="media-slot">
             <strong>Documental FRAME 2026</strong>
             <span>UTMSLP &amp; CEART SLP · Sin marca CHERRY</span>
@@ -1047,7 +1122,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="personal">
+        <article class="card grid-glow" data-category="personal">
           <div class="media-slot">
             <strong>3 Mini Cortos · FRAME 2026</strong>
             <span>Incluye 1.er lugar y 3.er lugar</span>
@@ -1059,7 +1134,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="personal">
+        <article class="card grid-glow" data-category="personal">
           <div class="media-slot">
             <strong>Libro Inclusión Social · 3 Ilustraciones</strong>
             <span>Participación 2026 · Reparto estatal 2027</span>
@@ -1071,7 +1146,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="personal">
+        <article class="card grid-glow" data-category="personal">
           <div class="media-slot">
             <strong>The World of Aetheris</strong>
             <span>Desarrollo de universo y lore</span>
@@ -1083,7 +1158,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="personal">
+        <article class="card grid-glow" data-category="personal">
           <div class="media-slot">
             <strong>Conceptos &amp; Rigs 2D</strong>
             <span>Slot listo para captura o breakdown</span>
@@ -1095,7 +1170,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="personal">
+        <article class="card grid-glow" data-category="personal">
           <div class="media-slot">
             <strong>Bitácora de industria</strong>
             <span>Slot listo para foto o crónica</span>
@@ -1115,7 +1190,7 @@
       <div>
         <p class="kicker">Cover Letter</p>
         <h2>Dirección Creativa &amp; Narrativa</h2>
-        <div class="letter-box" style="margin-top: 1.25rem;">
+        <div class="letter-box grid-glow" style="margin-top: 1.25rem;">
           <p><strong>Mario A. Palomo D.</strong> ejerce como <strong>Director Creativo</strong> definiendo la visión estética, conceptual y narrativa de proyectos animados, documentales y audiovisuales, con base técnica en <strong>Photoshop, Adobe Premiere y Toon Boom Harmony</strong>.</p>
           <p>Con experiencia dirigiendo el documental de <strong>FRAME 2026</strong> (<strong>UTMSLP</strong> y <strong>CEART SLP</strong>), <strong>4 mini cortos</strong> (con <strong>1.er lugar</strong> y <strong>3.er lugar</strong>), pilotos para <strong>NUEVE9TV</strong> (2022–2023), <strong>UTMSLP BIS</strong> (2023) y <strong>Fundación ELIC</strong> (2026), participación editorial con <strong>3 ilustraciones</strong> para un libro de inclusión social (2026 / reparto estatal 2027) y formación en <strong>CANACINE SLP</strong>, coordino equipos para que cada entrega mantenga coherencia y fuerza.</p>
         </div>
@@ -1181,6 +1256,25 @@
       }
     }, { passive: true });
     updateScrollLine();
+
+    /* Cuadritos reactivos en el hero */
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+        hero.style.setProperty('--gy', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    }
+
+    /* Contorno iluminado por cursor en tarjetas y paneles */
+    document.querySelectorAll('.grid-glow').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
 
     /* Filtros de proyectos */
     document.querySelectorAll('.filter-btn').forEach((btn) => {
