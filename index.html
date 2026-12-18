@@ -748,10 +748,52 @@
       text-decoration: underline;
     }
 
+    /* Fondo de mapa en The World of Aetheris */
     .aetheris-box {
+      position: relative;
+      overflow: hidden;
       margin-top: 2rem;
-      background: linear-gradient(135deg, #13161d, var(--surface));
-      border-color: rgba(207, 216, 227, 0.28);
+      background: #12151c;
+      border-color: rgba(207, 216, 227, 0.32);
+    }
+
+    .aetheris-map-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('Map%20Preview%20TOA.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.42;
+      filter: contrast(1.06) saturate(0.92);
+      transform: scale(1.02);
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    .aetheris-box:hover .aetheris-map-bg {
+      opacity: 0.56;
+      transform: scale(1.05);
+    }
+
+    .aetheris-map-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.62) 50%, rgba(12, 13, 17, 0.84) 100%),
+        linear-gradient(180deg, rgba(12, 13, 17, 0.55) 0%, rgba(12, 13, 17, 0.72) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aetheris-box > :not(.aetheris-map-bg):not(.aetheris-map-overlay) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .aetheris-box .highlight {
+      background: rgba(21, 22, 27, 0.82);
+      backdrop-filter: blur(4px);
     }
 
     .aetheris-box .step-meta { color: var(--chrome); }
@@ -1127,7 +1169,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track, .hero-quote, .role-pill::before, .hero h1, .hero-sub, .hero-actions { animation: none; }
-      .reveal, .card, .service-item, .panel, .btn, .flip-card, .scroll-line, .grid-glow::after, .metric, .hero-lamp-mask { transition: none; opacity: 1; transform: none; }
+      .reveal, .card, .service-item, .panel, .btn, .flip-card, .scroll-line, .grid-glow::after, .metric, .hero-lamp-mask, .aetheris-map-bg { transition: none; opacity: 1; transform: none; }
       #heroGridCanvas { display: none; }
     }
   </style>
@@ -1386,6 +1428,9 @@
       </div>
 
       <div class="cherry-box aetheris-box grid-glow" id="aetheris">
+        <div class="aetheris-map-bg" aria-hidden="true"></div>
+        <div class="aetheris-map-overlay" aria-hidden="true"></div>
+
         <div>
           <p class="step-meta">Universo original · Piloto y Biblia en desarrollo</p>
           <h3>The World of Aetheris</h3>
