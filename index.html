@@ -474,11 +474,12 @@
     .highlight strong { display: block; font-size: 0.92rem; color: var(--text); }
     .highlight span { font-size: 0.84rem; color: var(--muted); }
 
-    /* Escritura de guion + Preview */
-    .script-grid {
+    /* Escritura de guion + Preview dentro de CHERRY FILMS MX */
+    .cherry-script-grid {
+      margin-top: 1.25rem;
       display: grid;
       grid-template-columns: 1.1fr 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: start;
     }
 
@@ -723,7 +724,7 @@
       .hero-top { grid-template-columns: 1fr; }
       .hero-quote { justify-self: start; text-align: left; border-right: 0; border-left: 2px solid var(--accent); padding-right: 0; padding-left: 0.9rem; }
       .direction-strip, .metrics { grid-template-columns: 1fr 1fr; }
-      .about-grid, .two-col, .cherry-box, .script-grid, .letter-grid { grid-template-columns: 1fr; }
+      .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -748,7 +749,6 @@
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#trayectoria">Formación</a>
         <a href="#cherry-films">CHERRY FILMS MX</a>
-        <a href="#guion">Guion</a>
         <a href="#proyectos">Proyectos</a>
       </div>
       <a class="btn" href="#contacto">Contacto</a>
@@ -768,7 +768,7 @@
           <div class="hero-actions">
             <a class="btn" href="#proyectos">Selección de piezas</a>
             <a class="btn ghost" href="#cherry-films">CHERRY FILMS MX</a>
-            <a class="btn ghost" href="#guion">Preview de guion</a>
+            <a class="btn ghost" href="#cherry-guion">Preview de guion</a>
           </div>
         </div>
 
@@ -818,7 +818,7 @@
           <p class="kicker">Sobre mí</p>
           <h2>Dirección creativa que se ve, se entiende y se recuerda.</h2>
           <p style="color: var(--muted); margin-top: 0.9rem;">
-            Como Director Creativo dirigí el documental de <strong>FRAME 2026</strong> para <strong>UTMSLP</strong> y <strong>CEART SLP</strong>, además de <strong>4 mini cortos para FRAME</strong> (con un <strong>1.er lugar / ganador</strong> y un <strong>3.er lugar</strong>). También he liderado pilotos animados (<strong>NUEVE9TV</strong> 2022–2023, <strong>UTMSLP BIS</strong> 2023 y <strong>Fundación ELIC</strong> 2026) y trabajado en publicidad visual y 3D freelance desde 2020.
+            Como Director Creativo dirigí el documental de <strong>FRAME 2026</strong> para <strong>UTMSLP</strong> y <strong>CEART SLP</strong>, además de <strong>4 mini cortos para FRAME</strong> (con un <strong>1.er lugar / ganador</strong> y un <strong>3.er lugar</strong>). También he liderado pilotos animados (<strong>NUEVE9TV</strong> 2022–2023, <strong>UTMSLP BIS</strong> 2023 y <strong>Fundación ELIC</strong> 2026), participado en 2026 con <strong>3 ilustraciones</strong> para un libro de inclusión social de distribución estatal (2027) y trabajado en publicidad visual y 3D freelance desde 2020.
           </p>
         </div>
 
@@ -895,6 +895,10 @@
             <p>Producción de piloto para <strong>Fundación ELIC</strong> (2026); dirección de producción animada en <strong>NUEVE9TV</strong> (2022–2023) y colaboración en piloto de <strong>UTMSLP BIS</strong> (2023).</p>
           </li>
           <li>
+            <span class="step-meta">Editorial · 2026 (Distribución estatal 2027)</span>
+            <p>Participación en 2026 con <strong>3 ilustraciones</strong> para un libro de inclusión social que se repartirá vía estatal en <strong>2027</strong>.</p>
+          </li>
+          <li>
             <span class="step-meta">Convocatoria</span>
             <p>Participación en la convocatoria <strong>Ideatoon / Pixelatl</strong>.</p>
           </li>
@@ -925,7 +929,7 @@
           <p class="step-meta">Sociedad por Acciones Simplificada · 2 cortos bajo sello</p>
           <h3>CHERRY FILMS MX</h3>
           <p>
-            Productora audiovisual fundada por Mario A. Palomo D. bajo su Dirección Creativa. En este apartado se agrupan exclusivamente los 2 cortos desarrollados bajo el sello: un mini corto de FRAME 2026 y el piloto de Fundación ELIC (2026).
+            Productora audiovisual fundada por Mario A. Palomo D. bajo su Dirección Creativa. En este apartado se agrupan exclusivamente los 2 cortos desarrollados bajo el sello: un mini corto de FRAME 2026 y el piloto de Fundación ELIC (2026), junto con el desarrollo de guion de la productora.
           </p>
         </div>
 
@@ -940,34 +944,32 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section id="guion">
-    <div class="wrap script-grid">
-      <div class="panel">
-        <p class="kicker">Próximamente</p>
-        <h2>Escritura de guion</h2>
-        <p style="color: var(--muted); margin-top: 0.75rem;">
-          Área en desarrollo dedicada a biblias de serie, tratamientos, diálogos y guion técnico para animación y ficción. Próximamente se habilitarán las lecturas y carpetas completas.
-        </p>
-        <div class="chips" style="margin-top: 1rem;">
-          <span class="chip">Biblia de serie</span>
-          <span class="chip">Guion técnico</span>
-          <span class="chip">Escaleta</span>
+      <div class="cherry-script-grid" id="cherry-guion">
+        <div class="panel">
+          <p class="kicker">CHERRY FILMS MX · Próximamente</p>
+          <h3>Escritura de guion</h3>
+          <p style="color: var(--muted); margin-top: 0.65rem;">
+            Área en desarrollo dentro de CHERRY FILMS MX dedicada a biblias de serie, tratamientos, diálogos y guion técnico para animación y ficción. Próximamente se habilitarán las lecturas y carpetas completas.
+          </p>
+          <div class="chips" style="margin-top: 1rem;">
+            <span class="chip">Biblia de serie</span>
+            <span class="chip">Guion técnico</span>
+            <span class="chip">Escaleta</span>
+          </div>
         </div>
-      </div>
 
-      <div class="script-preview">
-        <span class="step-meta">Preview · Borrador en curso</span>
-        <h3 style="font-size: 1.45rem;">Extracto de lectura (próximamente)</h3>
-        <div class="script-lines">
-          <span>INT. TALLER / ESTUDIO - NOCHE</span>
-          <span class="dim">La luz cálida recorta una mesa de trabajo llena de bocetos y hojas dobladas.</span>
-          <span>MARIO (V.O.)</span>
-          <span class="dim">“Si el encuadre no respira, la historia tampoco.”</span>
+        <div class="script-preview">
+          <span class="step-meta">Preview · Borrador en curso</span>
+          <h3 style="font-size: 1.45rem;">Extracto de lectura (próximamente)</h3>
+          <div class="script-lines">
+            <span>INT. TALLER / ESTUDIO - NOCHE</span>
+            <span class="dim">La luz cálida recorta una mesa de trabajo llena de bocetos y hojas dobladas.</span>
+            <span>MARIO (V.O.)</span>
+            <span class="dim">“Si el encuadre no respira, la historia tampoco.”</span>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--muted);">Espacio reservado para PDF / páginas seleccionadas.</span>
         </div>
-        <span style="font-size: 0.8rem; color: var(--muted);">Espacio reservado para PDF / páginas seleccionadas.</span>
       </div>
     </div>
   </section>
@@ -1059,6 +1061,18 @@
 
         <article class="card" data-category="personal">
           <div class="media-slot">
+            <strong>Libro Inclusión Social · 3 Ilustraciones</strong>
+            <span>Participación 2026 · Reparto estatal 2027</span>
+          </div>
+          <div class="card-body">
+            <span class="asset-tag">Personal · Editorial 2026–2027</span>
+            <h3>Ilustraciones Inclusión Social</h3>
+            <p>3 ilustraciones realizadas en 2026 para un libro de distribución estatal en 2027.</p>
+          </div>
+        </article>
+
+        <article class="card" data-category="personal">
+          <div class="media-slot">
             <strong>The World of Aetheris</strong>
             <span>Desarrollo de universo y lore</span>
           </div>
@@ -1066,18 +1080,6 @@
             <span class="asset-tag">Personal · Proyecto original</span>
             <h3>The World of Aetheris</h3>
             <p>Construcción de mundo, personajes y dirección visual.</p>
-          </div>
-        </article>
-
-        <article class="card" data-category="personal">
-          <div class="media-slot">
-            <strong>Escritura de guion · Preview</strong>
-            <span>Próximamente en carpeta</span>
-          </div>
-          <div class="card-body">
-            <span class="asset-tag">Personal · Próximamente</span>
-            <h3>Escritura de guion (Preview)</h3>
-            <p>Páginas de muestra, escaletas y desarrollo narrativo.</p>
           </div>
         </article>
 
@@ -1115,7 +1117,7 @@
         <h2>Dirección Creativa &amp; Narrativa</h2>
         <div class="letter-box" style="margin-top: 1.25rem;">
           <p><strong>Mario A. Palomo D.</strong> ejerce como <strong>Director Creativo</strong> definiendo la visión estética, conceptual y narrativa de proyectos animados, documentales y audiovisuales, con base técnica en <strong>Photoshop, Adobe Premiere y Toon Boom Harmony</strong>.</p>
-          <p>Con experiencia dirigiendo el documental de <strong>FRAME 2026</strong> (<strong>UTMSLP</strong> y <strong>CEART SLP</strong>), <strong>4 mini cortos</strong> (con <strong>1.er lugar</strong> y <strong>3.er lugar</strong>), pilotos para <strong>NUEVE9TV</strong> (2022–2023), <strong>UTMSLP BIS</strong> (2023) y <strong>Fundación ELIC</strong> (2026), además de formación en <strong>CANACINE SLP</strong>, coordino equipos para que cada entrega mantenga coherencia y fuerza.</p>
+          <p>Con experiencia dirigiendo el documental de <strong>FRAME 2026</strong> (<strong>UTMSLP</strong> y <strong>CEART SLP</strong>), <strong>4 mini cortos</strong> (con <strong>1.er lugar</strong> y <strong>3.er lugar</strong>), pilotos para <strong>NUEVE9TV</strong> (2022–2023), <strong>UTMSLP BIS</strong> (2023) y <strong>Fundación ELIC</strong> (2026), participación editorial con <strong>3 ilustraciones</strong> para un libro de inclusión social (2026 / reparto estatal 2027) y formación en <strong>CANACINE SLP</strong>, coordino equipos para que cada entrega mantenga coherencia y fuerza.</p>
         </div>
       </div>
 
