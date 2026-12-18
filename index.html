@@ -100,7 +100,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.2rem;
       font-size: 0.88rem;
       color: var(--muted);
       flex-wrap: nowrap;
@@ -537,7 +537,7 @@
       border-color: var(--accent);
     }
 
-    /* Métricas (fix borde pegado + HUD Y2K) */
+    /* Métricas */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -621,15 +621,15 @@
     }
     .item-list p { font-size: 0.9rem; color: var(--muted); }
 
-    /* Apartado CHERRY FILMS MX */
+    /* Apartado CHERRY FILMS MX & The World of Aetheris */
     .cherry-box {
       background: linear-gradient(135deg, #1b1115, var(--surface));
       border: 1px solid rgba(255, 92, 40, 0.35);
       padding: 2rem;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.05fr 1.15fr;
       gap: 1.5rem;
-      align-items: center;
+      align-items: start;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
@@ -641,12 +641,14 @@
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
 
-    .cherry-highlights { display: grid; gap: 0.75rem; }
+    .cherry-highlights { display: grid; gap: 0.9rem; }
 
     .highlight {
       background: var(--surface-2);
       border: 1px solid var(--line);
       padding: 1rem;
+      display: grid;
+      gap: 0.6rem;
       transition: border-color 0.25s ease, transform 0.25s ease;
     }
 
@@ -655,8 +657,38 @@
       transform: translateX(4px);
     }
 
-    .highlight strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .highlight strong { display: block; font-size: 0.94rem; color: var(--text); }
     .highlight span { font-size: 0.84rem; color: var(--muted); }
+
+    .mini-preview {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0c0c0d;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .mini-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .highlight-link {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      text-decoration: underline;
+      justify-self: start;
+    }
+
+    .aetheris-box {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #13161d, var(--surface));
+      border-color: rgba(207, 216, 227, 0.28);
+    }
+
+    .aetheris-box .step-meta { color: var(--chrome); }
 
     /* Escritura de guion + Preview dentro de CHERRY FILMS MX */
     .cherry-script-grid {
@@ -976,6 +1008,7 @@
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#trayectoria">Formación</a>
         <a href="#cherry-films">CHERRY FILMS MX</a>
+        <a href="#aetheris">Aetheris</a>
         <a href="#proyectos">Proyectos</a>
         <a class="btn" href="#contacto">Contacto</a>
       </div>
@@ -999,7 +1032,7 @@
           <div class="hero-actions">
             <a class="btn" href="#proyectos">Selección de piezas</a>
             <a class="btn ghost" href="#cherry-films">CHERRY FILMS MX</a>
-            <a class="btn ghost" href="#cherry-guion">Preview de guion</a>
+            <a class="btn ghost" href="#aetheris">The World of Aetheris</a>
           </div>
         </div>
 
@@ -1177,10 +1210,50 @@
           <div class="highlight grid-glow">
             <strong>Mini corto FRAME 2026 (Sello CHERRY FILMS MX)</strong>
             <span>1 de los 4 mini cortos realizados para el evento.</span>
+            <div class="mini-preview">
+              <iframe
+                src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                title="Preview Mini corto FRAME 2026 — CHERRY FILMS MX"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <a class="highlight-link" href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Abrir en Vimeo ↗</a>
           </div>
+
           <div class="highlight grid-glow">
             <strong>Piloto Fundación ELIC · 2026</strong>
             <span>Producción audiovisual y desarrollo narrativo.</span>
+            <div class="mini-preview">
+              <iframe
+                src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+                title="Preview Piloto Fundación ELIC 2026 — CHERRY FILMS MX"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <a class="highlight-link" href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Abrir en Vimeo ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cherry-box aetheris-box grid-glow" id="aetheris">
+        <div>
+          <p class="step-meta">Universo original · Piloto y Biblia en desarrollo</p>
+          <h3>The World of Aetheris</h3>
+          <p>
+            Fantasía industrial animada concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.
+          </p>
+        </div>
+
+        <div class="cherry-highlights">
+          <div class="highlight grid-glow">
+            <strong>Céfiro &amp; Taro</strong>
+            <span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span>
+          </div>
+          <div class="highlight grid-glow">
+            <strong>Ghibert &amp; Luneth</strong>
+            <span>Autómata y expansión del lore en un mundo industrial-fantástico.</span>
           </div>
         </div>
       </div>
