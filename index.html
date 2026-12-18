@@ -16,6 +16,7 @@
       --muted: #a6a19b;
       --accent: #ff5c28;
       --accent-2: #ff9a6c;
+      --chrome: #cfd8e3;
       --line: rgba(255, 255, 255, 0.12);
     }
 
@@ -53,7 +54,7 @@
     .scroll-line {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      background: linear-gradient(90deg, var(--accent), var(--chrome), var(--accent-2));
       box-shadow: 0 0 14px rgba(255, 92, 40, 0.75);
       transition: width 0.08s linear;
     }
@@ -271,8 +272,6 @@
     /* Superficie con contorno iluminado por cursor */
     .grid-glow {
       position: relative;
-      --mx: 50%;
-      --my: 50%;
       overflow: hidden;
     }
 
@@ -282,17 +281,23 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 154, 108, 0.9), rgba(255, 92, 40, 0.35) 45%, transparent 75%);
+      background: radial-gradient(
+        240px circle at var(--mx, -999px) var(--my, -999px),
+        rgba(207, 216, 227, 0.55),
+        rgba(255, 92, 40, 0.85) 38%,
+        transparent 75%
+      );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.25s ease;
       pointer-events: none;
       z-index: 2;
     }
 
     .grid-glow:hover::after { opacity: 1; }
+    .grid-glow:not(:hover)::after { opacity: 0; }
     .grid-glow > * { position: relative; z-index: 1; }
 
     .direction-strip {
@@ -415,7 +420,7 @@
       border-color: var(--accent);
     }
 
-    /* Métricas */
+    /* Métricas (fix borde pegado + HUD Y2K) */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -424,15 +429,33 @@
     }
 
     .metric {
-      background: var(--surface);
+      position: relative;
+      background: linear-gradient(180deg, rgba(207, 216, 227, 0.035), transparent 45%), var(--surface);
       border: 1px solid var(--line);
       padding: 1.35rem;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metric::before {
+      content: attr(data-hud);
+      position: absolute;
+      top: 0.65rem;
+      right: 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: rgba(207, 216, 227, 0.45);
+      z-index: 3;
     }
 
     .metric:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 92, 40, 0.55);
+      border-color: rgba(255, 154, 108, 0.72);
+      box-shadow: 0 0 0 1px rgba(207, 216, 227, 0.14), 0 12px 26px rgba(255, 92, 40, 0.12);
     }
 
     .metric strong {
@@ -440,6 +463,8 @@
       font-family: 'Syne', sans-serif;
       font-size: 2.2rem;
       color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      padding-right: 3.4rem;
     }
 
     .metric span { font-size: 0.85rem; color: var(--muted); }
@@ -460,7 +485,7 @@
 
     .panel:hover {
       transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.24);
+      border-color: rgba(207, 216, 227, 0.28);
     }
 
     .panel h3 { font-size: 1.45rem; margin-bottom: 0.9rem; }
@@ -535,6 +560,18 @@
     }
 
     .script-preview:hover { border-color: var(--accent); }
+
+    .script-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: rgba(207, 216, 227, 0.65);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.5rem;
+    }
 
     .script-lines {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -627,6 +664,7 @@
     }
 
     .media-slot {
+      position: relative;
       aspect-ratio: 16 / 10;
       background: repeating-linear-gradient(
         -45deg,
@@ -643,7 +681,22 @@
       gap: 0.35rem;
       padding: 1rem;
       text-align: center;
+      overflow: hidden;
       transition: transform 0.35s ease;
+    }
+
+    .media-slot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
     }
 
     .card:hover .media-slot { transform: scale(1.03); }
@@ -710,7 +763,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(207, 216, 227, 0.28);
     }
 
     .face.front {
@@ -719,7 +772,7 @@
     }
 
     .face.back {
-      background: var(--surface-2);
+      background: linear-gradient(160deg, #21242b, var(--surface-2));
       color: var(--text);
       transform: rotateY(180deg);
     }
@@ -775,7 +828,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track, .hero-quote, .role-pill::before, .hero h1, .hero-sub, .hero-actions { animation: none; }
-      .reveal, .card, .service-item, .panel, .btn, .flip-card, .scroll-line, .grid-glow::after { transition: none; opacity: 1; transform: none; }
+      .reveal, .card, .service-item, .panel, .btn, .flip-card, .scroll-line, .grid-glow::after, .metric { transition: none; opacity: 1; transform: none; }
       #heroGridCanvas { display: none; }
     }
   </style>
@@ -838,20 +891,20 @@
 
   <div class="marquee" aria-label="Dirección, productora y coproducción">
     <div class="marquee-track">
-      <span>DIRECCIÓN CREATIVA</span>
-      <span>CHERRY FILMS MX</span>
-      <span>FRAME 2026</span>
-      <span>UTMSLP</span>
-      <span>CEART SLP</span>
-      <span>CANACINE SLP</span>
-      <span>FUNDACIÓN ELIC</span>
-      <span>DIRECCIÓN CREATIVA</span>
-      <span>CHERRY FILMS MX</span>
-      <span>FRAME 2026</span>
-      <span>UTMSLP</span>
-      <span>CEART SLP</span>
-      <span>CANACINE SLP</span>
-      <span>FUNDACIÓN ELIC</span>
+      <span>✦ DIRECCIÓN CREATIVA</span>
+      <span>/// CHERRY FILMS MX</span>
+      <span>✦ FRAME 2026</span>
+      <span>/// UTMSLP</span>
+      <span>✦ CEART SLP</span>
+      <span>/// CANACINE SLP</span>
+      <span>✦ FUNDACIÓN ELIC</span>
+      <span>✦ DIRECCIÓN CREATIVA</span>
+      <span>/// CHERRY FILMS MX</span>
+      <span>✦ FRAME 2026</span>
+      <span>/// UTMSLP</span>
+      <span>✦ CEART SLP</span>
+      <span>/// CANACINE SLP</span>
+      <span>✦ FUNDACIÓN ELIC</span>
     </div>
   </div>
 
@@ -889,10 +942,10 @@
       </div>
 
       <div class="metrics">
-        <div class="metric grid-glow"><strong>TSU</strong><span>Diseño Digital · UTMSLP</span></div>
-        <div class="metric grid-glow"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
-        <div class="metric grid-glow"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
-        <div class="metric grid-glow"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
+        <div class="metric grid-glow" data-hud="MOD.01"><strong>TSU</strong><span>Diseño Digital · UTMSLP</span></div>
+        <div class="metric grid-glow" data-hud="FRM.04"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
+        <div class="metric grid-glow" data-hud="AWD.1-3"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
+        <div class="metric grid-glow" data-hud="EDU.26"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
       </div>
     </div>
   </section>
@@ -1004,6 +1057,10 @@
         </div>
 
         <div class="script-preview grid-glow">
+          <div class="script-hud">
+            <span>SCRIPT_PREVIEW.TXT</span>
+            <span>SLP.MX // REC ●</span>
+          </div>
           <span class="step-meta">Preview · Borrador en curso</span>
           <h3 style="font-size: 1.45rem;">Extracto de lectura (próximamente)</h3>
           <div class="script-lines">
@@ -1226,7 +1283,7 @@
     }, { passive: true });
     updateScrollLine();
 
-    /* Cuadritos iluminados por cursor en el hero (estilo video) */
+    /* Cuadritos iluminados por cursor en el hero */
     const hero = document.querySelector('.hero');
     const canvas = document.getElementById('heroGridCanvas');
     if (hero && canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1258,7 +1315,6 @@
 
         ctx.clearRect(0, 0, width, height);
 
-        // Cuadrícula base tenue
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.055)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1272,7 +1328,6 @@
         }
         ctx.stroke();
 
-        // Contornos iluminados por celda cerca del cursor
         if (smooth.strength > 0.01) {
           const startCol = Math.max(0, Math.floor((smooth.x - radius) / cell));
           const endCol = Math.min(Math.ceil(width / cell), Math.ceil((smooth.x + radius) / cell));
@@ -1291,11 +1346,9 @@
 
               const intensity = Math.pow(falloff, 1.45) * smooth.strength;
 
-              // Relleno suave en los cuadros más cercanos
               ctx.fillStyle = `rgba(255, 92, 40, ${(intensity * 0.14).toFixed(3)})`;
               ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
 
-              // Borde iluminado del cuadrito
               ctx.strokeStyle = `rgba(255, 138, 84, ${(intensity * 0.92).toFixed(3)})`;
               ctx.lineWidth = 1.25;
               ctx.strokeRect(x + 0.5, y + 0.5, cell, cell);
@@ -1327,6 +1380,11 @@
         el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         el.style.setProperty('--my', `${e.clientY - rect.top}px`);
       }, { passive: true });
+
+      el.addEventListener('pointerleave', () => {
+        el.style.removeProperty('--mx');
+        el.style.removeProperty('--my');
+      });
     });
 
     /* Filtros de proyectos */
