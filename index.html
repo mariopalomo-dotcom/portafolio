@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mario A. Palomo D. — Portafolio Personal · CHERRY FILMS MX</title>
+  <title>Mario A. Palomo D. — Director Creativo · CHERRY FILMS MX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -97,8 +97,32 @@
 
     /* Hero */
     .hero {
-      padding: 5rem 0 3.5rem;
+      padding: 4.5rem 0 3.25rem;
       border-bottom: 1px solid var(--line);
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 92, 40, 0.14);
+      border: 1px solid rgba(255, 92, 40, 0.5);
+      color: var(--text);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .role-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     .kicker {
@@ -107,7 +131,7 @@
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     h1, h2, h3 {
@@ -117,19 +141,47 @@
     }
 
     h1 {
-      font-size: clamp(2.8rem, 7vw, 5.1rem);
-      max-width: 15ch;
-      margin-bottom: 1.25rem;
+      font-size: clamp(2.8rem, 6.8vw, 5rem);
+      max-width: 17ch;
+      margin-bottom: 1.15rem;
     }
+
+    h1 .accent { color: var(--accent); }
 
     .hero-sub {
-      max-width: 62ch;
+      max-width: 66ch;
       color: var(--muted);
       font-size: 1.02rem;
-      margin-bottom: 1.85rem;
+      margin-bottom: 1.75rem;
     }
 
+    .hero-sub strong { color: var(--text); }
+
     .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .direction-strip {
+      margin-top: 2.25rem;
+      background: var(--surface);
+      border: 1px solid rgba(255, 92, 40, 0.35);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.4rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .direction-strip div strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .direction-strip div span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
 
     /* Marquee */
     .marquee {
@@ -144,6 +196,7 @@
       gap: 2.5rem;
       white-space: nowrap;
       width: max-content;
+      padding-left: 1.5rem;
       font-size: 0.8rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -208,6 +261,7 @@
       background: var(--surface-2);
       border: 1px solid var(--line);
       color: var(--text);
+      white-space: nowrap;
     }
 
     /* Métricas */
@@ -215,7 +269,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-top: 2rem;
     }
 
     .metric {
@@ -276,10 +330,7 @@
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
 
-    .cherry-highlights {
-      display: grid;
-      gap: 0.75rem;
-    }
+    .cherry-highlights { display: grid; gap: 0.75rem; }
 
     .highlight {
       background: var(--surface-2);
@@ -323,7 +374,7 @@
     .service-item h3 { font-size: 1.35rem; }
     .service-item p { font-size: 0.86rem; color: var(--muted); }
 
-    /* Proyectos locales (sin links de Wix) */
+    /* Proyectos */
     .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     .filter-btn {
@@ -358,20 +409,32 @@
       justify-content: space-between;
     }
 
-    .media {
+    .media-slot {
       aspect-ratio: 16 / 10;
-      background: var(--surface-2);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--surface-2),
+        var(--surface-2) 12px,
+        #16161a 12px,
+        #16161a 24px
+      );
       border-bottom: 1px solid var(--line);
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 1rem;
+      text-align: center;
     }
 
-    .media img,
-    .media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .media-slot strong {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
     }
+
+    .media-slot span { font-size: 0.78rem; color: var(--muted); }
 
     .card-body { padding: 1.35rem; display: grid; gap: 0.5rem; }
     .card h3 { font-size: 1.35rem; }
@@ -379,7 +442,9 @@
     .asset-tag {
       font-size: 0.76rem;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     /* Cover Letter + Tarjeta volteable */
@@ -446,7 +511,6 @@
       margin-top: 0.7rem;
     }
 
-    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
@@ -458,7 +522,6 @@
       transform: translateY(0);
     }
 
-    /* Footer */
     .cta-band {
       padding: 4rem 0;
       text-align: center;
@@ -478,8 +541,12 @@
     }
 
     @media (max-width: 900px) {
-      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .direction-strip, .metrics { grid-template-columns: 1fr 1fr; }
       .about-grid, .two-col, .cherry-box, .letter-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .direction-strip { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -491,12 +558,12 @@
 <body>
   <nav>
     <div class="wrap nav-inner">
-      <a class="brand" href="#inicio">MARIO A. PALOMO D. <span>/ PORTAFOLIO</span></a>
+      <a class="brand" href="#inicio">MARIO A. PALOMO D. <span>· DIRECTOR CREATIVO</span></a>
       <div class="nav-links">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#trayectoria">Formación</a>
         <a href="#cherry-films">CHERRY FILMS MX</a>
-        <a href="#proyectos">Archivos</a>
+        <a href="#proyectos">Proyectos</a>
       </div>
       <a class="btn" href="#contacto">Contacto</a>
     </div>
@@ -504,35 +571,51 @@
 
   <header class="hero" id="inicio">
     <div class="wrap">
-      <p class="kicker">Portafolio Personal · @Betoonz · Visual Storyteller · BGs · Rigging</p>
-      <h1>Mario A. Palomo D.</h1>
+      <div class="role-pill">Director Creativo · Creative Director</div>
+      <p class="kicker">Visión estética · Concepto · Narrativa · Dirección de equipos</p>
+      <h1>Director Creativo <span class="accent">&amp;</span> Audiovisual.</h1>
       <p class="hero-sub">
-        Animación 2D en Toon Boom Harmony (Cut-Out y Puppet), diseño de fondos, dirección creativa y modelado 3D en Maya desde San Luis Potosí, México.
+        Soy <strong>Mario A. Palomo D.</strong> Defino la visión estética, conceptual y narrativa de pilotos animados, piezas documentales y campañas audiovisuales; apruebo el rumbo artístico y coordino equipos desde el desarrollo hasta la entrega final en San Luis Potosí, México.
       </p>
       <div class="hero-actions">
-        <a class="btn" href="#proyectos">Ver piezas locales</a>
+        <a class="btn" href="#proyectos">Ver estructura</a>
         <a class="btn ghost" href="#cherry-films">Apartado CHERRY FILMS MX</a>
         <a class="btn ghost" href="#tarjeta">Tarjeta interactiva</a>
+      </div>
+
+      <div class="direction-strip">
+        <div>
+          <strong>Visión &amp; Concepto</strong>
+          <span>Universos visuales, tono narrativo y sistemas coherentes.</span>
+        </div>
+        <div>
+          <strong>Rumbo Artístico</strong>
+          <span>Storyboard, BGs, rigging 2D/3D y montaje con criterio.</span>
+        </div>
+        <div>
+          <strong>Coordinación</strong>
+          <span>Liderazgo de equipos, pilotos y entregas en CHERRY FILMS MX.</span>
+        </div>
       </div>
     </div>
   </header>
 
   <div class="marquee" aria-label="Hitos, estudios y convocatorias">
     <div class="marquee-track">
+      <span>DIRECCIÓN CREATIVA</span>
       <span>CHERRY FILMS MX</span>
       <span>CANACINE SLP</span>
       <span>FUNDACIÓN ELIC</span>
       <span>IDEATOON / PIXELATL</span>
       <span>EFD STUDIOS MX</span>
       <span>MEXAV · ESTUDIOS CHURUBUSCO</span>
-      <span>NUEVE9TV</span>
+      <span>DIRECCIÓN CREATIVA</span>
       <span>CHERRY FILMS MX</span>
       <span>CANACINE SLP</span>
       <span>FUNDACIÓN ELIC</span>
       <span>IDEATOON / PIXELATL</span>
       <span>EFD STUDIOS MX</span>
       <span>MEXAV · ESTUDIOS CHURUBUSCO</span>
-      <span>NUEVE9TV</span>
     </div>
   </div>
 
@@ -541,9 +624,9 @@
       <div class="about-grid">
         <div>
           <p class="kicker">Sobre mí</p>
-          <h2>Narrativa que se ve, se entiende y se recuerda.</h2>
+          <h2>Dirección creativa que se ve, se entiende y se recuerda.</h2>
           <p style="color: var(--muted); margin-top: 0.9rem;">
-            “May everything turn out just as you always imagined.” — Isaías 60:22. He liderado pilotos animados para TV/Web (<strong>NUEVE9TV</strong> y <strong>UTMSLP BIS</strong>), desarrollado la producción de un piloto para <strong>Fundación ELIC</strong> y trabajado en publicidad visual y 3D freelance desde 2020.
+            “May everything turn out just as you always imagined.” — Isaías 60:22. Como Director Creativo he liderado pilotos animados para TV/Web (<strong>NUEVE9TV</strong> y <strong>UTMSLP BIS</strong>), desarrollado la producción de un piloto para <strong>Fundación ELIC</strong> y trabajado en publicidad visual y 3D freelance desde 2020.
           </p>
         </div>
 
@@ -553,7 +636,7 @@
             <div class="chips">
               <span class="chip">Toon Boom Harmony</span>
               <span class="chip">Photoshop</span>
-              <span class="chip">Adobe Premiere</span>
+              <span class="chip">Premiere</span>
               <span class="chip">Storyboard &amp; BGs</span>
             </div>
           </div>
@@ -562,14 +645,14 @@
             <div class="chips">
               <span class="chip">Maya Autodesk</span>
               <span class="chip">Cut-Out &amp; Puppet</span>
-              <span class="chip">Producción Cinematográfica</span>
+              <span class="chip">Cine · CANACINE</span>
               <span class="chip">TSU Animación</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="metrics" style="margin-top: 2rem;">
+      <div class="metrics">
         <div class="metric"><strong>2020–26</strong><span>Freelance visual y 3D</span></div>
         <div class="metric"><strong>2026</strong><span>Diplomado CANACINE SLP</span></div>
         <div class="metric"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
@@ -642,7 +725,7 @@
           <p class="step-meta">Sociedad por Acciones Simplificada</p>
           <h3>CHERRY FILMS MX</h3>
           <p>
-            Proyecto y productora audiovisual fundada por Mario A. Palomo D. para el desarrollo de pilotos animados, piezas documentales, dirección creativa y carpetas de producción.
+            Productora audiovisual fundada por Mario A. Palomo D. bajo su Dirección Creativa para el desarrollo de pilotos animados, piezas documentales, identidad y carpetas de producción.
           </p>
         </div>
 
@@ -670,13 +753,13 @@
       </div>
 
       <div class="services-grid">
-        <article class="service-item"><span class="service-num">01</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
+        <article class="service-item"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
         <article class="service-item"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
-        <article class="service-item"><span class="service-num">03</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
-        <article class="service-item"><span class="service-num">04</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
+        <article class="service-item"><span class="service-num">03</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
+        <article class="service-item"><span class="service-num">04</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
         <article class="service-item"><span class="service-num">05</span><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></article>
         <article class="service-item"><span class="service-num">06</span><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></article>
-        <article class="service-item"><span class="service-num">07</span><h3>Dirección</h3><p>Producción de pilotos y equipos.</p></article>
+        <article class="service-item"><span class="service-num">07</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
         <article class="service-item"><span class="service-num">08</span><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></article>
       </div>
     </div>
@@ -686,7 +769,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker">Archivos locales (sin links a Wix)</p>
+          <p class="kicker">Diseño listo · Carga de archivos pendiente</p>
           <h2>Selección de piezas</h2>
         </div>
         <div class="filters">
@@ -698,37 +781,38 @@
 
       <div class="cards">
         <article class="card" data-category="cherry">
-          <div class="media">
-            <video controls preload="metadata" poster="assets/elic-pilot.jpg">
-              <source src="assets/elic-pilot.mp4" type="video/mp4" />
-            </video>
+          <div class="media-slot">
+            <strong>Reel / Piloto en preparación</strong>
+            <span>Slot listo para video final</span>
           </div>
           <div class="card-body">
-            <span class="asset-tag">assets/elic-pilot.mp4</span>
+            <span class="asset-tag">CHERRY FILMS MX · En edición</span>
             <h3>Piloto Fundación ELIC</h3>
             <p>Producción de piloto y piezas audiovisuales.</p>
           </div>
         </article>
 
         <article class="card" data-category="personal">
-          <div class="media">
-            <img src="assets/ideatoon-rig.jpg" alt="Convocatoria Ideatoon y Rigging 2D" />
+          <div class="media-slot">
+            <strong>Conceptos &amp; Rigs 2D</strong>
+            <span>Slot listo para captura o breakdown</span>
           </div>
           <div class="card-body">
-            <span class="asset-tag">assets/ideatoon-rig.jpg</span>
+            <span class="asset-tag">Personal · Próximamente</span>
             <h3>Ideatoon &amp; Rigging 2D</h3>
             <p>Desarrollo de concepto, BGs y rigs en Toon Boom Harmony.</p>
           </div>
         </article>
 
         <article class="card" data-category="personal">
-          <div class="media">
-            <img src="assets/mexav-efd.jpg" alt="EFD Studios MX y MEXAV Churubusco" />
+          <div class="media-slot">
+            <strong>Bitácora de industria</strong>
+            <span>Slot listo para foto o crónica</span>
           </div>
           <div class="card-body">
-            <span class="asset-tag">assets/mexav-efd.jpg</span>
+            <span class="asset-tag">Personal · Próximamente</span>
             <h3>EFD Studios MX &amp; MEXAV 2.ª Ed.</h3>
-            <p>Registro de visitas en Estudios Churubusco y bitácora de industria.</p>
+            <p>Registro de visitas en Estudios Churubusco y encuentros creativos.</p>
           </div>
         </article>
       </div>
@@ -739,10 +823,10 @@
     <div class="wrap letter-grid">
       <div>
         <p class="kicker">Cover Letter</p>
-        <h2>2D Visual Storyteller</h2>
+        <h2>Dirección Creativa &amp; Narrativa</h2>
         <div class="letter-box" style="margin-top: 1.25rem;">
-          <p><strong>Mario A. Palomo D.</strong> fusiona 2D Rigging, diseño digital para producciones animadas y narrativa audiovisual con enfoque en <strong>Photoshop, Adobe Premiere y Toon Boom Harmony</strong>.</p>
-          <p>Con experiencia en pilotos para <strong>NUEVE9TV</strong>, <strong>UTMSLP BIS</strong> y <strong>Fundación ELIC</strong>, además de formación en <strong>CANACINE SLP</strong>, combino rigor técnico y dirección creativa.</p>
+          <p><strong>Mario A. Palomo D.</strong> ejerce como <strong>Director Creativo</strong> definiendo la visión estética, conceptual y narrativa de proyectos animados y audiovisuales, con base técnica en <strong>Photoshop, Adobe Premiere y Toon Boom Harmony</strong>.</p>
+          <p>Con experiencia en pilotos para <strong>NUEVE9TV</strong>, <strong>UTMSLP BIS</strong> y <strong>Fundación ELIC</strong>, además de formación en <strong>CANACINE SLP</strong>, coordino equipos para que cada entrega mantenga coherencia y fuerza.</p>
         </div>
       </div>
 
@@ -750,7 +834,7 @@
         <div class="flip-wrap">
           <div class="flip-card" id="bizCard" tabindex="0" role="button" aria-label="Girar tarjeta de presentación">
             <div class="face front">
-              <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;">Portafolio Personal</span>
+              <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;">Director Creativo</span>
               <div>
                 <h3 style="font-size: 1.85rem;">Mario A. Palomo D.</h3>
                 <p style="font-size: 0.88rem; opacity: 0.92;">@Betoonz · CHERRY FILMS MX</p>
@@ -763,11 +847,11 @@
                 <p style="font-weight: 700;">artemisdiartstudio@gmail.com</p>
                 <p style="font-size: 0.85rem; color: var(--muted);">@artemisdi_art · @hey._.betoonz</p>
               </div>
-              <span style="font-size: 0.8rem; color: var(--muted);">CV.pdf pendiente en assets/</span>
+              <span style="font-size: 0.8rem; color: var(--muted);">Dossier y CV en preparación</span>
             </div>
           </div>
         </div>
-        <p class="hint">Tocá la tarjeta para darla vuelta</p>
+        <p class="hint">Toca la tarjeta para darla vuelta</p>
       </div>
     </div>
   </section>
@@ -781,7 +865,7 @@
   </div>
 
   <footer class="site-footer wrap">
-    <span>© 2026 Mario A. Palomo D. · CHERRY FILMS MX (S.L.P., México)</span>
+    <span>© 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX</span>
     <span>
       <a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> ·
       <a href="mailto:artemisdiartstudio@gmail.com">Correo</a>
