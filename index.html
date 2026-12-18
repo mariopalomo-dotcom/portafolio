@@ -231,9 +231,46 @@
       align-items: start;
     }
 
-    .hero-quote {
-      margin-top: 0.5rem;
+    .hero-side {
       justify-self: end;
+      display: grid;
+      gap: 1rem;
+      justify-items: end;
+      max-width: 270px;
+      width: 100%;
+    }
+
+    .profile-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface);
+      border: 1px solid rgba(207, 216, 227, 0.26);
+      padding: 0.45rem;
+      display: grid;
+      gap: 0.45rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(1.05);
+    }
+
+    .profile-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: var(--chrome);
+      opacity: 0.8;
+    }
+
+    .hero-quote {
+      margin-top: 0.25rem;
       max-width: 28ch;
       text-align: right;
       font-size: 0.88rem;
@@ -877,7 +914,8 @@
 
     @media (max-width: 900px) {
       .hero-top { grid-template-columns: 1fr; }
-      .hero-quote { justify-self: start; text-align: left; border-right: 0; border-left: 2px solid var(--accent); padding-right: 0; padding-left: 0.9rem; }
+      .hero-side { justify-self: start; justify-items: start; max-width: 240px; }
+      .hero-quote { text-align: left; border-right: 0; border-left: 2px solid var(--accent); padding-right: 0; padding-left: 0.9rem; }
       .direction-strip, .metrics { grid-template-columns: 1fr 1fr; }
       .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid { grid-template-columns: 1fr; }
     }
@@ -932,7 +970,16 @@
           </div>
         </div>
 
-        <p class="hero-quote">“May everything turn out just as you always imagined.” — Isaías 60:22.</p>
+        <div class="hero-side">
+          <div class="profile-frame grid-glow">
+            <img src="xdperfil%20copia%20sin%20ruido.jpg" alt="Retrato de Mario A. Palomo D." />
+            <div class="profile-meta">
+              <span>DIR.01</span>
+              <span>SLP.MX</span>
+            </div>
+          </div>
+          <p class="hero-quote">“May everything turn out just as you always imagined.” — Isaías 60:22.</p>
+        </div>
       </div>
 
       <div class="direction-strip grid-glow">
@@ -1322,7 +1369,7 @@
   <footer class="site-footer wrap">
     <span>© 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX</span>
     <span>
-      <a href="https://www.instagram.com/artemisdi_art/" target="_blank" rel="noopener">@artemisdi_art</a> ·
+      <a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> ·
       <a href="mailto:artemisdiartstudio@gmail.com">Correo</a>
     </span>
   </footer>
