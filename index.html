@@ -763,8 +763,8 @@
       background-image: url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.42;
-      filter: contrast(1.06) saturate(0.92);
+      opacity: 0.78;
+      filter: contrast(1.06) saturate(1.04) brightness(1.02);
       transform: scale(1.02);
       pointer-events: none;
       z-index: 0;
@@ -772,16 +772,16 @@
     }
 
     .aetheris-box:hover .aetheris-map-bg {
-      opacity: 0.56;
-      transform: scale(1.05);
+      opacity: 0.92;
+      transform: scale(1.04);
     }
 
     .aetheris-map-overlay {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(12, 13, 17, 0.86) 0%, rgba(12, 13, 17, 0.62) 50%, rgba(12, 13, 17, 0.84) 100%),
-        linear-gradient(180deg, rgba(12, 13, 17, 0.55) 0%, rgba(12, 13, 17, 0.72) 100%);
+        linear-gradient(90deg, rgba(12, 13, 17, 0.74) 0%, rgba(12, 13, 17, 0.26) 50%, rgba(12, 13, 17, 0.72) 100%),
+        linear-gradient(180deg, rgba(12, 13, 17, 0.28) 0%, rgba(12, 13, 17, 0.42) 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -792,7 +792,7 @@
     }
 
     .aetheris-box .highlight {
-      background: rgba(21, 22, 27, 0.82);
+      background: rgba(16, 17, 22, 0.76);
       backdrop-filter: blur(4px);
     }
 
