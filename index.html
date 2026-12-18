@@ -74,33 +74,46 @@
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 1rem 0;
-      flex-wrap: wrap;
+      padding: 0.85rem 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
 
     .brand {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       letter-spacing: 0.04em;
       font-size: 1.05rem;
+      opacity: 0.65;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
     }
+
+    .brand:hover { opacity: 1; }
 
     .brand span { color: var(--accent); }
 
     .nav-links {
       display: flex;
-      gap: 1.35rem;
+      align-items: center;
+      gap: 1.25rem;
       font-size: 0.88rem;
       color: var(--muted);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
-    .nav-links a {
+    .nav-links a:not(.btn) {
       position: relative;
+      white-space: nowrap;
       transition: color 0.2s ease;
     }
 
-    .nav-links a::after {
+    .nav-links a:not(.btn)::after {
       content: "";
       position: absolute;
       left: 0;
@@ -111,8 +124,15 @@
       transition: width 0.25s ease;
     }
 
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:not(.btn):hover { color: var(--text); }
+    .nav-links a:not(.btn):hover::after { width: 100%; }
+
+    .nav-links .btn {
+      padding: 0.45rem 0.95rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .btn {
       display: inline-flex;
@@ -944,8 +964,8 @@
         <a href="#trayectoria">Formación</a>
         <a href="#cherry-films">CHERRY FILMS MX</a>
         <a href="#proyectos">Proyectos</a>
+        <a class="btn" href="#contacto">Contacto</a>
       </div>
-      <a class="btn" href="#contacto">Contacto</a>
     </div>
   </nav>
 
@@ -1369,7 +1389,7 @@
   <footer class="site-footer wrap">
     <span>© 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX</span>
     <span>
-      <a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> ·
+      <a href="https://www.instagram.com/artemisdi_art/" target="_blank" rel="noopener">@artemisdi_art</a> ·
       <a href="mailto:artemisdiartstudio@gmail.com">Correo</a>
     </span>
   </footer>
