@@ -42,7 +42,7 @@
     a { color: inherit; text-decoration: none; }
 
     .wrap {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
@@ -72,7 +72,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(12, 12, 13, 0.88);
+      background: rgba(12, 12, 13, 0.9);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -94,8 +94,8 @@
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       letter-spacing: 0.04em;
-      font-size: 1.05rem;
-      opacity: 0.65;
+      font-size: 1rem;
+      opacity: 0.75;
       white-space: nowrap;
       flex-shrink: 0;
       transition: opacity 0.2s ease;
@@ -107,8 +107,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.2rem;
-      font-size: 0.88rem;
+      gap: 0.95rem;
+      font-size: 0.86rem;
       color: var(--muted);
       flex-wrap: nowrap;
       flex-shrink: 0;
@@ -135,7 +135,7 @@
     .nav-links a:not(.btn):hover::after { width: 100%; }
 
     .nav-links .btn {
-      padding: 0.45rem 0.95rem;
+      padding: 0.45rem 1rem;
       font-size: 0.82rem;
       white-space: nowrap;
       flex-shrink: 0;
@@ -148,8 +148,8 @@
       background: var(--accent);
       color: #0c0c0d;
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 0.65rem 1.2rem;
+      font-size: 0.88rem;
+      padding: 0.72rem 1.3rem;
       border-radius: 999px;
       border: 1px solid var(--accent);
       cursor: pointer;
@@ -172,16 +172,19 @@
       box-shadow: none;
     }
 
-    /* Hero + Lámpara + Canvas */
+    /* Hero más amplio para que la primera vista respire completa */
     .hero {
-      padding: 3.5rem 0 3.25rem;
+      min-height: calc(100svh - 58px);
+      padding: 4.5rem 0 4rem;
       border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
       background: var(--bg);
+      display: flex;
+      align-items: center;
       --lamp-x: 50%;
       --lamp-y: 42%;
-      --lamp-size: 320px;
+      --lamp-size: 340px;
     }
 
     .hero-bg-photo {
@@ -248,21 +251,25 @@
       z-index: 1;
     }
 
-    .hero > .wrap { position: relative; z-index: 2; }
+    .hero > .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
 
     .hero-top {
       display: grid;
-      grid-template-columns: 1.45fr 0.75fr;
-      gap: 2rem;
-      align-items: start;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2.4rem;
+      align-items: center;
     }
 
     .hero-side {
       justify-self: end;
       display: grid;
-      gap: 1rem;
+      gap: 1.1rem;
       justify-items: end;
-      max-width: 270px;
+      max-width: 310px;
       width: 100%;
     }
 
@@ -271,10 +278,10 @@
       aspect-ratio: 1 / 1;
       background: var(--surface);
       border: 1px solid rgba(207, 216, 227, 0.26);
-      padding: 0.45rem;
+      padding: 0.5rem;
       display: grid;
-      gap: 0.45rem;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      gap: 0.5rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
     }
 
     .profile-frame img {
@@ -288,21 +295,21 @@
       display: flex;
       justify-content: space-between;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       letter-spacing: 0.14em;
       color: var(--chrome);
-      opacity: 0.8;
+      opacity: 0.82;
     }
 
     .hero-quote {
-      margin-top: 0.25rem;
-      max-width: 28ch;
+      margin-top: 0.2rem;
+      max-width: 30ch;
       text-align: right;
-      font-size: 0.88rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      line-height: 1.55;
       color: var(--muted);
       border-right: 2px solid var(--accent);
-      padding-right: 0.9rem;
+      padding-right: 0.95rem;
       animation: floatQuote 5.5s ease-in-out infinite;
     }
 
@@ -318,13 +325,13 @@
       background: rgba(255, 92, 40, 0.14);
       border: 1px solid rgba(255, 92, 40, 0.5);
       color: var(--text);
-      padding: 0.35rem 0.85rem;
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .role-pill::before {
@@ -342,12 +349,12 @@
     }
 
     .kicker {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
     h1, h2, h3 {
@@ -359,27 +366,27 @@
     .hero h1 {
       font-family: 'Fredericka the Great', 'Syne', cursive;
       font-weight: 400;
-      font-size: clamp(2.8rem, 6.8vw, 5rem);
-      max-width: 17ch;
+      font-size: clamp(3.1rem, 7.2vw, 5.6rem);
+      max-width: 16ch;
       letter-spacing: 0.025em;
-      line-height: 1.08;
-      margin-bottom: 1.15rem;
+      line-height: 1.06;
+      margin-bottom: 1.25rem;
     }
 
     h1 .accent { color: var(--accent); }
 
     .hero-sub {
-      max-width: 66ch;
+      max-width: 64ch;
       color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 1.75rem;
+      font-size: 1.08rem;
+      margin-bottom: 1.9rem;
     }
 
     .hero-sub strong { color: var(--text); }
 
     .hero-actions {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
@@ -413,26 +420,26 @@
     .grid-glow > * { position: relative; z-index: 1; }
 
     .direction-strip {
-      margin-top: 2.25rem;
-      background: rgba(21, 21, 24, 0.88);
+      margin-top: 2.75rem;
+      background: rgba(21, 21, 24, 0.9);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 92, 40, 0.35);
       border-left: 4px solid var(--accent);
-      padding: 1.25rem 1.4rem;
+      padding: 1.45rem 1.65rem;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
     .direction-strip div strong {
       display: block;
       font-family: 'Syne', sans-serif;
-      font-size: 1rem;
+      font-size: 1.06rem;
       color: var(--text);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
     }
 
-    .direction-strip div span { font-size: 0.86rem; color: var(--muted); }
+    .direction-strip div span { font-size: 0.9rem; color: var(--muted); }
 
     .marquee {
       border-bottom: 1px solid var(--line);
@@ -463,7 +470,7 @@
     }
 
     section {
-      padding: 4.25rem 0;
+      padding: 4.5rem 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -638,11 +645,7 @@
       justify-content: center;
     }
 
-    .mini-thumb svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .mini-thumb svg { width: 100%; height: 100%; display: block; }
 
     .mini-thumb-badge {
       position: absolute;
@@ -1079,8 +1082,9 @@
     }
 
     @media (max-width: 900px) {
+      .hero { min-height: auto; padding: 3.25rem 0 3rem; }
       .hero-top { grid-template-columns: 1fr; }
-      .hero-side { justify-self: start; justify-items: start; max-width: 240px; }
+      .hero-side { justify-self: start; justify-items: start; max-width: 260px; }
       .hero-quote { text-align: left; border-right: 0; border-left: 2px solid var(--accent); padding-right: 0; padding-left: 0.9rem; }
       .direction-strip, .metrics { grid-template-columns: 1fr 1fr; }
       .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid { grid-template-columns: 1fr; }
@@ -1100,12 +1104,11 @@
 
   <nav>
     <div class="wrap nav-inner">
-      <a class="brand" href="#inicio">MARIO A. PALOMO D. <span>· DIRECTOR CREATIVO</span></a>
+      <a class="brand" href="#inicio">MARIO A. PALOMO D. <span>· DIR. CREATIVO</span></a>
       <div class="nav-links">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#trayectoria">Formación</a>
         <a href="#cherry-films">CHERRY FILMS MX</a>
-        <a href="#aetheris">Aetheris</a>
         <a href="#proyectos">Proyectos</a>
         <a class="btn" href="#contacto">Contacto</a>
       </div>
