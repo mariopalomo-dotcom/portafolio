@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mario A. Palomo D. — Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --cream-card: #fbf8f3;
+      --burgundy: #4a1525;
+      --burgundy-soft: #6f243b;
+      --ink: #241016;
+      --muted: #6b585e;
+      --line: rgba(74, 21, 37, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: flex-end;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--burgundy);
+    }
+
+    .bio {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--burgundy);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--burgundy);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media {
+      aspect-ratio: 16 / 10;
+      background: var(--burgundy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media video,
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--burgundy-soft);
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    a { color: var(--burgundy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">CHERRY FILMS MX · HEYBETOONZ</p>
+      <h1>Mario A. Palomo D.</h1>
+    </div>
+    <p class="bio">
+      Dirección audiovisual, animación 2D/3D, rigging y narrativa visual. Selección de piezas, pilotos y reels.
+    </p>
+  </header>
+
+  <main>
+    <div class="filters" role="tablist" aria-label="Filtrar proyectos">
+      <button class="filter-btn active" data-filter="all">Todo</button>
+      <button class="filter-btn" data-filter="cherry">CHERRY FILMS MX</button>
+      <button class="filter-btn" data-filter="animacion">Animación &amp; Rig</button>
+      <button class="filter-btn" data-filter="editorial">Editorial &amp; Arte</button>
+    </div>
+
+    <section class="grid" id="projects-grid">
+      <article class="card" data-category="cherry">
+        <div class="media">
+          <!-- Reemplaza poster y src con tu MP4 ligero o captura -->
+          <video controls preload="metadata" poster="assets/frame-doc.jpg">
+            <source src="assets/frame-doc.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="card-body">
+          <span class="tag">CHERRY FILMS MX · Documental</span>
+          <h2>FRAME 2026</h2>
+          <p>Producción y dirección documental en CEART San Luis Potosí.</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="animacion">
+        <div class="media">
+          <img src="assets/aetheris.jpg" alt="The World of Aetheris" />
+        </div>
+        <div class="card-body">
+          <span class="tag">Animación &amp; Rig · Piloto</span>
+          <h2>The World of Aetheris</h2>
+          <p>Desarrollo visual, personajes y producción general de serie animada.</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="editorial">
+        <div class="media">
+          <img src="assets/colors.jpg" alt="Colors — Dossier" />
+        </div>
+        <div class="card-body">
+          <span class="tag">Editorial &amp; Arte · Guion</span>
+          <h2>Colors</h2>
+          <p>Largometraje dramático, beat sheet y carpeta de producción.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 CHERRY FILMS MX</span>
+    <span>
+      <a href="https://www.instagram.com/hey._.betoonz/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://github.com/mariopalomo-dotcom" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
