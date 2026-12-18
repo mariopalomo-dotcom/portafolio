@@ -802,7 +802,7 @@
       transition: transform 0.35s ease;
     }
 
-    .media-slot::after {
+    .media-slot:not(.media-embed)::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -816,7 +816,20 @@
       pointer-events: none;
     }
 
-    .card:hover .media-slot { transform: scale(1.03); }
+    .media-slot.media-embed {
+      padding: 0;
+      background: #0c0c0d;
+      display: block;
+    }
+
+    .media-slot.media-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .card:hover .media-slot:not(.media-embed) { transform: scale(1.03); }
 
     .media-slot strong {
       font-family: 'Syne', sans-serif;
@@ -1231,7 +1244,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker">Diseño listo · Carga de archivos pendiente</p>
+          <p class="kicker">Selección activa · Vimeo integrado</p>
           <h2>Selección de piezas</h2>
         </div>
         <div class="filters">
@@ -1243,14 +1256,18 @@
 
       <div class="cards">
         <article class="card grid-glow" data-category="cherry">
-          <div class="media-slot">
-            <strong>Mini Corto FRAME 2026</strong>
-            <span>1 de 4 cortos · Sello CHERRY FILMS MX</span>
+          <div class="media-slot media-embed">
+            <iframe
+              src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              title="Mini Corto FRAME 2026 — CHERRY FILMS MX"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+              allowfullscreen
+              loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <span class="asset-tag">CHERRY FILMS MX · Corto 1/2</span>
             <h3>Mini Corto FRAME 2026</h3>
-            <p>Pieza breve desarrollada bajo el sello de la productora.</p>
+            <p>Pieza breve desarrollada bajo el sello de la productora. <a href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener" style="color: var(--accent-2); text-decoration: underline;">Ver en Vimeo ↗</a></p>
           </div>
         </article>
 
@@ -1389,7 +1406,7 @@
   <footer class="site-footer wrap">
     <span>© 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX</span>
     <span>
-      <a href="https://www.instagram.com/artemisdi_art/" target="_blank" rel="noopener">@artemisdi_art</a> ·
+      <a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> ·
       <a href="mailto:artemisdiartstudio@gmail.com">Correo</a>
     </span>
   </footer>
