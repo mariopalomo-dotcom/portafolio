@@ -15,45 +15,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* 70 / 30 / 10 Palette */
-      --bg: #E8DCC8;              /* 70% Base dominante */
-      --surface: #5E6B4E;         /* 30% Secundario estructural */
-      --surface-2: #4D5840;       /* 30% Secundario profundo */
-      --surface-3: #3B4432;       /* 30% Ficha editorial */
-      --ink: #1B2117;             /* Tinta oscura sobre #E8DCC8 */
-      --text: #F7F2E8;            /* Texto claro sobre oliva */
-      --muted: #DCE2D2;           /* Texto secundario sobre oliva */
-      --muted-ink: #4A5242;       /* Texto secundario sobre crema */
-      --accent: #F2577C;          /* 10% Acento principal */
-      --accent-2: #FF8AA6;        /* 10% Acento claro */
-      --accent-soft: #FFB3C6;     /* Etiquetas legibles sobre oliva */
-      --chrome: #E8DCC8;
-      --line: rgba(232, 220, 200, 0.24);
-      --line-ink: rgba(27, 33, 23, 0.16);
+      --page-bg: #0c0c0d;          /* Fondo general negro */
+      --c-cream: #E8DCC8;          /* 70% de los 3 colores */
+      --c-olive: #5E6B4E;          /* 30% de los 3 colores */
+      --c-olive-deep: #434D38;     /* Profundidad oliva */
+      --c-olive-dark: #2D3525;     /* Superficie oscura oliva */
+      --c-cherry: #F2577C;         /* 10% de los 3 colores */
+      --c-cherry-soft: #FF8AA6;    /* Acento claro */
+      --muted: #C9C1B2;
+      --line: rgba(232, 220, 200, 0.16);
+      --line-strong: rgba(232, 220, 200, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--page-bg);
+      color: var(--c-cream);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
     }
 
     body.modal-open { overflow: hidden; }
-
     a { color: inherit; text-decoration: none; }
 
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Línea de progreso al bajar */
+    /* Línea de progreso */
     .scroll-track {
       position: fixed;
       top: 0;
@@ -61,14 +51,14 @@
       width: 100%;
       height: 3px;
       z-index: 60;
-      background: rgba(94, 107, 78, 0.22);
+      background: rgba(232, 220, 200, 0.08);
       pointer-events: none;
     }
 
     .scroll-line {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--surface), var(--accent-2));
+      background: linear-gradient(90deg, var(--c-cherry), var(--c-olive), var(--c-cream));
       box-shadow: 0 0 12px rgba(242, 87, 124, 0.65);
       transition: width 0.08s linear;
     }
@@ -78,9 +68,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(232, 220, 200, 0.92);
+      background: rgba(12, 12, 13, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line-ink);
+      border-bottom: 1px solid var(--line);
     }
 
     .nav-inner {
@@ -101,22 +91,19 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       font-size: 0.98rem;
-      color: var(--ink);
-      opacity: 0.9;
+      color: var(--c-cream);
       white-space: nowrap;
       flex-shrink: 0;
-      transition: opacity 0.2s ease;
     }
 
-    .brand:hover { opacity: 1; }
-    .brand span { color: var(--accent); }
+    .brand span { color: var(--c-cherry); }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 1.05rem;
       font-size: 0.86rem;
-      color: var(--muted-ink);
+      color: var(--muted);
       flex-wrap: nowrap;
       flex-shrink: 0;
     }
@@ -134,60 +121,55 @@
       bottom: -4px;
       width: 0;
       height: 2px;
-      background: var(--accent);
+      background: var(--c-cherry);
       transition: width 0.25s ease;
     }
 
-    .nav-links a:not(.btn):hover { color: var(--ink); }
+    .nav-links a:not(.btn):hover { color: var(--c-cream); }
     .nav-links a:not(.btn):hover::after { width: 100%; }
 
-    .nav-links .btn {
-      padding: 0.45rem 1.05rem;
-      font-size: 0.82rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .nav-links .btn { padding: 0.45rem 1.05rem; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: var(--accent);
-      color: #FFF9F5;
+      background: var(--c-cherry);
+      color: #FFF8F6;
       font-weight: 700;
       font-size: 0.86rem;
       padding: 0.68rem 1.25rem;
       border-radius: 999px;
-      border: 1px solid var(--accent);
+      border: 1px solid var(--c-cherry);
       cursor: pointer;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(242, 87, 124, 0.34);
+      box-shadow: 0 8px 20px rgba(242, 87, 124, 0.35);
     }
 
     .btn.ghost {
-      background: rgba(94, 107, 78, 0.12);
-      color: var(--ink);
-      border-color: rgba(94, 107, 78, 0.45);
+      background: rgba(94, 107, 78, 0.28);
+      color: var(--c-cream);
+      border-color: rgba(94, 107, 78, 0.75);
     }
 
     .btn.ghost:hover {
-      border-color: var(--accent);
-      background: rgba(242, 87, 124, 0.12);
+      border-color: var(--c-cherry);
+      background: rgba(242, 87, 124, 0.16);
       box-shadow: none;
     }
 
-    /* Primera vista exacta */
+    /* Hero */
     .hero {
       min-height: calc(100svh - 102px);
       padding: 2.2rem 0;
-      border-bottom: 1px solid var(--line-ink);
+      border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
-      background: var(--bg);
+      background: var(--page-bg);
       display: flex;
       align-items: center;
       --lamp-x: 50%;
@@ -201,9 +183,9 @@
       background-image: url('Bg2Sketchbarco.jpg');
       background-size: cover;
       background-position: center;
-      filter: saturate(0.85) contrast(1.04) brightness(0.95);
+      filter: saturate(0.95) contrast(1.06) brightness(0.65);
       transform: scale(1.03);
-      opacity: 0.12;
+      opacity: 0.14;
       pointer-events: none;
       z-index: 0;
     }
@@ -214,19 +196,9 @@
       background-image: url('Bg2Sketchbarco.jpg');
       background-size: cover;
       background-position: center;
-      filter: saturate(1.1) contrast(1.06) brightness(0.85);
-      -webkit-mask-image: radial-gradient(
-        circle var(--lamp-size) at var(--lamp-x) var(--lamp-y),
-        rgba(0, 0, 0, 0.85) 0%,
-        rgba(0, 0, 0, 0.4) 48%,
-        transparent 76%
-      );
-      mask-image: radial-gradient(
-        circle var(--lamp-size) at var(--lamp-x) var(--lamp-y),
-        rgba(0, 0, 0, 0.85) 0%,
-        rgba(0, 0, 0, 0.4) 48%,
-        transparent 76%
-      );
+      filter: saturate(1.15) contrast(1.08) brightness(0.95);
+      -webkit-mask-image: radial-gradient(circle var(--lamp-size) at var(--lamp-x) var(--lamp-y), rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 48%, transparent 76%);
+      mask-image: radial-gradient(circle var(--lamp-size) at var(--lamp-x) var(--lamp-y), rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 48%, transparent 76%);
       opacity: 0;
       pointer-events: none;
       z-index: 0;
@@ -239,34 +211,16 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(
-          circle calc(var(--lamp-size) * 0.9) at var(--lamp-x) var(--lamp-y),
-          rgba(242, 87, 124, 0.18),
-          rgba(94, 107, 78, 0.14) 45%,
-          transparent 75%
-        ),
-        linear-gradient(180deg, rgba(232, 220, 200, 0.65) 0%, rgba(232, 220, 200, 0.9) 100%);
+        radial-gradient(circle calc(var(--lamp-size) * 0.9) at var(--lamp-x) var(--lamp-y), rgba(242, 87, 124, 0.18), rgba(94, 107, 78, 0.12) 45%, transparent 75%),
+        linear-gradient(180deg, rgba(12, 12, 13, 0.55) 0%, rgba(12, 12, 13, 0.86) 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    #heroGridCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
+    #heroGridCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     .hero > .wrap { position: relative; z-index: 2; width: 100%; }
 
-    .hero-top {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 2rem;
-      align-items: center;
-    }
+    .hero-top { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 2rem; align-items: center; }
 
     .hero-side {
       justify-self: end;
@@ -280,12 +234,12 @@
     .profile-frame {
       width: 100%;
       aspect-ratio: 1 / 1;
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.28);
+      background: var(--c-olive-dark);
+      border: 1px solid rgba(94, 107, 78, 0.7);
       padding: 0.45rem;
       display: grid;
       gap: 0.45rem;
-      box-shadow: 0 16px 36px rgba(27, 33, 23, 0.22);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
     }
 
     .profile-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -296,8 +250,8 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.66rem;
       letter-spacing: 0.14em;
-      color: var(--text);
-      opacity: 0.9;
+      color: var(--c-cream);
+      opacity: 0.88;
     }
 
     .hero-quote {
@@ -306,8 +260,8 @@
       text-align: right;
       font-size: 0.86rem;
       line-height: 1.5;
-      color: var(--muted-ink);
-      border-right: 2px solid var(--accent);
+      color: var(--muted);
+      border-right: 2px solid var(--c-cherry);
       padding-right: 0.9rem;
       animation: floatQuote 5.5s ease-in-out infinite;
     }
@@ -321,9 +275,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(94, 107, 78, 0.16);
-      border: 1px solid rgba(94, 107, 78, 0.55);
-      color: var(--ink);
+      background: rgba(94, 107, 78, 0.25);
+      border: 1px solid rgba(94, 107, 78, 0.75);
+      color: var(--c-cream);
       padding: 0.34rem 0.85rem;
       border-radius: 999px;
       font-size: 0.76rem;
@@ -338,7 +292,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--c-cherry);
       animation: pulseDot 2.2s ease-in-out infinite;
     }
 
@@ -351,16 +305,12 @@
       font-size: 0.74rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--c-cherry-soft);
       font-weight: 700;
       margin-bottom: 0.75rem;
     }
 
-    h1, h2, h3 {
-      font-family: 'Syne', sans-serif;
-      letter-spacing: -0.02em;
-      line-height: 1.02;
-    }
+    h1, h2, h3 { font-family: 'Syne', sans-serif; letter-spacing: -0.02em; line-height: 1.02; }
 
     .hero h1 {
       font-family: 'Fredericka the Great', 'Syne', cursive;
@@ -370,20 +320,13 @@
       letter-spacing: 0.025em;
       line-height: 1.04;
       margin-bottom: 1rem;
-      color: var(--ink);
+      color: var(--c-cream);
     }
 
-    h1 .accent { color: var(--accent); }
+    h1 .accent { color: var(--c-cherry); }
 
-    .hero-sub {
-      max-width: 58ch;
-      color: var(--muted-ink);
-      font-size: 0.98rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-sub strong { color: var(--ink); }
-
+    .hero-sub { max-width: 58ch; color: var(--muted); font-size: 0.98rem; margin-bottom: 1.5rem; }
+    .hero-sub strong { color: var(--c-cream); }
     .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 
     .grid-glow { position: relative; overflow: hidden; }
@@ -394,12 +337,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1px;
-      background: radial-gradient(
-        240px circle at var(--mx, -999px) var(--my, -999px),
-        rgba(232, 220, 200, 0.85),
-        rgba(242, 87, 124, 0.95) 38%,
-        transparent 75%
-      );
+      background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), var(--c-cream), var(--c-cherry) 42%, transparent 75%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
@@ -414,29 +352,22 @@
 
     .direction-strip {
       margin-top: 2rem;
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
-      border-left: 4px solid var(--accent);
+      background: rgba(94, 107, 78, 0.24);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(94, 107, 78, 0.65);
+      border-left: 4px solid var(--c-cherry);
       padding: 1.25rem 1.5rem;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.35rem;
-      color: var(--text);
     }
 
-    .direction-strip div strong {
-      display: block;
-      font-family: 'Syne', sans-serif;
-      font-size: 1rem;
-      color: var(--text);
-      margin-bottom: 0.22rem;
-    }
-
+    .direction-strip div strong { display: block; font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--c-cream); margin-bottom: 0.22rem; }
     .direction-strip div span { font-size: 0.85rem; color: var(--muted); }
 
     .marquee {
-      border-bottom: 1px solid var(--line-ink);
-      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      background: rgba(94, 107, 78, 0.28);
       padding: 0.8rem 0;
       overflow: hidden;
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
@@ -452,80 +383,54 @@
       font-size: 0.78rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--text);
+      color: var(--c-cream);
       font-weight: 700;
       animation: scrollX 26s linear infinite;
     }
 
-    @keyframes scrollX {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
+    @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    section { padding: 4.5rem 0; border-bottom: 1px solid var(--line-ink); }
+    section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
 
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-
-    h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--ink); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--c-cream); }
 
     .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; }
-    .about-copy { color: var(--muted-ink); margin-top: 0.9rem; }
-    .about-copy strong { color: var(--ink); }
+    .about-copy { color: var(--muted); margin-top: 0.9rem; }
+    .about-copy strong { color: var(--c-cream); }
 
     .tools-group {
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
+      background: rgba(94, 107, 78, 0.25);
+      border: 1px solid rgba(94, 107, 78, 0.65);
       padding: 1.4rem;
       display: grid;
       gap: 1rem;
-      color: var(--text);
     }
 
-    .tools-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent-soft);
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-    }
-
+    .tools-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--c-cherry-soft); font-weight: 700; margin-bottom: 0.45rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .chip {
       font-size: 0.8rem;
       padding: 0.35rem 0.75rem;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: rgba(94, 107, 78, 0.36);
       border: 1px solid var(--line);
-      color: var(--text);
+      color: var(--c-cream);
       white-space: nowrap;
     }
 
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-top: 2rem;
-    }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
 
     .metric {
       position: relative;
-      background: linear-gradient(180deg, rgba(232, 220, 200, 0.08), transparent 45%), var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
+      background: linear-gradient(180deg, rgba(94, 107, 78, 0.28), rgba(94, 107, 78, 0.12));
+      border: 1px solid rgba(94, 107, 78, 0.65);
       padding: 1.35rem;
       min-height: 112px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: var(--text);
     }
 
     .metric::before {
@@ -536,96 +441,64 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.66rem;
       letter-spacing: 0.14em;
-      color: rgba(232, 220, 200, 0.65);
+      color: rgba(232, 220, 200, 0.55);
     }
 
-    .metric strong {
-      display: block;
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
-      color: var(--accent-soft);
-      font-variant-numeric: tabular-nums;
-    }
-
+    .metric strong { display: block; font-family: 'Syne', sans-serif; font-size: 2.2rem; color: var(--c-cherry-soft); font-variant-numeric: tabular-nums; }
     .metric span { font-size: 0.85rem; color: var(--muted); }
 
     .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 
     .panel {
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
+      background: rgba(94, 107, 78, 0.22);
+      border: 1px solid rgba(94, 107, 78, 0.62);
       padding: 1.5rem;
-      color: var(--text);
     }
 
-    .panel h3 { font-size: 1.45rem; margin-bottom: 0.9rem; color: var(--text); }
-    .panel .kicker { color: var(--accent-soft); }
-
+    .panel h3 { font-size: 1.45rem; margin-bottom: 0.9rem; color: var(--c-cream); }
     .item-list { list-style: none; display: grid; gap: 1rem; }
     .item-list li { border-top: 1px solid var(--line); padding-top: 0.85rem; }
     .item-list li:first-child { border-top: 0; padding-top: 0; }
-    .step-meta {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent-soft);
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      display: block;
-    }
+    .step-meta { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--c-cherry-soft); font-weight: 700; margin-bottom: 0.35rem; display: block; }
     .item-list p { font-size: 0.9rem; color: var(--muted); }
-    .item-list strong { color: var(--text); }
+    .item-list strong { color: var(--c-cream); }
 
-    .compact-badges {
-      margin-top: 1.15rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .compact-badges { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
-    /* CHERRY FILMS MX Case Studies */
+    /* CHERRY FILMS MX */
     .cherry-box {
-      background: linear-gradient(135deg, var(--surface-2), var(--surface));
-      border: 1px solid rgba(242, 87, 124, 0.55);
+      background: linear-gradient(135deg, rgba(94, 107, 78, 0.28), rgba(12, 12, 13, 0.92));
+      border: 1px solid rgba(242, 87, 124, 0.5);
       padding: 2rem;
       display: grid;
       grid-template-columns: 1fr 1.2fr;
       gap: 1.5rem;
       align-items: start;
-      color: var(--text);
     }
 
-    .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; color: var(--text); }
+    .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; color: var(--c-cream); }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
-
     .cherry-highlights { display: grid; gap: 0.85rem; }
 
     .highlight {
-      background: rgba(27, 33, 23, 0.42);
+      background: rgba(12, 12, 13, 0.75);
       border: 1px solid var(--line);
       padding: 0.95rem 1rem;
       display: grid;
       gap: 0.35rem;
     }
 
-    .highlight strong { display: block; font-size: 0.94rem; color: var(--text); }
+    .highlight strong { display: block; font-size: 0.94rem; color: var(--c-cream); }
     .highlight span { font-size: 0.83rem; color: var(--muted); }
 
-    .mini-preview-row {
-      display: grid;
-      grid-template-columns: 156px 1fr;
-      gap: 0.95rem;
-      align-items: center;
-    }
+    .mini-preview-row { display: grid; grid-template-columns: 156px 1fr; gap: 0.95rem; align-items: center; }
 
     .mini-thumb {
       position: relative;
       width: 156px;
       aspect-ratio: 16 / 9;
-      background: var(--surface-3);
-      border: 1px solid var(--line);
+      background: var(--c-olive-dark);
+      border: 1px solid var(--line-strong);
       overflow: hidden;
       cursor: pointer;
       padding: 0;
@@ -639,8 +512,8 @@
     .mini-thumb-badge {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(27, 33, 23, 0.2), rgba(27, 33, 23, 0.72));
-      color: var(--text);
+      background: linear-gradient(180deg, rgba(12, 12, 13, 0.25), rgba(12, 12, 13, 0.72));
+      color: var(--c-cream);
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -648,22 +521,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .mini-thumb:hover .mini-thumb-badge {
-      background: rgba(242, 87, 124, 0.94);
-      color: #FFF9F5;
-    }
+    .mini-thumb:hover .mini-thumb-badge { background: rgba(242, 87, 124, 0.92); color: #FFF8F6; }
 
     .mini-meta { display: grid; gap: 0.25rem; min-width: 0; }
-    .case-specs { font-size: 0.74rem; color: var(--chrome); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .case-specs { font-size: 0.74rem; color: var(--c-cream); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; opacity: 0.85; }
     .mini-actions { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.25rem; flex-wrap: wrap; }
 
     .mini-open-btn {
       background: transparent;
-      border: 1px solid var(--accent-soft);
-      color: var(--text);
+      border: 1px solid var(--c-cherry-soft);
+      color: var(--c-cream);
       border-radius: 999px;
       padding: 0.24rem 0.7rem;
       font-size: 0.74rem;
@@ -671,17 +540,10 @@
       cursor: pointer;
     }
 
-    .mini-open-btn:hover { background: var(--accent); border-color: var(--accent); color: #FFF9F5; }
-    .highlight-link { font-size: 0.76rem; color: var(--accent-soft); text-decoration: underline; }
+    .mini-open-btn:hover { background: var(--c-cherry); border-color: var(--c-cherry); color: #FFF8F6; }
+    .highlight-link { font-size: 0.76rem; color: var(--c-cherry-soft); text-decoration: underline; }
 
-    /* Fondo de mapa en The World of Aetheris */
-    .aetheris-box {
-      position: relative;
-      overflow: hidden;
-      margin-top: 2rem;
-      background: var(--surface-3);
-      border-color: rgba(232, 220, 200, 0.45);
-    }
+    .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: rgba(94, 107, 78, 0.85); }
 
     .aetheris-map-bg {
       position: absolute;
@@ -689,45 +551,37 @@
       background-image: url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.72;
-      filter: contrast(1.05) saturate(0.95) brightness(0.96);
+      opacity: 0.74;
+      filter: contrast(1.06) saturate(1.02) brightness(0.95);
       transform: scale(1.02);
       pointer-events: none;
       z-index: 0;
       transition: opacity 0.4s ease, transform 0.5s ease;
     }
 
-    .aetheris-box:hover .aetheris-map-bg { opacity: 0.88; transform: scale(1.04); }
+    .aetheris-box:hover .aetheris-map-bg { opacity: 0.9; transform: scale(1.04); }
 
     .aetheris-map-overlay {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(27, 33, 23, 0.84) 0%, rgba(94, 107, 78, 0.34) 50%, rgba(27, 33, 23, 0.84) 100%),
-        linear-gradient(180deg, rgba(27, 33, 23, 0.35) 0%, rgba(27, 33, 23, 0.55) 100%);
+        linear-gradient(90deg, rgba(12, 12, 13, 0.82) 0%, rgba(94, 107, 78, 0.24) 50%, rgba(12, 12, 13, 0.82) 100%),
+        linear-gradient(180deg, rgba(12, 12, 13, 0.35) 0%, rgba(12, 12, 13, 0.55) 100%);
       pointer-events: none;
       z-index: 0;
     }
 
     .aetheris-box > :not(.aetheris-map-bg):not(.aetheris-map-overlay) { position: relative; z-index: 1; }
-    .aetheris-box .highlight { background: rgba(27, 33, 23, 0.8); backdrop-filter: blur(4px); }
-    .aetheris-box .step-meta { color: var(--accent-soft); }
+    .aetheris-box .highlight { background: rgba(12, 12, 13, 0.8); backdrop-filter: blur(4px); }
 
-    .cherry-script-grid {
-      margin-top: 1.25rem;
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
+    .cherry-script-grid { margin-top: 1.25rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; align-items: start; }
 
     .script-preview {
-      background: var(--surface-3);
-      border: 1px dashed var(--accent-soft);
+      background: rgba(94, 107, 78, 0.22);
+      border: 1px dashed var(--c-cherry-soft);
       padding: 1.5rem;
       display: grid;
       gap: 0.75rem;
-      color: var(--text);
     }
 
     .script-hud {
@@ -737,7 +591,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.72rem;
       letter-spacing: 0.12em;
-      color: var(--chrome);
+      color: var(--c-cream);
       border-bottom: 1px solid var(--line);
       padding-bottom: 0.5rem;
     }
@@ -745,8 +599,8 @@
     .script-lines {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
-      color: var(--text);
-      background: rgba(27, 33, 23, 0.65);
+      color: var(--c-cream);
+      background: rgba(12, 12, 13, 0.82);
       border: 1px solid var(--line);
       padding: 1rem;
       display: grid;
@@ -758,26 +612,25 @@
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
 
     .service-item {
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
+      background: rgba(94, 107, 78, 0.22);
+      border: 1px solid rgba(94, 107, 78, 0.62);
       padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.75rem;
-      color: var(--text);
     }
 
-    .service-num { font-size: 0.78rem; color: var(--accent-soft); font-weight: 700; letter-spacing: 0.14em; }
-    .service-item h3 { font-size: 1.35rem; color: var(--text); }
+    .service-num { font-size: 0.78rem; color: var(--c-cherry-soft); font-weight: 700; letter-spacing: 0.14em; }
+    .service-item h3 { font-size: 1.35rem; color: var(--c-cream); }
     .service-item p { font-size: 0.86rem; color: var(--muted); }
 
     .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     .filter-btn {
       background: transparent;
-      color: var(--ink);
-      border: 1px solid rgba(94, 107, 78, 0.45);
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
       padding: 0.45rem 0.95rem;
       border-radius: 999px;
       font-size: 0.83rem;
@@ -786,25 +639,23 @@
     }
 
     .filter-btn.active,
-    .filter-btn:hover { background: var(--accent); color: #FFF9F5; border-color: var(--accent); }
+    .filter-btn:hover { background: var(--c-cherry); color: #FFF8F6; border-color: var(--c-cherry); }
 
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
+      background: rgba(94, 107, 78, 0.24);
+      border: 1px solid rgba(94, 107, 78, 0.65);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      color: var(--text);
     }
 
-    /* Portadas uniformes sin marcos negros de Vimeo */
     .media-slot {
       position: relative;
       aspect-ratio: 16 / 10;
-      background: var(--surface-3);
+      background: var(--c-olive-dark);
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
@@ -814,74 +665,51 @@
       overflow: hidden;
     }
 
-    .media-slot.media-poster {
-      background: linear-gradient(155deg, #2d3625 0%, var(--surface-2) 62%, #5c2b38 100%);
-      cursor: pointer;
-      border-left: 0;
-      border-right: 0;
-      border-top: 0;
-      width: 100%;
-      text-align: left;
-    }
+    .media-slot.media-embed { padding: 0; background: #0c0c0d; display: block; }
+    .media-slot.media-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    .media-slot.media-poster::after {
-      content: "▶ VER EN MODAL";
-      position: absolute;
-      top: 0.9rem;
-      right: 0.9rem;
-      background: rgba(27, 33, 23, 0.78);
-      border: 1px solid rgba(232, 220, 200, 0.35);
-      color: var(--text);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 0.28rem 0.6rem;
-      border-radius: 999px;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .media-slot.media-poster:hover::after {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFF9F5;
-    }
-
-    .media-slot.media-draft {
-      background: linear-gradient(160deg, var(--surface-3) 0%, var(--surface-2) 100%);
-    }
+    .media-slot.media-draft { background: linear-gradient(160deg, var(--c-olive-dark) 0%, var(--c-olive-deep) 100%); }
 
     .media-slot.media-map {
       background-image:
-        linear-gradient(180deg, rgba(27, 33, 23, 0.18) 25%, rgba(27, 33, 23, 0.82) 100%),
+        linear-gradient(180deg, rgba(12, 12, 13, 0.18) 25%, rgba(12, 12, 13, 0.84) 100%),
         url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
     }
 
-    .slot-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.16em;
-      color: var(--accent-soft);
-      margin-bottom: 0.2rem;
-    }
-
-    .media-slot strong { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--text); }
+    .slot-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--c-cherry-soft); margin-bottom: 0.2rem; }
+    .media-slot strong { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--c-cream); }
     .media-slot span { font-size: 0.8rem; color: var(--muted); }
 
     .card-body { padding: 1.35rem; display: grid; gap: 0.45rem; }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-    .card h3 { font-size: 1.3rem; color: var(--text); }
+    .card h3 { font-size: 1.3rem; color: var(--c-cream); }
     .card p { font-size: 0.88rem; color: var(--muted); }
-    .asset-tag { font-size: 0.74rem; color: var(--accent-soft); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .card-link { font-size: 0.76rem; color: var(--chrome); text-decoration: underline; white-space: nowrap; }
+    .asset-tag { font-size: 0.74rem; color: var(--c-cherry-soft); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .card-link { font-size: 0.76rem; color: var(--c-cream); text-decoration: underline; white-space: nowrap; }
+
+    .card-expand-btn {
+      margin-top: 0.35rem;
+      justify-self: start;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--c-cream);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-expand-btn:hover { border-color: var(--c-cherry); background: var(--c-cherry); color: #FFF8F6; }
 
     /* Modal reproductor ampliado */
     .video-modal {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(27, 33, 23, 0.88);
+      background: rgba(8, 8, 10, 0.9);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -893,9 +721,9 @@
 
     .video-modal-box {
       width: min(940px, 100%);
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      box-shadow: 0 24px 60px rgba(27, 33, 23, 0.55);
+      background: var(--c-olive-dark);
+      border: 1px solid var(--c-cherry);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       overflow: hidden;
     }
 
@@ -906,15 +734,15 @@
       gap: 1rem;
       padding: 0.85rem 1.15rem;
       border-bottom: 1px solid var(--line);
-      background: var(--surface-2);
+      background: #0c0c0d;
     }
 
-    .video-modal-title { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--text); }
+    .video-modal-title { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--c-cream); }
 
     .video-modal-close {
       background: transparent;
-      border: 1px solid var(--line);
-      color: var(--text);
+      border: 1px solid var(--line-strong);
+      color: var(--c-cream);
       width: 34px;
       height: 34px;
       border-radius: 999px;
@@ -922,17 +750,16 @@
       cursor: pointer;
     }
 
-    .video-modal-close:hover { border-color: var(--accent); background: var(--accent); color: #FFF9F5; }
-
-    .video-modal-frame { width: 100%; aspect-ratio: 16 / 9; background: var(--surface-3); }
+    .video-modal-close:hover { border-color: var(--c-cherry); background: var(--c-cherry); color: #FFF8F6; }
+    .video-modal-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .video-modal-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
     .letter-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 2rem; align-items: center; }
 
     .letter-box {
-      background: var(--surface);
-      border: 1px solid rgba(27, 33, 23, 0.25);
-      border-left: 4px solid var(--accent);
+      background: rgba(94, 107, 78, 0.22);
+      border: 1px solid rgba(94, 107, 78, 0.65);
+      border-left: 4px solid var(--c-cherry);
       padding: 1.5rem;
       display: grid;
       gap: 0.8rem;
@@ -940,8 +767,7 @@
       color: var(--muted);
     }
 
-    .letter-box strong { color: var(--text); }
-
+    .letter-box strong { color: var(--c-cream); }
     .flip-wrap { perspective: 1000px; }
 
     .flip-card {
@@ -964,18 +790,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(232, 220, 200, 0.38);
+      border: 1px solid rgba(232, 220, 200, 0.32);
     }
 
-    .face.front { background: linear-gradient(135deg, var(--surface-2), var(--accent)); color: #FFF9F5; }
-    .face.back { background: linear-gradient(160deg, var(--surface), var(--surface-2)); color: var(--text); transform: rotateY(180deg); }
+    .face.front { background: linear-gradient(135deg, var(--c-olive), var(--c-cherry)); color: #FFF8F6; }
+    .face.back { background: linear-gradient(160deg, var(--c-olive-dark), #0c0c0d); color: var(--c-cream); transform: rotateY(180deg); }
 
-    .hint { text-align: center; font-size: 0.8rem; color: var(--muted-ink); margin-top: 0.7rem; }
+    .hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
 
-    .cta-band { padding: 4rem 0; text-align: center; border-bottom: 1px solid var(--line-ink); }
+    .cta-band { padding: 4rem 0; text-align: center; border-bottom: 1px solid var(--line); }
     .cta-band h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 1rem; }
     .cta-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-    .copy-status { margin-top: 0.75rem; font-size: 0.84rem; color: var(--accent); font-weight: 600; min-height: 1.2em; }
+    .copy-status { margin-top: 0.75rem; font-size: 0.84rem; color: var(--c-cherry-soft); font-weight: 600; min-height: 1.2em; }
 
     footer.site-footer {
       padding: 2rem 0 3rem;
@@ -984,18 +810,16 @@
       flex-wrap: wrap;
       gap: 1rem;
       font-size: 0.86rem;
-      color: var(--muted-ink);
+      color: var(--muted);
     }
 
-    @media (max-width: 980px) {
-      .cards { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 
     @media (max-width: 900px) {
       .hero { min-height: auto; padding: 3.25rem 0 3rem; }
       .hero-top { grid-template-columns: 1fr; }
       .hero-side { justify-self: start; justify-items: start; max-width: 260px; }
-      .hero-quote { text-align: left; border-right: 0; border-left: 2px solid var(--accent); padding-right: 0; padding-left: 0.9rem; }
+      .hero-quote { text-align: left; border-right: 0; border-left: 2px solid var(--c-cherry); padding-right: 0; padding-left: 0.9rem; }
       .direction-strip, .metrics { grid-template-columns: 1fr 1fr; }
       .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid { grid-template-columns: 1fr; }
     }
@@ -1009,9 +833,7 @@
   </style>
 </head>
 <body>
-  <div class="scroll-track" aria-hidden="true">
-    <div class="scroll-line" id="scrollLine"></div>
-  </div>
+  <div class="scroll-track" aria-hidden="true"><div class="scroll-line" id="scrollLine"></div></div>
 
   <nav>
     <div class="wrap nav-inner">
@@ -1050,48 +872,24 @@
         <div class="hero-side">
           <div class="profile-frame grid-glow">
             <img src="xdperfil%20copia%20sin%20ruido.jpg" alt="Retrato de Mario A. Palomo D." />
-            <div class="profile-meta">
-              <span>DIR.01</span>
-              <span>SLP.MX</span>
-            </div>
+            <div class="profile-meta"><span>DIR.01</span><span>SLP.MX</span></div>
           </div>
           <p class="hero-quote">“May everything turn out just as you always imagined.” — Isaías 60:22.</p>
         </div>
       </div>
 
       <div class="direction-strip grid-glow">
-        <div>
-          <strong>Visión &amp; Concepto</strong>
-          <span>Universos visuales, tono narrativo y sistemas coherentes.</span>
-        </div>
-        <div>
-          <strong>Rumbo Artístico</strong>
-          <span>Storyboard, BGs, rigging 2D/3D y montaje con criterio.</span>
-        </div>
-        <div>
-          <strong>Coordinación</strong>
-          <span>Liderazgo de equipos, pilotos y entregas en CHERRY FILMS MX.</span>
-        </div>
+        <div><strong>Visión &amp; Concepto</strong><span>Universos visuales, tono narrativo y sistemas coherentes.</span></div>
+        <div><strong>Rumbo Artístico</strong><span>Storyboard, BGs, rigging 2D/3D y montaje con criterio.</span></div>
+        <div><strong>Coordinación</strong><span>Liderazgo de equipos, pilotos y entregas en CHERRY FILMS MX.</span></div>
       </div>
     </div>
   </header>
 
   <div class="marquee" aria-label="Dirección, productora y coproducción">
     <div class="marquee-track">
-      <span>✦ DIRECCIÓN CREATIVA</span>
-      <span>/// CHERRY FILMS MX</span>
-      <span>✦ FRAME 2026</span>
-      <span>/// UTMSLP</span>
-      <span>✦ CEART SLP</span>
-      <span>/// CANACINE SLP</span>
-      <span>✦ FUNDACIÓN ELIC</span>
-      <span>✦ DIRECCIÓN CREATIVA</span>
-      <span>/// CHERRY FILMS MX</span>
-      <span>✦ FRAME 2026</span>
-      <span>/// UTMSLP</span>
-      <span>✦ CEART SLP</span>
-      <span>/// CANACINE SLP</span>
-      <span>✦ FUNDACIÓN ELIC</span>
+      <span>✦ DIRECCIÓN CREATIVA</span><span>/// CHERRY FILMS MX</span><span>✦ FRAME 2026</span><span>/// UTMSLP</span><span>✦ CEART SLP</span><span>/// CANACINE SLP</span><span>✦ FUNDACIÓN ELIC</span>
+      <span>✦ DIRECCIÓN CREATIVA</span><span>/// CHERRY FILMS MX</span><span>✦ FRAME 2026</span><span>/// UTMSLP</span><span>✦ CEART SLP</span><span>/// CANACINE SLP</span><span>✦ FUNDACIÓN ELIC</span>
     </div>
   </div>
 
@@ -1109,21 +907,11 @@
         <div class="tools-group grid-glow">
           <div>
             <p class="tools-label">Animación &amp; Post</p>
-            <div class="chips">
-              <span class="chip">Toon Boom Harmony</span>
-              <span class="chip">Photoshop</span>
-              <span class="chip">Premiere</span>
-              <span class="chip">Storyboard &amp; BGs</span>
-            </div>
+            <div class="chips"><span class="chip">Toon Boom Harmony</span><span class="chip">Photoshop</span><span class="chip">Premiere</span><span class="chip">Storyboard &amp; BGs</span></div>
           </div>
           <div>
             <p class="tools-label">3D &amp; Cine</p>
-            <div class="chips">
-              <span class="chip">Maya Autodesk</span>
-              <span class="chip">Cut-Out &amp; Puppet</span>
-              <span class="chip">Cine · CANACINE</span>
-              <span class="chip">TSU Animación</span>
-            </div>
+            <div class="chips"><span class="chip">Maya Autodesk</span><span class="chip">Cut-Out &amp; Puppet</span><span class="chip">Cine · CANACINE</span><span class="chip">TSU Animación</span></div>
           </div>
         </div>
       </div>
@@ -1143,22 +931,10 @@
         <p class="kicker">Formación</p>
         <h3>Académica y cinematográfica</h3>
         <ul class="item-list">
-          <li>
-            <span class="step-meta">2026 – 2027 · UTMSLP</span>
-            <p>Licenciatura en Diseño Digital y Producción Audiovisual.</p>
-          </li>
-          <li>
-            <span class="step-meta">2026 · CANACINE SLP</span>
-            <p>Diplomado en Producción Cinematográfica.</p>
-          </li>
-          <li>
-            <span class="step-meta">2021 – 2024 · UTMSLP</span>
-            <p>TSU Diseño Digital, Área Animación — storyboard, 2D/3D y comunicación visual.</p>
-          </li>
-          <li>
-            <span class="step-meta">2015 – 2019 · CBTIS No. 121</span>
-            <p>Técnico en Mantenimiento Industrial.</p>
-          </li>
+          <li><span class="step-meta">2026 – 2027 · UTMSLP</span><p>Licenciatura en Diseño Digital y Producción Audiovisual.</p></li>
+          <li><span class="step-meta">2026 · CANACINE SLP</span><p>Diplomado en Producción Cinematográfica.</p></li>
+          <li><span class="step-meta">2021 – 2024 · UTMSLP</span><p>TSU Diseño Digital, Área Animación — storyboard, 2D/3D y comunicación visual.</p></li>
+          <li><span class="step-meta">2015 – 2019 · CBTIS No. 121</span><p>Técnico en Mantenimiento Industrial.</p></li>
         </ul>
       </div>
 
@@ -1166,28 +942,13 @@
         <p class="kicker">Experiencia clave</p>
         <h3>Dirección, premios y editorial</h3>
         <ul class="item-list">
-          <li>
-            <span class="step-meta">Documental · FRAME 2026 (UTMSLP &amp; CEART SLP)</span>
-            <p>Dirección del equipo y apoyo en coproducción para el documental oficial del evento.</p>
-          </li>
-          <li>
-            <span class="step-meta">Dirección · 4 mini cortos FRAME 2026</span>
-            <p>Concepto y narrativa con <strong>1.er lugar (ganador)</strong> y <strong>3.er lugar</strong>.</p>
-          </li>
-          <li>
-            <span class="step-meta">Pilotos · 2022–2023 &amp; 2026</span>
-            <p><strong>Fundación ELIC</strong> (2026), <strong>NUEVE9TV</strong> (2022–2023) y <strong>UTMSLP BIS</strong> (2023).</p>
-          </li>
-          <li>
-            <span class="step-meta">Editorial · 2026 (Reparto estatal 2027)</span>
-            <p>3 ilustraciones para libro estatal de inclusión social.</p>
-          </li>
+          <li><span class="step-meta">Documental · FRAME 2026 (UTMSLP &amp; CEART SLP)</span><p>Dirección del equipo y apoyo en coproducción para el documental oficial del evento.</p></li>
+          <li><span class="step-meta">Dirección · 4 mini cortos FRAME 2026</span><p>Concepto y narrativa con <strong>1.er lugar (ganador)</strong> y <strong>3.er lugar</strong>.</p></li>
+          <li><span class="step-meta">Pilotos · 2022–2023 &amp; 2026</span><p><strong>Fundación ELIC</strong> (2026), <strong>NUEVE9TV</strong> (2022–2023) y <strong>UTMSLP BIS</strong> (2023).</p></li>
+          <li><span class="step-meta">Editorial · 2026 (Reparto estatal 2027)</span><p>3 ilustraciones para libro estatal de inclusión social.</p></li>
         </ul>
         <div class="compact-badges" aria-label="Encuentros y reconocimientos">
-          <span class="chip">EFD Studios MX</span>
-          <span class="chip">MEXAV 2.ª Ed.</span>
-          <span class="chip">Ideatoon / Pixelatl</span>
-          <span class="chip">Contraportada cómic ind.</span>
+          <span class="chip">EFD Studios MX</span><span class="chip">MEXAV 2.ª Ed.</span><span class="chip">Ideatoon / Pixelatl</span><span class="chip">Contraportada cómic ind.</span>
         </div>
       </div>
     </div>
@@ -1196,19 +957,14 @@
   <section id="cherry-films">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <p class="kicker">Productora · Case Studies</p>
-          <h2>Apartado CHERRY FILMS MX</h2>
-        </div>
+        <div><p class="kicker">Productora · Case Studies</p><h2>Apartado CHERRY FILMS MX</h2></div>
       </div>
 
       <div class="cherry-box grid-glow">
         <div>
           <p class="step-meta">SAS · Obras y desarrollo bajo sello</p>
           <h3>CHERRY FILMS MX</h3>
-          <p>
-            Productora audiovisual fundada por Mario A. Palomo D. Bajo el sello se agrupan los cortos entregados, <strong>The World of Aetheris</strong> y el <strong>cortometraje en proceso (guion)</strong>.
-          </p>
+          <p>Productora audiovisual fundada por Mario A. Palomo D. Bajo el sello se agrupan los cortos entregados, <strong>The World of Aetheris</strong> y el <strong>cortometraje en proceso (guion)</strong>.</p>
         </div>
 
         <div class="cherry-highlights">
@@ -1216,7 +972,7 @@
             <div class="mini-preview-row">
               <button type="button" class="mini-thumb" data-vimeo-id="1256567103" data-vimeo-title="Mini corto FRAME 2026 — CHERRY FILMS MX" aria-label="Ampliar Mini corto FRAME 2026">
                 <svg viewBox="0 0 160 90" role="img" aria-hidden="true">
-                  <rect width="160" height="90" fill="#4D5840" />
+                  <rect width="160" height="90" fill="#2D3525" />
                   <circle cx="80" cy="45" r="34" fill="#5E6B4E" />
                   <circle cx="80" cy="45" r="20" fill="#F2577C" />
                   <text x="80" y="81" text-anchor="middle" fill="#E8DCC8" font-size="9" font-family="sans-serif" letter-spacing="2">FRAME 26</text>
@@ -1239,7 +995,7 @@
             <div class="mini-preview-row">
               <button type="button" class="mini-thumb" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC 2026 — CHERRY FILMS MX" aria-label="Ampliar Piloto Fundación ELIC 2026">
                 <svg viewBox="0 0 160 90" role="img" aria-hidden="true">
-                  <rect width="160" height="90" fill="#4D5840" />
+                  <rect width="160" height="90" fill="#2D3525" />
                   <rect x="20" y="18" width="120" height="54" rx="6" fill="#5E6B4E" stroke="#F2577C" stroke-opacity="0.7" />
                   <text x="80" y="50" text-anchor="middle" fill="#E8DCC8" font-size="10" font-family="sans-serif" letter-spacing="2">ELIC · 2026</text>
                 </svg>
@@ -1262,24 +1018,14 @@
       <div class="cherry-box aetheris-box grid-glow" id="aetheris">
         <div class="aetheris-map-bg" aria-hidden="true"></div>
         <div class="aetheris-map-overlay" aria-hidden="true"></div>
-
         <div>
           <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
           <h3>The World of Aetheris</h3>
-          <p>
-            Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.
-          </p>
+          <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
         </div>
-
         <div class="cherry-highlights">
-          <div class="highlight grid-glow">
-            <strong>Céfiro &amp; Taro</strong>
-            <span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span>
-          </div>
-          <div class="highlight grid-glow">
-            <strong>Ghibert &amp; Luneth</strong>
-            <span>Autómata y expansión del lore en un mundo industrial-fantástico.</span>
-          </div>
+          <div class="highlight grid-glow"><strong>Céfiro &amp; Taro</strong><span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span></div>
+          <div class="highlight grid-glow"><strong>Ghibert &amp; Luneth</strong><span>Autómata y expansión del lore en un mundo industrial-fantástico.</span></div>
         </div>
       </div>
 
@@ -1287,21 +1033,12 @@
         <div class="panel grid-glow">
           <p class="kicker">CHERRY FILMS MX · En proceso</p>
           <h3>Cortometraje en proceso (Guion)</h3>
-          <p style="color: var(--muted); margin-top: 0.65rem;">
-            Proyecto de cortometraje en desarrollo bajo CHERRY FILMS MX: tratamiento, diálogos, escaleta y guion técnico en escritura.
-          </p>
-          <div class="chips" style="margin-top: 1rem;">
-            <span class="chip">Cortometraje · Guion</span>
-            <span class="chip">Guion técnico</span>
-            <span class="chip">Escaleta</span>
-          </div>
+          <p style="color: var(--muted); margin-top: 0.65rem;">Proyecto de cortometraje en desarrollo bajo CHERRY FILMS MX: tratamiento, diálogos, escaleta y guion técnico en escritura.</p>
+          <div class="chips" style="margin-top: 1rem;"><span class="chip">Cortometraje · Guion</span><span class="chip">Guion técnico</span><span class="chip">Escaleta</span></div>
         </div>
 
         <div class="script-preview grid-glow">
-          <div class="script-hud">
-            <span>SCRIPT_PREVIEW.TXT</span>
-            <span>SLP.MX // REC ●</span>
-          </div>
+          <div class="script-hud"><span>SCRIPT_PREVIEW.TXT</span><span>SLP.MX // REC ●</span></div>
           <span class="step-meta">Preview · Borrador en curso</span>
           <h3 style="font-size: 1.45rem;">Extracto de lectura</h3>
           <div class="script-lines">
@@ -1317,13 +1054,7 @@
 
   <section id="servicios">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Capacidades</p>
-          <h2>Disciplinas numeradas</h2>
-        </div>
-      </div>
-
+      <div class="sec-head"><div><p class="kicker">Capacidades</p><h2>Disciplinas numeradas</h2></div></div>
       <div class="services-grid">
         <article class="service-item grid-glow"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
         <article class="service-item grid-glow"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
@@ -1340,10 +1071,7 @@
   <section id="proyectos">
     <div class="wrap">
       <div class="sec-head">
-        <div>
-          <p class="kicker">Selección activa · Filtros por línea</p>
-          <h2>Selección de piezas</h2>
-        </div>
+        <div><p class="kicker">Selección activa · Filtros por línea</p><h2>Selección de piezas</h2></div>
         <div class="filters">
           <button class="filter-btn active" data-filter="all">Todos</button>
           <button class="filter-btn" data-filter="personal">Personal</button>
@@ -1354,18 +1082,14 @@
 
       <div class="cards">
         <article class="card grid-glow" data-category="personal">
-          <button type="button" class="media-slot media-poster" data-vimeo-id="1256591938" data-vimeo-title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP">
-            <span class="slot-code">01 · DOCUMENTAL</span>
-            <strong>FRAME 2026</strong>
-            <span>22:08 · Coproducción oficial</span>
-          </button>
+          <div class="media-slot media-embed">
+            <iframe src="https://player.vimeo.com/video/1256591938?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          </div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">Personal · Dirección</span>
-              <a class="card-link" href="https://vimeo.com/1256591938?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
-            </div>
+            <div class="card-top"><span class="asset-tag">Personal · Dirección</span><a class="card-link" href="https://vimeo.com/1256591938?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
             <h3>Documental FRAME 2026</h3>
             <p>Dirección del equipo y coproducción para UTMSLP y CEART SLP.</p>
+            <button type="button" class="card-expand-btn" data-vimeo-id="1256591938" data-vimeo-title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP">Ampliar en modal</button>
           </div>
         </article>
 
@@ -1376,54 +1100,40 @@
             <span>1.er lugar y 3.er lugar</span>
           </div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">Personal · Festival</span>
-            </div>
+            <div class="card-top"><span class="asset-tag">Personal · Festival</span></div>
             <h3>Mini cortos FRAME 2026</h3>
             <p>Dirección creativa y narrativa en festival universitario y cultural.</p>
           </div>
         </article>
 
         <article class="card grid-glow" data-category="cherry">
-          <button type="button" class="media-slot media-poster" data-vimeo-id="1256567103" data-vimeo-title="Mini Corto FRAME 2026 — CHERRY FILMS MX">
-            <span class="slot-code">03 · CORTO</span>
-            <strong>Frametoonz · FRAME 26</strong>
-            <span>01:03 · Sello CHERRY FILMS MX</span>
-          </button>
+          <div class="media-slot media-embed">
+            <iframe src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Mini Corto FRAME 2026 — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          </div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">CHERRY FILMS MX</span>
-              <a class="card-link" href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
-            </div>
+            <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span><a class="card-link" href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
             <h3>Mini Corto FRAME 2026</h3>
             <p>Pieza breve desarrollada bajo el sello de la productora.</p>
+            <button type="button" class="card-expand-btn" data-vimeo-id="1256567103" data-vimeo-title="Mini Corto FRAME 2026 — CHERRY FILMS MX">Ampliar en modal</button>
           </div>
         </article>
 
         <article class="card grid-glow" data-category="cherry">
-          <button type="button" class="media-slot media-poster" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX">
-            <span class="slot-code">04 · PILOTO</span>
-            <strong>ELIC Animation</strong>
-            <span>03:05 · Entrega 2026</span>
-          </button>
+          <div class="media-slot media-embed">
+            <iframe src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          </div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">CHERRY FILMS MX</span>
-              <a class="card-link" href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
-            </div>
+            <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span><a class="card-link" href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
             <h3>Piloto Fundación ELIC (2026)</h3>
             <p>Producción de piloto y desarrollo narrativo.</p>
+            <button type="button" class="card-expand-btn" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX">Ampliar en modal</button>
           </div>
         </article>
 
         <article class="card grid-glow" data-category="cherry">
-          <div class="media-slot media-map">
-            <span class="slot-code">05 · UNIVERSO</span>
-          </div>
+          <div class="media-slot media-map"><span class="slot-code">05 · UNIVERSO</span></div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">CHERRY FILMS MX</span>
-            </div>
+            <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span></div>
             <h3>The World of Aetheris</h3>
             <p>Biblia visual, lore y fantasía industrial animada en desarrollo.</p>
           </div>
@@ -1436,9 +1146,7 @@
             <span>Escaleta y tratamiento</span>
           </div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">CHERRY FILMS MX</span>
-            </div>
+            <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span></div>
             <h3>Cortometraje en proceso (Guion)</h3>
             <p>Desarrollo narrativo en curso para producción bajo CHERRY FILMS MX.</p>
           </div>
@@ -1451,9 +1159,7 @@
             <span>3 ilustraciones · 2027</span>
           </div>
           <div class="card-body">
-            <div class="card-top">
-              <span class="asset-tag">Editorial · 2026–2027</span>
-            </div>
+            <div class="card-top"><span class="asset-tag">Editorial · 2026–2027</span></div>
             <h3>Ilustraciones Inclusión Social</h3>
             <p>Ilustraciones desarrolladas en 2026 para publicación estatal.</p>
           </div>
@@ -1462,7 +1168,6 @@
     </div>
   </section>
 
-  <!-- Modal reproductor ampliado -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="video-modal-box">
       <div class="video-modal-top">
@@ -1491,14 +1196,11 @@
           <div class="flip-card" id="bizCard" tabindex="0" role="button" aria-label="Girar tarjeta de presentación">
             <div class="face front">
               <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;">Director Creativo</span>
-              <div>
-                <h3 style="font-size: 1.85rem;">Mario A. Palomo D.</h3>
-                <p style="font-size: 0.88rem; opacity: 0.92;">@Betoonz · CHERRY FILMS MX</p>
-              </div>
+              <div><h3 style="font-size: 1.85rem;">Mario A. Palomo D.</h3><p style="font-size: 0.88rem; opacity: 0.92;">@Betoonz · CHERRY FILMS MX</p></div>
               <span style="font-size: 0.8rem;">S.L.P., México ✦</span>
             </div>
             <div class="face back">
-              <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-soft);">Contacto &amp; Enlaces</span>
+              <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-cherry-soft);">Contacto &amp; Enlaces</span>
               <div>
                 <p style="font-weight: 700;">artemisdiartstudio@gmail.com</p>
                 <p style="font-size: 0.85rem; color: var(--muted);">
@@ -1530,10 +1232,7 @@
 
   <footer class="site-footer wrap">
     <span>© 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX</span>
-    <span>
-      <a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> ·
-      <a href="mailto:artemisdiartstudio@gmail.com">Correo</a>
-    </span>
+    <span><a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> · <a href="mailto:artemisdiartstudio@gmail.com">Correo</a></span>
   </footer>
 
   <script>
@@ -1542,15 +1241,11 @@
     const updateScrollLine = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
-      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
-      scrollLine.style.width = `${pct}%`;
+      scrollLine.style.width = `${max > 0 ? (doc.scrollTop / max) * 100 : 0}%`;
       ticking = false;
     };
     window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateScrollLine);
-        ticking = true;
-      }
+      if (!ticking) { requestAnimationFrame(updateScrollLine); ticking = true; }
     }, { passive: true });
     updateScrollLine();
 
@@ -1558,20 +1253,16 @@
     const canvas = document.getElementById('heroGridCanvas');
     if (hero && canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const ctx = canvas.getContext('2d');
-      const cell = 52;
-      const radius = 230;
-      let width = 0;
-      let height = 0;
+      const cell = 52, radius = 230;
+      let width = 0, height = 0;
       let pointer = { x: -999, y: -999, active: false };
       let smooth = { x: -999, y: -999, strength: 0 };
 
       const resize = () => {
         const rect = hero.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = rect.width;
-        height = rect.height;
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
+        width = rect.width; height = rect.height;
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
@@ -1587,17 +1278,11 @@
         hero.classList.toggle('is-lamp-active', smooth.strength > 0.04);
 
         ctx.clearRect(0, 0, width, height);
-        ctx.strokeStyle = 'rgba(94, 107, 78, 0.22)';
+        ctx.strokeStyle = 'rgba(232, 220, 200, 0.065)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        for (let x = 0; x <= width; x += cell) {
-          ctx.moveTo(x + 0.5, 0);
-          ctx.lineTo(x + 0.5, height);
-        }
-        for (let y = 0; y <= height; y += cell) {
-          ctx.moveTo(0, y + 0.5);
-          ctx.lineTo(width, y + 0.5);
-        }
+        for (let x = 0; x <= width; x += cell) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, height); }
+        for (let y = 0; y <= height; y += cell) { ctx.moveTo(0, y + 0.5); ctx.lineTo(width, y + 0.5); }
         ctx.stroke();
 
         if (smooth.strength > 0.01) {
@@ -1607,8 +1292,7 @@
           const endRow = Math.min(Math.ceil(height / cell), Math.ceil((smooth.y + radius) / cell));
           for (let r = startRow; r < endRow; r++) {
             for (let c = startCol; c < endCol; c++) {
-              const x = c * cell;
-              const y = r * cell;
+              const x = c * cell, y = r * cell;
               const dist = Math.hypot(x + cell * 0.5 - smooth.x, y + cell * 0.5 - smooth.y);
               const falloff = Math.max(0, 1 - dist / radius);
               if (falloff <= 0) continue;
@@ -1628,9 +1312,7 @@
       window.addEventListener('resize', resize, { passive: true });
       hero.addEventListener('pointermove', (e) => {
         const rect = hero.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        pointer.active = true;
+        pointer.x = e.clientX - rect.left; pointer.y = e.clientY - rect.top; pointer.active = true;
       }, { passive: true });
       hero.addEventListener('pointerleave', () => { pointer.active = false; });
       requestAnimationFrame(draw);
@@ -1642,10 +1324,7 @@
         el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         el.style.setProperty('--my', `${e.clientY - rect.top}px`);
       }, { passive: true });
-      el.addEventListener('pointerleave', () => {
-        el.style.removeProperty('--mx');
-        el.style.removeProperty('--my');
-      });
+      el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); });
     });
 
     const videoModal = document.getElementById('videoModal');
@@ -1673,7 +1352,7 @@
       }
     };
 
-    document.querySelectorAll('.mini-thumb, .mini-open-btn, .media-poster').forEach((el) => {
+    document.querySelectorAll('.mini-thumb, .mini-open-btn, .card-expand-btn').forEach((el) => {
       el.addEventListener('click', () => {
         const id = el.dataset.vimeoId;
         const title = el.dataset.vimeoTitle;
@@ -1683,9 +1362,7 @@
 
     videoModalClose.addEventListener('click', closeVideoModal);
     videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && videoModal.classList.contains('is-open')) closeVideoModal();
-    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && videoModal.classList.contains('is-open')) closeVideoModal(); });
 
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyStatus = document.getElementById('copyStatus');
@@ -1695,9 +1372,7 @@
         await navigator.clipboard.writeText(emailValue);
         copyEmailBtn.textContent = 'Copiado ✓';
         copyStatus.textContent = `${emailValue} copiado al portapapeles.`;
-      } catch {
-        copyStatus.textContent = `Correo: ${emailValue}`;
-      }
+      } catch { copyStatus.textContent = `Correo: ${emailValue}`; }
       setTimeout(() => { copyEmailBtn.textContent = 'Copiar correo'; }, 2400);
     });
 
@@ -1713,15 +1388,9 @@
     });
 
     const card = document.getElementById('bizCard');
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      card.classList.toggle('is-flipped');
-    });
+    card.addEventListener('click', (e) => { if (e.target.closest('a')) return; card.classList.toggle('is-flipped'); });
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        card.classList.toggle('is-flipped');
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-flipped'); }
     });
   </script>
 </body>
