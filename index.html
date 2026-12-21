@@ -23,12 +23,16 @@
       --c-orange-bright: #ff9d5c;
       --c-ink: #f5f3f0;
       --muted: #b7b3ae;
-      --line: rgba(245, 243, 240, 0.11);
-      --line-orange: rgba(255, 107, 26, 0.32);
-      --line-strong: rgba(255, 157, 92, 0.55);
+      --line: rgba(245, 243, 240, 0.12);
+      --line-orange: rgba(255, 107, 26, 0.36);
+      --line-strong: rgba(255, 157, 92, 0.58);
+      --grid-size: 46px;
       --grid-static:
-        linear-gradient(to right, rgba(245, 243, 240, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 243, 240, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(245, 243, 240, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 243, 240, 0.045) 1px, transparent 1px);
+      --grid-lit:
+        linear-gradient(to right, rgba(255, 107, 26, 0.62) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 107, 26, 0.62) 1px, transparent 1px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,7 +41,7 @@
     body {
       background-color: var(--page-bg);
       background-image: var(--grid-static);
-      background-size: 56px 56px;
+      background-size: var(--grid-size) var(--grid-size);
       color: var(--c-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.6;
@@ -71,7 +75,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(12, 12, 13, 0.96);
+      background: rgba(12, 12, 13, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -147,34 +151,66 @@
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn:hover {
-      background: var(--c-orange-bright);
-      border-color: var(--c-orange-bright);
-    }
+    .btn:hover { background: var(--c-orange-bright); border-color: var(--c-orange-bright); }
 
     .btn.ghost {
-      background: var(--c-surface);
+      background: rgba(18, 18, 20, 0.9);
       color: var(--c-ink);
       border-color: var(--line);
     }
 
-    .btn.ghost:hover {
-      border-color: var(--c-orange);
-      color: var(--c-orange-bright);
-    }
+    .btn.ghost:hover { border-color: var(--c-orange); color: var(--c-orange-bright); }
 
     .hero {
+      --mx: 50%;
+      --my: 45%;
+      --spotlight-alpha: 0;
       min-height: calc(100svh - 92px);
       padding: 2.4rem 0;
       border-bottom: 1px solid var(--line);
       position: relative;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(255, 107, 26, 0.09), transparent 46%),
-        var(--grid-static),
-        var(--page-bg);
-      background-size: auto, 56px 56px, auto;
+      overflow: hidden;
+      background-color: var(--page-bg);
       display: flex;
       align-items: center;
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 72% 32%, rgba(255, 107, 26, 0.24), rgba(12, 12, 13, 0.58) 52%, rgba(12, 12, 13, 0.88) 100%),
+        url('Map%20Preview%20TOA.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.42;
+      filter: saturate(1.15) contrast(1.06);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-grid-static {
+      position: absolute;
+      inset: 0;
+      background-image: var(--grid-static);
+      background-size: var(--grid-size) var(--grid-size);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-grid-glow {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle 230px at var(--mx) var(--my), rgba(255, 107, 26, 0.16), transparent 72%),
+        var(--grid-lit);
+      background-size: 100% 100%, var(--grid-size) var(--grid-size);
+      opacity: var(--spotlight-alpha);
+      -webkit-mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+      mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 1;
     }
 
     .hero > .wrap { position: relative; z-index: 2; width: 100%; }
@@ -193,13 +229,14 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       background: var(--c-void);
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-orange);
       padding: 0.45rem;
       display: grid;
       gap: 0.45rem;
+      box-shadow: 0 0 36px rgba(255, 107, 26, 0.14);
     }
 
-    .profile-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-frame img { width: 100%; height: 100%; object-fit: cover; display: block; brightness: 1.05; }
 
     .profile-meta {
       display: flex;
@@ -224,7 +261,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--c-surface);
+      background: rgba(18, 18, 20, 0.92);
       border: 1px solid var(--line-orange);
       color: var(--c-ink);
       padding: 0.32rem 0.78rem;
@@ -236,12 +273,7 @@
       margin-bottom: 0.85rem;
     }
 
-    .role-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background: var(--c-orange);
-    }
+    .role-pill::before { content: ""; width: 6px; height: 6px; background: var(--c-orange); }
 
     .kicker {
       font-size: 0.72rem;
@@ -273,7 +305,7 @@
 
     .direction-strip {
       margin-top: 2rem;
-      background: var(--c-surface);
+      background: rgba(18, 18, 20, 0.92);
       border: 1px solid var(--line);
       border-left: 2px solid var(--c-orange);
       padding: 1.25rem 1.5rem;
@@ -357,12 +389,7 @@
 
     .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 
-    .panel {
-      background: var(--c-surface);
-      border: 1px solid var(--line);
-      padding: 1.5rem;
-    }
-
+    .panel { background: var(--c-surface); border: 1px solid var(--line); padding: 1.5rem; }
     .panel h3 { font-size: 1.45rem; margin-bottom: 0.9rem; color: var(--c-ink); }
     .item-list { list-style: none; display: grid; gap: 1rem; }
     .item-list li { border-top: 1px solid var(--line); padding-top: 0.85rem; }
@@ -374,7 +401,7 @@
     .compact-badges { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .cherry-box {
-      background: linear-gradient(135deg, rgba(255, 107, 26, 0.08), var(--c-surface) 45%, var(--c-void));
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.1), var(--c-surface) 48%, var(--c-void));
       border: 1px solid var(--line-orange);
       padding: 2rem;
       display: grid;
@@ -387,14 +414,7 @@
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
     .cherry-highlights { display: grid; gap: 0.85rem; }
 
-    .highlight {
-      background: var(--c-void);
-      border: 1px solid var(--line);
-      padding: 0.95rem 1rem;
-      display: grid;
-      gap: 0.35rem;
-    }
-
+    .highlight { background: var(--c-void); border: 1px solid var(--line); padding: 0.95rem 1rem; display: grid; gap: 0.35rem; }
     .highlight strong { display: block; font-size: 0.94rem; color: var(--c-ink); }
     .highlight span { font-size: 0.83rem; color: var(--muted); }
 
@@ -458,7 +478,8 @@
       background-image: url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.62;
+      opacity: 0.84;
+      filter: brightness(1.12) contrast(1.06);
       pointer-events: none;
       z-index: 0;
     }
@@ -466,23 +487,17 @@
     .aetheris-map-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(12, 12, 13, 0.92) 0%, rgba(12, 12, 13, 0.48) 50%, rgba(12, 12, 13, 0.92) 100%);
+      background: linear-gradient(90deg, rgba(12, 12, 13, 0.84) 0%, rgba(12, 12, 13, 0.28) 50%, rgba(12, 12, 13, 0.84) 100%);
       pointer-events: none;
       z-index: 0;
     }
 
     .aetheris-box > :not(.aetheris-map-bg):not(.aetheris-map-overlay) { position: relative; z-index: 1; }
-    .aetheris-box .highlight { background: rgba(12, 12, 13, 0.88); }
+    .aetheris-box .highlight { background: rgba(12, 12, 13, 0.86); }
 
     .cherry-script-grid { margin-top: 1.25rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; align-items: start; }
 
-    .script-preview {
-      background: var(--c-surface);
-      border: 1px dashed var(--line-orange);
-      padding: 1.5rem;
-      display: grid;
-      gap: 0.75rem;
-    }
+    .script-preview { background: var(--c-surface); border: 1px dashed var(--line-orange); padding: 1.5rem; display: grid; gap: 0.75rem; }
 
     .script-hud {
       display: flex;
@@ -511,15 +526,7 @@
 
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 
-    .service-item {
-      background: var(--c-surface);
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
+    .service-item { background: var(--c-surface); padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
     .service-num { font-size: 0.76rem; color: var(--c-orange); font-weight: 700; letter-spacing: 0.16em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .service-item h3 { font-size: 1.35rem; color: var(--c-ink); }
     .service-item p { font-size: 0.86rem; color: var(--muted); }
@@ -542,14 +549,7 @@
 
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
 
-    .card {
-      background: var(--c-surface);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .card { background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
 
     .media-slot {
       position: relative;
@@ -570,10 +570,11 @@
 
     .media-slot.media-map {
       background-image:
-        linear-gradient(180deg, rgba(12, 12, 13, 0.2) 25%, rgba(12, 12, 13, 0.88) 100%),
+        linear-gradient(180deg, rgba(12, 12, 13, 0.08) 20%, rgba(12, 12, 13, 0.84) 100%),
         url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
+      filter: brightness(1.1);
     }
 
     .slot-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--c-orange); margin-bottom: 0.2rem; }
@@ -616,12 +617,7 @@
 
     .video-modal.is-open { display: flex; }
 
-    .video-modal-box {
-      width: min(940px, 100%);
-      background: var(--c-void);
-      border: 1px solid var(--c-orange);
-      overflow: hidden;
-    }
+    .video-modal-box { width: min(940px, 100%); background: var(--c-void); border: 1px solid var(--c-orange); overflow: hidden; }
 
     .video-modal-top {
       display: flex;
@@ -709,6 +705,13 @@
       color: var(--muted);
     }
 
+    @media (hover: none) { .hero-grid-glow { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-grid-glow { display: none; }
+      .marquee-track { animation: none; }
+    }
+
     @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 
     @media (max-width: 900px) {
@@ -745,6 +748,10 @@
   </nav>
 
   <header class="hero" id="inicio">
+    <div class="hero-bg-photo" aria-hidden="true"></div>
+    <div class="hero-grid-static" aria-hidden="true"></div>
+    <div class="hero-grid-glow" aria-hidden="true"></div>
+
     <div class="wrap">
       <div class="hero-top">
         <div>
@@ -1140,6 +1147,32 @@
       if (!ticking) { requestAnimationFrame(updateScrollLine); ticking = true; }
     }, { passive: true });
     updateScrollLine();
+
+    const hero = document.getElementById('inicio');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (hero && !prefersReducedMotion) {
+      let heroFrame = null;
+      let targetX = 50;
+      let targetY = 45;
+
+      const applySpotlight = () => {
+        hero.style.setProperty('--mx', `${targetX}%`);
+        hero.style.setProperty('--my', `${targetY}%`);
+        heroFrame = null;
+      };
+
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width) * 100;
+        targetY = ((e.clientY - rect.top) / rect.height) * 100;
+        hero.style.setProperty('--spotlight-alpha', '1');
+        if (!heroFrame) heroFrame = requestAnimationFrame(applySpotlight);
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', () => {
+        hero.style.setProperty('--spotlight-alpha', '0');
+      }, { passive: true });
+    }
 
     const videoModal = document.getElementById('videoModal');
     const videoModalTitle = document.getElementById('videoModalTitle');
