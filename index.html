@@ -38,8 +38,6 @@
 
     body {
       background-color: var(--page-bg);
-      background-image: var(--grid-static);
-      background-size: var(--grid-size) var(--grid-size);
       color: var(--c-ink);
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.6;
@@ -171,16 +169,18 @@
       background: rgba(255, 107, 26, 0.08);
     }
 
-    /* Hero limpio sin imagen de fondo */
+    /* Hero: ÚNICA sección con cuadrícula */
     .hero {
       min-height: calc(100svh - 92px);
       padding: 2.5rem 0;
       border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
-      background:
+      background-color: var(--page-bg);
+      background-image:
         radial-gradient(circle at 82% 24%, rgba(255, 107, 26, 0.11), transparent 46%),
-        var(--page-bg);
+        var(--grid-static);
+      background-size: 100% 100%, var(--grid-size) var(--grid-size);
       display: flex;
       align-items: center;
     }
@@ -500,27 +500,16 @@
     .flip-wrap { perspective: 1000px; }
     .flip-card { width: 100%; aspect-ratio: 1.65 / 1; position: relative; transform-style: preserve-3d; transition: transform 0.72s var(--ease-out); cursor: pointer; }
     .flip-card.is-flipped { transform: rotateY(180deg); }
-    .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-strong); }
+    .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-strong); overflow: hidden; }
 
     .face.front {
-      position: relative;
-      overflow: hidden;
       background:
+        linear-gradient(180deg, rgba(7, 7, 8, 0.14) 0%, rgba(7, 7, 8, 0.45) 100%),
         radial-gradient(circle at 88% 18%, rgba(255, 157, 92, 0.34), transparent 48%),
         linear-gradient(135deg, #111113 0%, #241711 46%, #d9530f 86%, var(--c-orange) 100%);
       color: var(--c-ink);
       border-color: var(--line-orange);
     }
-
-    .face.front::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7, 7, 8, 0.14) 0%, rgba(7, 7, 8, 0.45) 100%);
-      pointer-events: none;
-    }
-
-    .face.front > * { position: relative; z-index: 1; }
 
     .face.back { background: linear-gradient(160deg, var(--c-surface-2), var(--page-bg)); color: var(--c-ink); transform: rotateY(180deg); }
     .hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
@@ -991,7 +980,7 @@
       revealEls.forEach((el) => observer.observe(el));
     }
 
-    // Cuadrícula reactiva por celda en el hero (sin imagen de fondo)
+    // Cuadrícula reactiva por celda solo en el hero
     const hero = document.getElementById('inicio');
     const canvas = document.getElementById('heroCellsCanvas');
     const isTouch = window.matchMedia('(hover: none)').matches;
