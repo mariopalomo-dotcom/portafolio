@@ -26,13 +26,10 @@
       --line: rgba(245, 243, 240, 0.12);
       --line-orange: rgba(255, 107, 26, 0.36);
       --line-strong: rgba(255, 157, 92, 0.58);
-      --grid-size: 46px;
+      --grid-size: 52px;
       --grid-static:
         linear-gradient(to right, rgba(245, 243, 240, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(245, 243, 240, 0.045) 1px, transparent 1px);
-      --grid-lit:
-        linear-gradient(to right, rgba(255, 107, 26, 0.62) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 107, 26, 0.62) 1px, transparent 1px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -162,9 +159,6 @@
     .btn.ghost:hover { border-color: var(--c-orange); color: var(--c-orange-bright); }
 
     .hero {
-      --mx: 50%;
-      --my: 45%;
-      --spotlight-alpha: 0;
       min-height: calc(100svh - 92px);
       padding: 2.4rem 0;
       border-bottom: 1px solid var(--line);
@@ -179,36 +173,21 @@
       position: absolute;
       inset: 0;
       background-image:
-        radial-gradient(circle at 72% 32%, rgba(255, 107, 26, 0.24), rgba(12, 12, 13, 0.58) 52%, rgba(12, 12, 13, 0.88) 100%),
+        radial-gradient(circle at 74% 34%, rgba(255, 107, 26, 0.22), rgba(12, 12, 13, 0.56) 54%, rgba(12, 12, 13, 0.9) 100%),
         url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.42;
-      filter: saturate(1.15) contrast(1.06);
+      opacity: 0.46;
+      filter: saturate(1.12) contrast(1.06);
       pointer-events: none;
       z-index: 0;
     }
 
-    .hero-grid-static {
+    #heroCellsCanvas {
       position: absolute;
       inset: 0;
-      background-image: var(--grid-static);
-      background-size: var(--grid-size) var(--grid-size);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hero-grid-glow {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle 230px at var(--mx) var(--my), rgba(255, 107, 26, 0.16), transparent 72%),
-        var(--grid-lit);
-      background-size: 100% 100%, var(--grid-size) var(--grid-size);
-      opacity: var(--spotlight-alpha);
-      -webkit-mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
-      mask-image: radial-gradient(circle 230px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
-      transition: opacity 0.28s ease;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
       z-index: 1;
     }
@@ -236,7 +215,7 @@
       box-shadow: 0 0 36px rgba(255, 107, 26, 0.14);
     }
 
-    .profile-frame img { width: 100%; height: 100%; object-fit: cover; display: block; brightness: 1.05; }
+    .profile-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(1.05); }
 
     .profile-meta {
       display: flex;
@@ -478,8 +457,8 @@
       background-image: url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.84;
-      filter: brightness(1.12) contrast(1.06);
+      opacity: 0.86;
+      filter: brightness(1.14) contrast(1.06);
       pointer-events: none;
       z-index: 0;
     }
@@ -487,7 +466,7 @@
     .aetheris-map-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(12, 12, 13, 0.84) 0%, rgba(12, 12, 13, 0.28) 50%, rgba(12, 12, 13, 0.84) 100%);
+      background: linear-gradient(90deg, rgba(12, 12, 13, 0.84) 0%, rgba(12, 12, 13, 0.26) 50%, rgba(12, 12, 13, 0.84) 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -526,7 +505,8 @@
 
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 
-    .service-item { background: var(--c-surface); padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
+    .service-item { background: var(--c-surface); padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; transition: border-color 0.2s ease, background 0.2s ease; }
+    .service-item:hover { background: var(--c-surface-2); }
     .service-num { font-size: 0.76rem; color: var(--c-orange); font-weight: 700; letter-spacing: 0.16em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .service-item h3 { font-size: 1.35rem; color: var(--c-ink); }
     .service-item p { font-size: 0.86rem; color: var(--muted); }
@@ -549,7 +529,8 @@
 
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
 
-    .card { background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .card { background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.22s ease, transform 0.22s ease; }
+    .card:hover { border-color: var(--line-orange); transform: translateY(-2px); }
 
     .media-slot {
       position: relative;
@@ -705,10 +686,10 @@
       color: var(--muted);
     }
 
-    @media (hover: none) { .hero-grid-glow { display: none; } }
+    @media (hover: none) { #heroCellsCanvas { display: none; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-grid-glow { display: none; }
+      #heroCellsCanvas { display: none; }
       .marquee-track { animation: none; }
     }
 
@@ -749,8 +730,7 @@
 
   <header class="hero" id="inicio">
     <div class="hero-bg-photo" aria-hidden="true"></div>
-    <div class="hero-grid-static" aria-hidden="true"></div>
-    <div class="hero-grid-glow" aria-hidden="true"></div>
+    <canvas id="heroCellsCanvas" aria-hidden="true"></canvas>
 
     <div class="wrap">
       <div class="hero-top">
@@ -1148,30 +1128,92 @@
     }, { passive: true });
     updateScrollLine();
 
+    // Cuadricula reactiva por celda (estilo video_1.mp4) solo en el hero
     const hero = document.getElementById('inicio');
+    const canvas = document.getElementById('heroCellsCanvas');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (hero && !prefersReducedMotion) {
-      let heroFrame = null;
-      let targetX = 50;
-      let targetY = 45;
+    const isTouch = window.matchMedia('(hover: none)').matches;
 
-      const applySpotlight = () => {
-        hero.style.setProperty('--mx', `${targetX}%`);
-        hero.style.setProperty('--my', `${targetY}%`);
-        heroFrame = null;
+    if (hero && canvas && !prefersReducedMotion && !isTouch) {
+      const ctx = canvas.getContext('2d');
+      const CELL = 52;
+      const litCells = new Map(); // key "col,row" -> { col, row, alpha }
+      let rafId = null;
+
+      const resizeCanvas = () => {
+        const rect = hero.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
 
-      hero.addEventListener('pointermove', (e) => {
+      const paintCluster = (clientX, clientY) => {
         const rect = hero.getBoundingClientRect();
-        targetX = ((e.clientX - rect.left) / rect.width) * 100;
-        targetY = ((e.clientY - rect.top) / rect.height) * 100;
-        hero.style.setProperty('--spotlight-alpha', '1');
-        if (!heroFrame) heroFrame = requestAnimationFrame(applySpotlight);
-      }, { passive: true });
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const col = Math.floor(x / CELL);
+        const row = Math.floor(y / CELL);
 
-      hero.addEventListener('pointerleave', () => {
-        hero.style.setProperty('--spotlight-alpha', '0');
-      }, { passive: true });
+        const offsets = [
+          [0, 0, 1],
+          [1, 0, 0.55],
+          [-1, 0, 0.45],
+          [0, 1, 0.5],
+          [0, -1, 0.4],
+          [1, 1, 0.32]
+        ];
+
+        for (const [dc, dr, strength] of offsets) {
+          const c = col + dc;
+          const r = row + dr;
+          const key = `${c},${r}`;
+          const prev = litCells.get(key);
+          litCells.set(key, { col: c, row: r, alpha: Math.max(prev ? prev.alpha : 0, strength) });
+        }
+        startLoop();
+      };
+
+      const draw = () => {
+        const w = hero.clientWidth;
+        const h = hero.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        let hasActive = false;
+        for (const [key, cell] of litCells.entries()) {
+          if (cell.alpha <= 0.015) {
+            litCells.delete(key);
+            continue;
+          }
+          hasActive = true;
+          const x = cell.col * CELL;
+          const y = cell.row * CELL;
+
+          ctx.fillStyle = `rgba(255, 107, 26, ${cell.alpha * 0.16})`;
+          ctx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+
+          ctx.strokeStyle = `rgba(255, 128, 54, ${cell.alpha * 0.82})`;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, CELL - 1, CELL - 1);
+
+          cell.alpha *= 0.91;
+        }
+
+        if (hasActive) {
+          rafId = requestAnimationFrame(draw);
+        } else {
+          rafId = null;
+        }
+      };
+
+      const startLoop = () => {
+        if (!rafId) rafId = requestAnimationFrame(draw);
+      };
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      hero.addEventListener('pointermove', (e) => paintCluster(e.clientX, e.clientY), { passive: true });
+      hero.addEventListener('pointerenter', (e) => paintCluster(e.clientX, e.clientY), { passive: true });
     }
 
     const videoModal = document.getElementById('videoModal');
