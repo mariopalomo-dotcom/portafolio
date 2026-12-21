@@ -15,17 +15,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --page-bg: #0c0c0d;          /* Negro base */
-      --c-void: #070912;           /* Profundidad para embeds/marcos */
-      --c-blue-dark: #10203a;      /* Azul marino oscuro */
-      --c-blue: #1d4ed8;           /* Azul eléctrico */
-      --c-purple-dark: #24103a;    /* Morado profundo */
-      --c-purple: #7b2cbf;         /* Morado principal */
-      --c-violet: #b57bff;         /* Violeta luminoso */
-      --c-ink: #f4f3ff;            /* Texto claro */
+      --page-bg: #0c0c0d;
+      --c-void: #070912;
+      --c-blue-dark: #10203a;
+      --c-blue: #1d4ed8;
+      --c-purple-dark: #24103a;
+      --c-purple: #7b2cbf;
+      --c-violet: #b57bff;
+      --c-ink: #f4f3ff;
       --muted: #b9b8d4;
-      --line: rgba(181, 123, 255, 0.18);
-      --line-strong: rgba(123, 44, 191, 0.45);
+      --line: rgba(181, 123, 255, 0.16);
+      --line-strong: rgba(123, 44, 191, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,7 +44,6 @@
 
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* Línea de progreso */
     .scroll-track {
       position: fixed;
       top: 0;
@@ -60,11 +59,9 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--c-blue), var(--c-purple), var(--c-violet));
-      box-shadow: 0 0 12px rgba(181, 123, 255, 0.6);
       transition: width 0.08s linear;
     }
 
-    /* Topbar */
     nav {
       position: sticky;
       top: 0;
@@ -128,7 +125,6 @@
 
     .nav-links a:not(.btn):hover { color: var(--c-ink); }
     .nav-links a:not(.btn):hover::after { width: 100%; }
-
     .nav-links .btn { padding: 0.45rem 1.05rem; font-size: 0.82rem; white-space: nowrap; flex-shrink: 0; }
 
     .btn {
@@ -141,86 +137,35 @@
       font-size: 0.86rem;
       padding: 0.68rem 1.25rem;
       border-radius: 999px;
-      border: 1px solid rgba(181, 123, 255, 0.55);
+      border: 1px solid rgba(181, 123, 255, 0.5);
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(123, 44, 191, 0.45);
-    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(123, 44, 191, 0.4); }
 
     .btn.ghost {
-      background: rgba(16, 32, 58, 0.65);
+      background: rgba(16, 32, 58, 0.6);
       color: var(--c-ink);
       border-color: var(--line-strong);
     }
 
-    .btn.ghost:hover {
-      border-color: var(--c-violet);
-      background: rgba(123, 44, 191, 0.24);
-      box-shadow: none;
-    }
+    .btn.ghost:hover { border-color: var(--c-violet); background: rgba(123, 44, 191, 0.22); box-shadow: none; }
 
-    /* Hero */
     .hero {
       min-height: calc(100svh - 102px);
       padding: 2.2rem 0;
       border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
-      background: var(--page-bg);
+      background: radial-gradient(circle at 75% 25%, rgba(123, 44, 191, 0.16), transparent 48%),
+                  radial-gradient(circle at 18% 75%, rgba(29, 78, 216, 0.16), transparent 52%),
+                  var(--page-bg);
       display: flex;
       align-items: center;
-      --lamp-x: 50%;
-      --lamp-y: 42%;
-      --lamp-size: 340px;
     }
 
-    .hero-bg-photo {
-      position: absolute;
-      inset: 0;
-      background-image: url('Bg2Sketchbarco.jpg');
-      background-size: cover;
-      background-position: center;
-      filter: hue-rotate(215deg) saturate(1.15) contrast(1.06) brightness(0.55);
-      transform: scale(1.03);
-      opacity: 0.14;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hero-lamp-mask {
-      position: absolute;
-      inset: 0;
-      background-image: url('Bg2Sketchbarco.jpg');
-      background-size: cover;
-      background-position: center;
-      filter: hue-rotate(210deg) contrast(1.08) brightness(0.9);
-      -webkit-mask-image: radial-gradient(circle var(--lamp-size) at var(--lamp-x) var(--lamp-y), rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 48%, transparent 76%);
-      mask-image: radial-gradient(circle var(--lamp-size) at var(--lamp-x) var(--lamp-y), rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 48%, transparent 76%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .hero.is-lamp-active .hero-lamp-mask { opacity: 1; }
-
-    .hero-lamp-tint {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle calc(var(--lamp-size) * 0.9) at var(--lamp-x) var(--lamp-y), rgba(123, 44, 191, 0.22), rgba(29, 78, 216, 0.14) 45%, transparent 75%),
-        linear-gradient(180deg, rgba(12, 12, 13, 0.55) 0%, rgba(7, 9, 18, 0.9) 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    #heroGridCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     .hero > .wrap { position: relative; z-index: 2; width: 100%; }
-
     .hero-top { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 2rem; align-items: center; }
 
     .hero-side {
@@ -240,7 +185,6 @@
       padding: 0.45rem;
       display: grid;
       gap: 0.45rem;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
     }
 
     .profile-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -252,11 +196,9 @@
       font-size: 0.66rem;
       letter-spacing: 0.14em;
       color: var(--c-violet);
-      opacity: 0.92;
     }
 
     .hero-quote {
-      margin-top: 0.15rem;
       max-width: 28ch;
       text-align: right;
       font-size: 0.86rem;
@@ -264,19 +206,13 @@
       color: var(--muted);
       border-right: 2px solid var(--c-purple);
       padding-right: 0.9rem;
-      animation: floatQuote 5.5s ease-in-out infinite;
-    }
-
-    @keyframes floatQuote {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
     }
 
     .role-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: linear-gradient(90deg, rgba(29, 78, 216, 0.25), rgba(123, 44, 191, 0.28));
+      background: linear-gradient(90deg, rgba(29, 78, 216, 0.24), rgba(123, 44, 191, 0.28));
       border: 1px solid var(--line-strong);
       color: var(--c-ink);
       padding: 0.34rem 0.85rem;
@@ -294,12 +230,6 @@
       height: 8px;
       border-radius: 50%;
       background: var(--c-violet);
-      animation: pulseDot 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
     }
 
     .kicker {
@@ -330,31 +260,9 @@
     .hero-sub strong { color: var(--c-ink); }
     .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 
-    .grid-glow { position: relative; overflow: hidden; }
-
-    .grid-glow::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), var(--c-violet), var(--c-blue) 45%, transparent 75%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .grid-glow:hover::after { opacity: 1; }
-    .grid-glow > * { position: relative; z-index: 1; }
-
     .direction-strip {
       margin-top: 2rem;
       background: linear-gradient(90deg, rgba(16, 32, 58, 0.72), rgba(36, 16, 58, 0.72));
-      backdrop-filter: blur(6px);
       border: 1px solid var(--line);
       border-left: 4px solid var(--c-purple);
       padding: 1.25rem 1.5rem;
@@ -371,8 +279,6 @@
       background: linear-gradient(90deg, rgba(16, 32, 58, 0.65), rgba(36, 16, 58, 0.65));
       padding: 0.8rem 0;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
     }
 
     .marquee-track {
@@ -434,18 +340,7 @@
       justify-content: space-between;
     }
 
-    .metric::before {
-      content: attr(data-hud);
-      position: absolute;
-      top: 0.65rem;
-      right: 0.85rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.14em;
-      color: rgba(181, 123, 255, 0.55);
-    }
-
-    .metric strong { display: block; font-family: 'Syne', sans-serif; font-size: 2.2rem; color: var(--c-violet); font-variant-numeric: tabular-nums; }
+    .metric strong { display: block; font-family: 'Syne', sans-serif; font-size: 2.2rem; color: var(--c-violet); }
     .metric span { font-size: 0.85rem; color: var(--muted); }
 
     .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
@@ -466,7 +361,6 @@
 
     .compact-badges { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
-    /* CHERRY FILMS MX */
     .cherry-box {
       background: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(123, 44, 191, 0.22) 55%, rgba(12, 12, 13, 0.95));
       border: 1px solid var(--line-strong);
@@ -544,7 +438,7 @@
     .mini-open-btn:hover { background: var(--c-purple); border-color: var(--c-purple); color: #ffffff; }
     .highlight-link { font-size: 0.76rem; color: var(--c-violet); text-decoration: underline; }
 
-    .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: rgba(181, 123, 255, 0.45); }
+    .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: rgba(181, 123, 255, 0.42); }
 
     .aetheris-map-bg {
       position: absolute;
@@ -552,28 +446,21 @@
       background-image: url('Map%20Preview%20TOA.jpg');
       background-size: cover;
       background-position: center;
-      opacity: 0.74;
-      filter: contrast(1.06) saturate(1.02) brightness(0.95);
-      transform: scale(1.02);
+      opacity: 0.72;
       pointer-events: none;
       z-index: 0;
-      transition: opacity 0.4s ease, transform 0.5s ease;
     }
-
-    .aetheris-box:hover .aetheris-map-bg { opacity: 0.9; transform: scale(1.04); }
 
     .aetheris-map-overlay {
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(90deg, rgba(12, 12, 13, 0.86) 0%, rgba(36, 16, 58, 0.36) 50%, rgba(12, 12, 13, 0.86) 100%),
-        linear-gradient(180deg, rgba(12, 12, 13, 0.35) 0%, rgba(12, 12, 13, 0.62) 100%);
+      background: linear-gradient(90deg, rgba(12, 12, 13, 0.86) 0%, rgba(36, 16, 58, 0.36) 50%, rgba(12, 12, 13, 0.86) 100%);
       pointer-events: none;
       z-index: 0;
     }
 
     .aetheris-box > :not(.aetheris-map-bg):not(.aetheris-map-overlay) { position: relative; z-index: 1; }
-    .aetheris-box .highlight { background: rgba(12, 12, 13, 0.82); backdrop-filter: blur(4px); }
+    .aetheris-box .highlight { background: rgba(12, 12, 13, 0.82); }
 
     .cherry-script-grid { margin-top: 1.25rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; align-items: start; }
 
@@ -668,7 +555,6 @@
 
     .media-slot.media-embed { padding: 0; background: #0c0c0d; display: block; }
     .media-slot.media-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
-
     .media-slot.media-draft { background: linear-gradient(160deg, var(--c-blue-dark) 0%, var(--c-purple-dark) 100%); }
 
     .media-slot.media-map {
@@ -705,7 +591,6 @@
 
     .card-expand-btn:hover { border-color: var(--c-violet); background: var(--c-purple); color: #ffffff; }
 
-    /* Modal reproductor ampliado */
     .video-modal {
       position: fixed;
       inset: 0;
@@ -724,7 +609,6 @@
       width: min(940px, 100%);
       background: var(--c-void);
       border: 1px solid var(--c-purple);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       overflow: hidden;
     }
 
@@ -850,10 +734,6 @@
   </nav>
 
   <header class="hero" id="inicio">
-    <div class="hero-bg-photo" aria-hidden="true"></div>
-    <div class="hero-lamp-mask" aria-hidden="true"></div>
-    <div class="hero-lamp-tint" aria-hidden="true"></div>
-    <canvas id="heroGridCanvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-top">
         <div>
@@ -871,7 +751,7 @@
         </div>
 
         <div class="hero-side">
-          <div class="profile-frame grid-glow">
+          <div class="profile-frame">
             <img src="xdperfil%20copia%20sin%20ruido.jpg" alt="Retrato de Mario A. Palomo D." />
             <div class="profile-meta"><span>DIR.01</span><span>SLP.MX</span></div>
           </div>
@@ -879,7 +759,7 @@
         </div>
       </div>
 
-      <div class="direction-strip grid-glow">
+      <div class="direction-strip">
         <div><strong>Visión &amp; Concepto</strong><span>Universos visuales, tono narrativo y sistemas coherentes.</span></div>
         <div><strong>Rumbo Artístico</strong><span>Storyboard, BGs, rigging 2D/3D y montaje con criterio.</span></div>
         <div><strong>Coordinación</strong><span>Liderazgo de equipos, pilotos y entregas en CHERRY FILMS MX.</span></div>
@@ -905,7 +785,7 @@
           </p>
         </div>
 
-        <div class="tools-group grid-glow">
+        <div class="tools-group">
           <div>
             <p class="tools-label">Animación &amp; Post</p>
             <div class="chips"><span class="chip">Toon Boom Harmony</span><span class="chip">Photoshop</span><span class="chip">Premiere</span><span class="chip">Storyboard &amp; BGs</span></div>
@@ -918,17 +798,17 @@
       </div>
 
       <div class="metrics">
-        <div class="metric grid-glow" data-hud="MOD.01"><strong>TSU</strong><span>Diseño Digital · UTMSLP</span></div>
-        <div class="metric grid-glow" data-hud="FRM.04"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
-        <div class="metric grid-glow" data-hud="AWD.1-3"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
-        <div class="metric grid-glow" data-hud="EDU.26"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
+        <div class="metric"><strong>TSU</strong><span>Diseño Digital · UTMSLP</span></div>
+        <div class="metric"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
+        <div class="metric"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
+        <div class="metric"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
       </div>
     </div>
   </section>
 
   <section id="trayectoria">
     <div class="wrap two-col">
-      <div class="panel grid-glow">
+      <div class="panel">
         <p class="kicker">Formación</p>
         <h3>Académica y cinematográfica</h3>
         <ul class="item-list">
@@ -939,7 +819,7 @@
         </ul>
       </div>
 
-      <div class="panel grid-glow">
+      <div class="panel">
         <p class="kicker">Experiencia clave</p>
         <h3>Dirección, premios y editorial</h3>
         <ul class="item-list">
@@ -961,7 +841,7 @@
         <div><p class="kicker">Productora · Case Studies</p><h2>Apartado CHERRY FILMS MX</h2></div>
       </div>
 
-      <div class="cherry-box grid-glow">
+      <div class="cherry-box">
         <div>
           <p class="step-meta">SAS · Obras y desarrollo bajo sello</p>
           <h3>CHERRY FILMS MX</h3>
@@ -969,7 +849,7 @@
         </div>
 
         <div class="cherry-highlights">
-          <div class="highlight grid-glow">
+          <div class="highlight">
             <div class="mini-preview-row">
               <button type="button" class="mini-thumb" data-vimeo-id="1256567103" data-vimeo-title="Mini corto FRAME 2026 — CHERRY FILMS MX" aria-label="Ampliar Mini corto FRAME 2026">
                 <svg viewBox="0 0 160 90" role="img" aria-hidden="true">
@@ -992,7 +872,7 @@
             </div>
           </div>
 
-          <div class="highlight grid-glow">
+          <div class="highlight">
             <div class="mini-preview-row">
               <button type="button" class="mini-thumb" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC 2026 — CHERRY FILMS MX" aria-label="Ampliar Piloto Fundación ELIC 2026">
                 <svg viewBox="0 0 160 90" role="img" aria-hidden="true">
@@ -1016,7 +896,7 @@
         </div>
       </div>
 
-      <div class="cherry-box aetheris-box grid-glow" id="aetheris">
+      <div class="cherry-box aetheris-box" id="aetheris">
         <div class="aetheris-map-bg" aria-hidden="true"></div>
         <div class="aetheris-map-overlay" aria-hidden="true"></div>
         <div>
@@ -1025,20 +905,20 @@
           <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
         </div>
         <div class="cherry-highlights">
-          <div class="highlight grid-glow"><strong>Céfiro &amp; Taro</strong><span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span></div>
-          <div class="highlight grid-glow"><strong>Ghibert &amp; Luneth</strong><span>Autómata y expansión del lore en un mundo industrial-fantástico.</span></div>
+          <div class="highlight"><strong>Céfiro &amp; Taro</strong><span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span></div>
+          <div class="highlight"><strong>Ghibert &amp; Luneth</strong><span>Autómata y expansión del lore en un mundo industrial-fantástico.</span></div>
         </div>
       </div>
 
       <div class="cherry-script-grid" id="cherry-guion">
-        <div class="panel grid-glow">
+        <div class="panel">
           <p class="kicker">CHERRY FILMS MX · En proceso</p>
           <h3>Cortometraje en proceso (Guion)</h3>
           <p style="color: var(--muted); margin-top: 0.65rem;">Proyecto de cortometraje en desarrollo bajo CHERRY FILMS MX: tratamiento, diálogos, escaleta y guion técnico en escritura.</p>
           <div class="chips" style="margin-top: 1rem;"><span class="chip">Cortometraje · Guion</span><span class="chip">Guion técnico</span><span class="chip">Escaleta</span></div>
         </div>
 
-        <div class="script-preview grid-glow">
+        <div class="script-preview">
           <div class="script-hud"><span>SCRIPT_PREVIEW.TXT</span><span>SLP.MX // REC ●</span></div>
           <span class="step-meta">Preview · Borrador en curso</span>
           <h3 style="font-size: 1.45rem;">Extracto de lectura</h3>
@@ -1057,14 +937,14 @@
     <div class="wrap">
       <div class="sec-head"><div><p class="kicker">Capacidades</p><h2>Disciplinas numeradas</h2></div></div>
       <div class="services-grid">
-        <article class="service-item grid-glow"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">03</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">04</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">05</span><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">06</span><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">07</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
-        <article class="service-item grid-glow"><span class="service-num">08</span><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></article>
+        <article class="service-item"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
+        <article class="service-item"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
+        <article class="service-item"><span class="service-num">03</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
+        <article class="service-item"><span class="service-num">04</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
+        <article class="service-item"><span class="service-num">05</span><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></article>
+        <article class="service-item"><span class="service-num">06</span><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></article>
+        <article class="service-item"><span class="service-num">07</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
+        <article class="service-item"><span class="service-num">08</span><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></article>
       </div>
     </div>
   </section>
@@ -1082,7 +962,7 @@
       </div>
 
       <div class="cards">
-        <article class="card grid-glow" data-category="personal">
+        <article class="card" data-category="personal">
           <div class="media-slot media-embed">
             <iframe src="https://player.vimeo.com/video/1256591938?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
           </div>
@@ -1094,7 +974,7 @@
           </div>
         </article>
 
-        <article class="card grid-glow" data-category="personal">
+        <article class="card" data-category="personal">
           <div class="media-slot media-draft">
             <span class="slot-code">02 · PREMIADOS</span>
             <strong>3 Mini Cortos</strong>
@@ -1107,7 +987,7 @@
           </div>
         </article>
 
-        <article class="card grid-glow" data-category="cherry">
+        <article class="card" data-category="cherry">
           <div class="media-slot media-embed">
             <iframe src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Mini Corto FRAME 2026 — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
           </div>
@@ -1119,7 +999,7 @@
           </div>
         </article>
 
-        <article class="card grid-glow" data-category="cherry">
+        <article class="card" data-category="cherry">
           <div class="media-slot media-embed">
             <iframe src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
           </div>
@@ -1131,7 +1011,7 @@
           </div>
         </article>
 
-        <article class="card grid-glow" data-category="cherry">
+        <article class="card" data-category="cherry">
           <div class="media-slot media-map"><span class="slot-code">05 · UNIVERSO</span></div>
           <div class="card-body">
             <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span></div>
@@ -1140,7 +1020,7 @@
           </div>
         </article>
 
-        <article class="card grid-glow" data-category="cherry">
+        <article class="card" data-category="cherry">
           <div class="media-slot media-draft">
             <span class="slot-code">06 · GUION</span>
             <strong>En escritura</strong>
@@ -1153,7 +1033,7 @@
           </div>
         </article>
 
-        <article class="card grid-glow" data-category="editorial">
+        <article class="card" data-category="editorial">
           <div class="media-slot media-draft">
             <span class="slot-code">07 · EDITORIAL</span>
             <strong>Inclusión Social</strong>
@@ -1186,7 +1066,7 @@
       <div>
         <p class="kicker">Cover Letter</p>
         <h2>Dirección Creativa &amp; Narrativa</h2>
-        <div class="letter-box grid-glow" style="margin-top: 1.25rem;">
+        <div class="letter-box" style="margin-top: 1.25rem;">
           <p><strong>Mario A. Palomo D.</strong> ejerce como <strong>Director Creativo</strong> definiendo la visión estética, conceptual y narrativa de proyectos animados, documentales y audiovisuales, con base técnica en <strong>Photoshop, Adobe Premiere y Toon Boom Harmony</strong>.</p>
           <p>Con experiencia dirigiendo el documental de <strong>FRAME 2026</strong> (<strong>UTMSLP</strong> y <strong>CEART SLP</strong>), <strong>4 mini cortos</strong> (con <strong>1.er lugar</strong> y <strong>3.er lugar</strong>), pilotos para <strong>NUEVE9TV</strong>, <strong>UTMSLP BIS</strong> y <strong>Fundación ELIC</strong>, y formación en <strong>CANACINE SLP</strong>.</p>
         </div>
@@ -1249,84 +1129,6 @@
       if (!ticking) { requestAnimationFrame(updateScrollLine); ticking = true; }
     }, { passive: true });
     updateScrollLine();
-
-    const hero = document.querySelector('.hero');
-    const canvas = document.getElementById('heroGridCanvas');
-    if (hero && canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const ctx = canvas.getContext('2d');
-      const cell = 52, radius = 230;
-      let width = 0, height = 0;
-      let pointer = { x: -999, y: -999, active: false };
-      let smooth = { x: -999, y: -999, strength: 0 };
-
-      const resize = () => {
-        const rect = hero.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        width = rect.width; height = rect.height;
-        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-
-      const draw = () => {
-        const targetStrength = pointer.active ? 1 : 0;
-        smooth.strength += (targetStrength - smooth.strength) * 0.14;
-        if (pointer.active) {
-          smooth.x += (pointer.x - smooth.x) * 0.24;
-          smooth.y += (pointer.y - smooth.y) * 0.24;
-        }
-        hero.style.setProperty('--lamp-x', `${smooth.x}px`);
-        hero.style.setProperty('--lamp-y', `${smooth.y}px`);
-        hero.classList.toggle('is-lamp-active', smooth.strength > 0.04);
-
-        ctx.clearRect(0, 0, width, height);
-        ctx.strokeStyle = 'rgba(181, 123, 255, 0.08)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (let x = 0; x <= width; x += cell) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, height); }
-        for (let y = 0; y <= height; y += cell) { ctx.moveTo(0, y + 0.5); ctx.lineTo(width, y + 0.5); }
-        ctx.stroke();
-
-        if (smooth.strength > 0.01) {
-          const startCol = Math.max(0, Math.floor((smooth.x - radius) / cell));
-          const endCol = Math.min(Math.ceil(width / cell), Math.ceil((smooth.x + radius) / cell));
-          const startRow = Math.max(0, Math.floor((smooth.y - radius) / cell));
-          const endRow = Math.min(Math.ceil(height / cell), Math.ceil((smooth.y + radius) / cell));
-          for (let r = startRow; r < endRow; r++) {
-            for (let c = startCol; c < endCol; c++) {
-              const x = c * cell, y = r * cell;
-              const dist = Math.hypot(x + cell * 0.5 - smooth.x, y + cell * 0.5 - smooth.y);
-              const falloff = Math.max(0, 1 - dist / radius);
-              if (falloff <= 0) continue;
-              const intensity = Math.pow(falloff, 1.45) * smooth.strength;
-              ctx.fillStyle = `rgba(29, 78, 216, ${(intensity * 0.16).toFixed(3)})`;
-              ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-              ctx.strokeStyle = `rgba(181, 123, 255, ${(intensity * 0.92).toFixed(3)})`;
-              ctx.lineWidth = 1.25;
-              ctx.strokeRect(x + 0.5, y + 0.5, cell, cell);
-            }
-          }
-        }
-        requestAnimationFrame(draw);
-      };
-
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-      hero.addEventListener('pointermove', (e) => {
-        const rect = hero.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left; pointer.y = e.clientY - rect.top; pointer.active = true;
-      }, { passive: true });
-      hero.addEventListener('pointerleave', () => { pointer.active = false; });
-      requestAnimationFrame(draw);
-    }
-
-    document.querySelectorAll('.grid-glow').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      }, { passive: true });
-      el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); });
-    });
 
     const videoModal = document.getElementById('videoModal');
     const videoModalTitle = document.getElementById('videoModalTitle');
