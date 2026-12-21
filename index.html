@@ -607,12 +607,11 @@
     .flip-card.is-flipped { transform: rotateY(180deg); }
     .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-strong); overflow: hidden; }
 
-    /* Frente de tarjeta (intacto) */
+    /* Frente de tarjeta con buttelfly.jpg + lectura limpia */
     .face.front {
       background:
-        linear-gradient(180deg, rgba(7, 7, 8, 0.14) 0%, rgba(7, 7, 8, 0.45) 100%),
-        radial-gradient(circle at 88% 18%, rgba(183, 203, 110, 0.32), transparent 48%),
-        linear-gradient(135deg, #111113 0%, #1d2212 46%, var(--c-olive-deep) 86%, var(--c-olive) 100%);
+        linear-gradient(90deg, rgba(7, 7, 8, 0.78) 0%, rgba(7, 7, 8, 0.42) 52%, rgba(29, 34, 18, 0.48) 100%),
+        url('buttelfly.jpg') center / cover no-repeat;
       color: var(--c-ink);
       border-color: var(--line-olive);
     }
