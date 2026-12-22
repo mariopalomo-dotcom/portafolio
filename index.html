@@ -420,66 +420,13 @@
     .aetheris-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; pointer-events: none; z-index: 0; }
     .aetheris-map-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.56) 50%, rgba(12, 12, 13, 0.9) 100%); pointer-events: none; z-index: 0; }
 
-    .aetheris-art-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .aetheris-art-card {
-      background: rgba(12, 12, 13, 0.94);
-      border: 1px solid var(--line-olive);
-      padding: 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .aetheris-art-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      min-height: 220px;
-      background: var(--c-void);
-      border: 1px solid var(--line);
-      padding: 0;
-      cursor: pointer;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .aetheris-art-thumb canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      transition: transform 0.35s var(--ease-out);
-    }
-
+    .aetheris-art-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .aetheris-art-card { background: rgba(12, 12, 13, 0.94); border: 1px solid var(--line-olive); padding: 0.7rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .aetheris-art-thumb { position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 220px; background: var(--c-void); border: 1px solid var(--line); padding: 0; cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .aetheris-art-thumb canvas { width: 100%; height: 100%; display: block; transition: transform 0.35s var(--ease-out); }
     .aetheris-art-thumb:hover canvas { transform: scale(1.03); }
-
-    .aetheris-art-badge {
-      position: absolute;
-      right: 0.6rem;
-      bottom: 0.6rem;
-      background: rgba(12, 12, 13, 0.92);
-      border: 1px solid var(--c-olive);
-      color: var(--c-ink);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.25rem 0.6rem;
-      border-radius: 2px;
-    }
-
-    .aetheris-art-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
+    .aetheris-art-badge { position: absolute; right: 0.6rem; bottom: 0.6rem; background: rgba(12, 12, 13, 0.92); border: 1px solid var(--c-olive); color: var(--c-ink); font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 2px; }
+    .aetheris-art-footer { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
     .aetheris-art-meta { display: grid; gap: 0.12rem; }
     .aetheris-art-meta strong { font-size: 0.92rem; color: var(--c-ink); }
     .aetheris-art-meta span { font-size: 0.76rem; color: var(--muted); }
@@ -492,17 +439,47 @@
 
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
     .service-item {
-      background: var(--c-surface); padding: 1.35rem; display: flex; flex-direction: column;
-      justify-content: space-between; gap: 0.75rem; border: 0; text-align: left; color: var(--c-ink);
-      font-family: inherit; cursor: pointer; position: relative;
+      background: var(--c-surface); padding: 1.35rem; min-height: 185px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+      border: 0; text-align: left; color: var(--c-ink); font-family: inherit;
+      cursor: pointer; position: relative; overflow: hidden;
       transition: background 0.22s var(--ease-out), transform 0.25s var(--ease-out);
     }
     .service-item:hover, .service-item:focus-visible { background: var(--c-surface-2); transform: translateY(-2px); outline: 1px solid var(--c-olive); outline-offset: -1px; }
+    .service-content { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; height: 100%; transition: transform 0.28s var(--ease-out); }
     .service-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .service-num { font-size: 0.76rem; color: var(--c-olive); font-weight: 700; letter-spacing: 0.16em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .service-cta { font-size: 0.7rem; color: var(--c-olive-bright); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
     .service-item h3 { font-size: 1.35rem; color: var(--c-ink); }
     .service-item p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Hover / focus preview en Disciplinas numeradas */
+    .service-hover-preview {
+      position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+      transform: scale(1.04); background: var(--c-void);
+      transition: opacity 0.28s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+    .service-hover-preview canvas, .service-hover-preview video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: contrast(1.06) brightness(0.72);
+    }
+    .service-hover-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7, 7, 8, 0.35) 0%, rgba(7, 7, 8, 0.88) 100%);
+    }
+    .service-hover-caption {
+      position: absolute; left: 1rem; right: 1rem; bottom: 0.9rem; z-index: 3;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; color: var(--c-ink); opacity: 0; transform: translateY(6px);
+      transition: opacity 0.25s var(--ease-out), transform 0.28s var(--ease-out); pointer-events: none;
+    }
+    .service-hover-caption strong {
+      color: var(--c-olive-bright); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .service-item:hover .service-hover-preview, .service-item:focus-visible .service-hover-preview { opacity: 1; transform: scale(1); }
+    .service-item:hover .service-hover-caption, .service-item:focus-visible .service-hover-caption { opacity: 1; transform: translateY(0); }
+    .service-item:hover .service-content, .service-item:focus-visible .service-content { transform: translateY(-4px); }
 
     .filters { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .filter-btn { background: var(--c-surface); color: var(--muted); border: 1px solid var(--line); padding: 0.42rem 0.88rem; border-radius: 2px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out); }
@@ -581,8 +558,101 @@
     .discipline-modal-box { width: min(1040px, 100%); max-height: 90svh; background: var(--c-void); border: 1px solid var(--c-olive); display: flex; flex-direction: column; overflow: hidden; }
     .discipline-modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--page-bg); }
     .discipline-modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
-    .discipline-modal-tabs { display: flex; gap: 0.45rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--c-surface); flex-wrap: wrap; }
+    .discipline-modal-tabs { display: flex; gap: 0.45rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--c-surface); flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .discipline-tabs-left { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .fullscreen-note { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+
     .discipline-gallery { padding: 1.25rem; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+
+    /* Reproductor tipo escenario: 1 grande arriba + miniaturas abajo */
+    .video-stage-layout {
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: grid;
+      gap: 1rem;
+    }
+    .video-stage-main {
+      background: var(--c-surface);
+      border: 1px solid var(--line-olive);
+      overflow: hidden;
+    }
+    .video-stage-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 52svh;
+      background: #000;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-stage-frame video,
+    .video-stage-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: contain;
+    }
+    .video-stage-meta {
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+    }
+    .video-stage-meta strong { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--c-ink); display: block; }
+    .video-stage-meta span { font-size: 0.8rem; color: var(--muted); }
+    .video-stage-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+    }
+    .video-thumb-btn {
+      background: var(--c-surface);
+      border: 1px solid var(--line);
+      padding: 0.5rem;
+      text-align: left;
+      color: var(--c-ink);
+      cursor: pointer;
+      display: grid;
+      gap: 0.45rem;
+      transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+    .video-thumb-btn:hover,
+    .video-thumb-btn.is-active {
+      border-color: var(--c-olive-bright);
+      background: var(--c-surface-2);
+      transform: translateY(-2px);
+    }
+    .video-thumb-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #070708;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .video-thumb-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .video-thumb-vimeo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--c-olive-bright);
+      letter-spacing: 0.12em;
+    }
+    .video-thumb-label { font-size: 0.78rem; font-weight: 700; color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .video-thumb-sub { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
     .gallery-item { background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
     .gallery-media { aspect-ratio: 16 / 10; background: #000; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
     .gallery-media img, .gallery-media video, .gallery-media iframe, .gallery-media canvas { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
@@ -613,7 +683,7 @@
     .footer-brand { display: inline-flex; align-items: center; gap: 0.65rem; }
     .footer-logo-mark { height: 38px; width: auto; object-fit: contain; }
 
-    @media (hover: none) { #heroCellsCanvas, .hero-video-spotlight { display: none; } }
+    @media (hover: none) { #heroCellsCanvas, .hero-video-spotlight, .service-hover-preview, .service-hover-caption { display: none; } }
     @media (prefers-reduced-motion: reduce) { #heroCellsCanvas, .hero-video-spotlight, .video-modal-ambient, .video-modal-box { animation: none; } .marquee-track, .hero-stagger { animation: none; opacity: 1; transform: none; } [data-reveal] { opacity: 1; transform: none; transition: none; } }
     @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } .nav-inner { display: flex; overflow-x: auto; scrollbar-width: none; } .nav-inner::-webkit-scrollbar { display: none; } .nav-dropdown { display: none; } }
     @media (max-width: 900px) { .hero { min-height: auto; padding: 3.25rem 0 3rem; } .hero-top { grid-template-columns: 1fr; } .hero-side { justify-self: start; justify-items: start; max-width: 260px; } .hero-quote { text-align: left; border-right: 0; border-left: 1px solid var(--c-olive); padding-right: 0; padding-left: 0.9rem; } .direction-strip, .metrics { grid-template-columns: 1fr 1fr; } .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid, .aetheris-art-grid { grid-template-columns: 1fr; } }
@@ -653,8 +723,8 @@
   </nav>
 
   <header class="hero" id="inicio">
-    <video class="hero-video-base" src="Secuencia%2001_1.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    <video class="hero-video-spotlight" src="Secuencia%2001_1.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video class="hero-video-base" src="Secuencia%2001_1.mp4" autoplay muted loop playsinline preload="metadata" disablePictureInPicture controlsList="nodownload nofullscreen" aria-hidden="true"></video>
+    <video class="hero-video-spotlight" src="Secuencia%2001_1.mp4" autoplay muted loop playsinline preload="metadata" disablePictureInPicture controlsList="nodownload nofullscreen" aria-hidden="true"></video>
     <div class="hero-grid-layer" aria-hidden="true"></div>
     <canvas id="heroCellsCanvas" aria-hidden="true"></canvas>
 
@@ -982,7 +1052,7 @@
       <div class="cards">
         <article class="card" data-category="personal">
           <div class="media-slot media-embed">
-            <iframe src="https://player.vimeo.com/video/1256591938?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://player.vimeo.com/video/1256591938?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <div class="card-top"><span class="asset-tag">Personal · Dirección</span><a class="card-link" href="https://vimeo.com/1256591938?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
@@ -997,7 +1067,7 @@
 
         <article class="card" data-category="personal">
           <div class="media-slot media-embed">
-            <iframe src="https://player.vimeo.com/video/1257227453?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Piloto NUEVE9TV (2022–2023) — Mario A. Palomo D." allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://player.vimeo.com/video/1257227453?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Piloto NUEVE9TV (2022–2023) — Mario A. Palomo D." allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <div class="card-top"><span class="asset-tag">Personal · Piloto TV</span><a class="card-link" href="https://vimeo.com/1257227453?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
@@ -1029,7 +1099,7 @@
 
         <article class="card" data-category="cherry">
           <div class="media-slot media-embed">
-            <iframe src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Mini Corto FRAME 2026 — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://player.vimeo.com/video/1256567103?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Mini Corto FRAME 2026 — CHERRY FILMS MX" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span><a class="card-link" href="https://vimeo.com/1256567103?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
@@ -1044,7 +1114,7 @@
 
         <article class="card" data-category="cherry">
           <div class="media-slot media-embed">
-            <iframe src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://player.vimeo.com/video/1256577030?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>
           </div>
           <div class="card-body">
             <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span><a class="card-link" href="https://vimeo.com/1256577030?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
@@ -1102,9 +1172,12 @@
         <button type="button" class="video-modal-close" id="disciplineModalClose" aria-label="Cerrar galería">✕</button>
       </div>
       <div class="discipline-modal-tabs" role="tablist" aria-label="Filtrar medios de la disciplina">
-        <button type="button" class="filter-btn active" data-media-filter="all">Todo</button>
-        <button type="button" class="filter-btn" data-media-filter="image">Imágenes</button>
-        <button type="button" class="filter-btn" data-media-filter="video">Videos</button>
+        <div class="discipline-tabs-left">
+          <button type="button" class="filter-btn active" data-media-filter="all">Todo</button>
+          <button type="button" class="filter-btn" data-media-filter="image">Imágenes</button>
+          <button type="button" class="filter-btn" data-media-filter="video">Videos</button>
+        </div>
+        <span class="fullscreen-note">Pantalla completa deshabilitada</span>
       </div>
       <div class="discipline-gallery" id="disciplineGallery"></div>
     </div>
@@ -1121,7 +1194,7 @@
     </div>
     <div class="mini-player-body">
       <div class="mini-player-frame">
-        <iframe id="miniPlayerIframe" src="" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
+        <iframe id="miniPlayerIframe" src="" allow="autoplay; clipboard-write; encrypted-media"></iframe>
       </div>
     </div>
   </aside>
@@ -1135,7 +1208,7 @@
           <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Cerrar reproductor">✕</button>
         </div>
         <div class="video-modal-frame">
-          <iframe id="videoModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
+          <iframe id="videoModalIframe" src="" allow="autoplay; clipboard-write; encrypted-media"></iframe>
         </div>
       </div>
     </div>
@@ -1218,6 +1291,7 @@
   </footer>
 
   <script>
+    // Seguridad disuasiva + bloqueo de pantalla completa en videos locales
     document.addEventListener('contextmenu', (e) => {
       if (e.target.closest('[data-protected="true"]')) e.preventDefault();
     });
@@ -1227,6 +1301,26 @@
     document.addEventListener('keydown', (e) => {
       const key = e.key.toLowerCase();
       if ((e.ctrlKey || e.metaKey) && ['s', 'u'].includes(key)) e.preventDefault();
+      if (key === 'f' && document.fullscreenElement) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    const lockFullscreen = (video) => {
+      if (!video) return;
+      video.controlsList = 'nodownload nofullscreen';
+      video.disablePictureInPicture = true;
+      video.setAttribute('disableRemotePlayback', '');
+      video.addEventListener('dblclick', (e) => e.preventDefault());
+      video.requestFullscreen = () => Promise.reject(new Error('Fullscreen disabled'));
+      video.webkitRequestFullscreen = () => false;
+      video.webkitEnterFullscreen = () => false;
+    };
+
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement?.closest?.('[data-protected="true"]')) {
+        document.exitFullscreen?.().catch(() => {});
+      }
     });
 
     const scrollLine = document.getElementById('scrollLine');
@@ -1263,6 +1357,9 @@
     const heroVideoBase = document.querySelector('.hero-video-base');
     const heroVideoSpot = document.querySelector('.hero-video-spotlight');
     const isTouch = window.matchMedia('(hover: none)').matches;
+
+    lockFullscreen(heroVideoBase);
+    lockFullscreen(heroVideoSpot);
 
     if (heroVideoBase && heroVideoSpot) {
       const syncVideos = () => {
@@ -1519,18 +1616,80 @@
       ]}
     };
 
+    const renderVideoStage = (videos) => {
+      disciplineGallery.className = 'video-stage-layout';
+      const renderMainMedia = (vid) => {
+        if (vid.localVideo) {
+          return `<video id="stageMainVideo" src="${vid.localVideo}" controls controlsList="nodownload nofullscreen" disablePictureInPicture autoplay playsinline></video>`;
+        }
+        return `<iframe src="https://player.vimeo.com/video/${vid.vimeoId}?badge=0&autopause=1&autoplay=1&player_id=0&app_id=58479" title="${vid.title}" allow="autoplay; clipboard-write; encrypted-media"></iframe>`;
+      };
+
+      const first = videos[0];
+      disciplineGallery.innerHTML = `
+        <div class="video-stage-main">
+          <div class="video-stage-frame" id="stageMainFrame">${renderMainMedia(first)}</div>
+          <div class="video-stage-meta">
+            <div>
+              <strong id="stageMainTitle">${first.title}</strong>
+              <span id="stageMainNote">${first.note}</span>
+            </div>
+            <span class="fullscreen-note">Video 1 de ${videos.length}</span>
+          </div>
+        </div>
+        <div class="video-stage-thumbs" role="list" aria-label="Cambiar video">
+          ${videos.map((vid, idx) => `
+            <button type="button" class="video-thumb-btn ${idx === 0 ? 'is-active' : ''}" data-stage-idx="${idx}">
+              <div class="video-thumb-box">
+                ${vid.localVideo
+                  ? `<video src="${vid.localVideo}" muted playsinline preload="metadata" disablePictureInPicture controlsList="nodownload nofullscreen"></video>`
+                  : `<div class="video-thumb-vimeo">VIMEO ↗</div>`}
+              </div>
+              <span class="video-thumb-label">${vid.title}</span>
+              <span class="video-thumb-sub">${vid.localVideo ? 'MP4 Local' : 'Vimeo'}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const mainVideo = document.getElementById('stageMainVideo');
+      if (mainVideo) lockFullscreen(mainVideo);
+      disciplineGallery.querySelectorAll('.video-thumb-btn video').forEach((v) => lockFullscreen(v));
+
+      disciplineGallery.querySelectorAll('.video-thumb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.stageIdx);
+          const vid = videos[idx];
+          if (!vid) return;
+          disciplineGallery.querySelectorAll('.video-thumb-btn').forEach((b, i) => b.classList.toggle('is-active', i === idx));
+          document.getElementById('stageMainFrame').innerHTML = renderMainMedia(vid);
+          document.getElementById('stageMainTitle').textContent = vid.title;
+          document.getElementById('stageMainNote').textContent = vid.note;
+          const nextVideo = document.getElementById('stageMainVideo');
+          if (nextVideo) lockFullscreen(nextVideo);
+        });
+      });
+    };
+
     const renderDisciplineGallery = () => {
       const data = disciplineData[currentDisciplineKey];
       if (!data) return;
       disciplineModalCode.textContent = data.code; disciplineModalTitle.textContent = data.title; disciplineModalDesc.textContent = data.desc;
       const filtered = data.items.filter((item) => currentMediaFilter === 'all' || item.type === currentMediaFilter);
+
+      if (currentMediaFilter === 'video' && filtered.length > 0) {
+        renderVideoStage(filtered);
+        return;
+      }
+
+      disciplineGallery.className = 'discipline-gallery';
       disciplineGallery.innerHTML = filtered.map((item, i) => {
         let mediaHtml = '', actionHtml = '';
         if (item.type === 'video' && item.vimeoId) {
-          mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=1&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+          mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=1&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>`;
           actionHtml = `<button type="button" class="card-expand-btn" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Ampliar reproductor</button>`;
         } else if (item.type === 'video' && item.localVideo) {
-          mediaHtml = `<video src="${item.localVideo}" controls controlsList="nodownload" disablePictureInPicture muted playsinline preload="metadata"></video>`;
+          mediaHtml = `<video src="${item.localVideo}" controls controlsList="nodownload nofullscreen" disablePictureInPicture muted playsinline preload="metadata"></video>`;
         } else if (item.artKey) {
           mediaHtml = `<canvas data-gallery-art="${item.artKey}" data-gallery-idx="${i}" width="640" height="400"></canvas>`;
           actionHtml = `<button type="button" class="card-expand-btn" data-art-key="${item.artKey}" data-art-title="${item.title}">Ampliar</button>`;
@@ -1540,6 +1699,7 @@
         return `<article class="gallery-item"><div class="gallery-media">${mediaHtml}</div><div class="gallery-body"><span class="gallery-type">${item.type === 'video' ? 'Video' : 'Imagen'}</span><h4>${item.title}</h4><p>${item.note}</p>${actionHtml ? `<div class="gallery-actions">${actionHtml}</div>` : ''}</div></article>`;
       }).join('');
 
+      disciplineGallery.querySelectorAll('video').forEach((v) => lockFullscreen(v));
       disciplineGallery.querySelectorAll('[data-gallery-art]').forEach((c) => {
         const key = c.dataset.galleryArt;
         if (loadedArt[key]) drawCoverCanvas(c, loadedArt[key], 'CHERRY FILMS MX');
@@ -1561,6 +1721,90 @@
       disciplineGallery.innerHTML = '';
       if (lastDisciplineTrigger && typeof lastDisciplineTrigger.focus === 'function') { lastDisciplineTrigger.focus(); lastDisciplineTrigger = null; }
     };
+
+    // Previsualización animada en hover/focus para Disciplinas numeradas
+    function initDisciplineHoverPreviews() {
+      const cards = document.querySelectorAll('.service-item[data-discipline]');
+      cards.forEach((btn) => {
+        const key = btn.dataset.discipline;
+        const data = disciplineData[key];
+        if (!data || btn.dataset.previewReady) return;
+        btn.dataset.previewReady = '1';
+
+        if (!btn.querySelector('.service-content')) {
+          const content = document.createElement('div');
+          content.className = 'service-content';
+          while (btn.firstChild) content.appendChild(btn.firstChild);
+          btn.appendChild(content);
+        }
+
+        const preview = document.createElement('div');
+        preview.className = 'service-hover-preview';
+        preview.setAttribute('aria-hidden', 'true');
+
+        const scrim = document.createElement('div');
+        scrim.className = 'service-hover-scrim';
+
+        const caption = document.createElement('div');
+        caption.className = 'service-hover-caption';
+
+        const firstLocalVideo = data.items.find((it) => it.type === 'video' && it.localVideo);
+        const firstArt = data.items.find((it) => it.type === 'image' && it.artKey);
+        const firstImg = data.items.find((it) => it.type === 'image' && it.src);
+
+        let videoEl = null;
+
+        if (firstLocalVideo) {
+          videoEl = document.createElement('video');
+          videoEl.src = firstLocalVideo.localVideo;
+          videoEl.muted = true;
+          videoEl.loop = true;
+          videoEl.playsInline = true;
+          videoEl.preload = 'none';
+          lockFullscreen(videoEl);
+          preview.appendChild(videoEl);
+          caption.innerHTML = `<strong>▶ Vista previa</strong><span>${firstLocalVideo.title}</span>`;
+        } else if (firstArt || firstImg) {
+          const c = document.createElement('canvas');
+          c.width = 640;
+          c.height = 360;
+          preview.appendChild(c);
+
+          const paint = () => {
+            if (firstArt && loadedArt[firstArt.artKey]) drawCoverCanvas(c, loadedArt[firstArt.artKey], 'CHERRY FILMS MX');
+            else if (firstImg) loadFirstAvailable([firstImg.src], (img) => drawCoverCanvas(c, img, 'CHERRY FILMS MX'));
+          };
+
+          if (firstArt && loadedArt[firstArt.artKey]) paint();
+          else btn.addEventListener('pointerenter', paint, { once: true });
+          caption.innerHTML = `<strong>◎ Vista previa</strong><span>${(firstArt || firstImg).title}</span>`;
+        } else {
+          caption.innerHTML = `<strong>↗ Vimeo</strong><span>Abrir galería completa</span>`;
+        }
+
+        preview.appendChild(scrim);
+        btn.appendChild(preview);
+        btn.appendChild(caption);
+
+        const startPreview = () => {
+          if (firstArt && loadedArt[firstArt.artKey]) {
+            const c = preview.querySelector('canvas');
+            if (c) drawCoverCanvas(c, loadedArt[firstArt.artKey], 'CHERRY FILMS MX');
+          }
+          if (videoEl) videoEl.play().catch(() => {});
+        };
+        const stopPreview = () => {
+          if (videoEl) { videoEl.pause(); videoEl.currentTime = 0; }
+        };
+
+        btn.addEventListener('pointerenter', startPreview);
+        btn.addEventListener('focus', startPreview);
+        btn.addEventListener('pointerleave', stopPreview);
+        btn.addEventListener('blur', stopPreview);
+      });
+    }
+
+    initDisciplineHoverPreviews();
 
     document.querySelectorAll('.service-item[data-discipline]').forEach((btn) => btn.addEventListener('click', () => openDisciplineModal(btn.dataset.discipline, btn)));
     disciplineTabs.forEach((tab) => tab.addEventListener('click', () => { currentMediaFilter = tab.dataset.mediaFilter; disciplineTabs.forEach((t) => t.classList.toggle('active', t === tab)); renderDisciplineGallery(); }));
