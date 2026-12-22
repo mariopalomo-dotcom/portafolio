@@ -600,12 +600,60 @@
     .mini-player-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .mini-player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Modal de video */
-    .video-modal { position: fixed; inset: 0; z-index: 100; background: rgba(6, 6, 7, 0.92); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1.25rem; }
+    /* Modal de video + Ambient Mode (Hue / YouTube) */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 6, 7, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
     .video-modal.is-open { display: flex; animation: modalFade 0.22s var(--ease-out); }
     @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
 
-    .video-modal-box { width: min(940px, 100%); background: var(--c-void); border: 1px solid var(--c-olive); overflow: hidden; }
+    .video-modal-stage {
+      position: relative;
+      width: min(940px, 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-modal-ambient {
+      position: absolute;
+      inset: -42px;
+      border-radius: 28px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+      filter: blur(68px) saturate(1.45);
+      background:
+        radial-gradient(circle at 20% 25%, var(--amb-1, rgba(143, 163, 74, 0.85)), transparent 52%),
+        radial-gradient(circle at 82% 28%, var(--amb-2, rgba(72, 118, 92, 0.78)), transparent 54%),
+        radial-gradient(circle at 50% 85%, var(--amb-3, rgba(183, 203, 110, 0.65)), transparent 56%);
+      animation: ambientPulse 7s ease-in-out infinite alternate;
+      transition: background 0.6s ease, opacity 0.4s ease;
+    }
+
+    @keyframes ambientPulse {
+      0% { transform: scale(0.98) translate3d(0, 0, 0); opacity: 0.62; }
+      50% { transform: scale(1.03) translate3d(0, -4px, 0); opacity: 0.82; }
+      100% { transform: scale(1.0) translate3d(0, 4px, 0); opacity: 0.68; }
+    }
+
+    .video-modal-box {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: var(--c-void);
+      border: 1px solid var(--c-olive);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+    }
     .video-modal-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.85rem 1.15rem; border-bottom: 1px solid var(--line); background: var(--page-bg); }
     .video-modal-title { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--c-ink); }
     .video-modal-close { background: transparent; border: 1px solid var(--line); color: var(--c-ink); width: 34px; height: 34px; border-radius: 2px; font-size: 1rem; cursor: pointer; }
@@ -732,7 +780,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       #heroCellsCanvas,
-      .hero-video-spotlight { display: none; }
+      .hero-video-spotlight,
+      .video-modal-ambient { animation: none; display: none; }
       .marquee-track, .hero-stagger { animation: none; opacity: 1; transform: none; }
       [data-reveal] { opacity: 1; transform: none; transition: none; }
     }
@@ -1145,14 +1194,18 @@
     </div>
   </aside>
 
+  <!-- Modal grande con Ambient Mode (Hue / YouTube) -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-    <div class="video-modal-box">
-      <div class="video-modal-top">
-        <strong class="video-modal-title" id="videoModalTitle">Reproductor</strong>
-        <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Cerrar reproductor">✕</button>
-      </div>
-      <div class="video-modal-frame">
-        <iframe id="videoModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
+    <div class="video-modal-stage" id="videoModalStage">
+      <div class="video-modal-ambient" aria-hidden="true"></div>
+      <div class="video-modal-box">
+        <div class="video-modal-top">
+          <strong class="video-modal-title" id="videoModalTitle">Reproductor</strong>
+          <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Cerrar reproductor">✕</button>
+        </div>
+        <div class="video-modal-frame">
+          <iframe id="videoModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
@@ -1358,7 +1411,7 @@
       }
     }
 
-    // Mini reproductor flotante + Modal de Vimeo (sin doble audio)
+    // Mini reproductor flotante + Modal de Vimeo con Ambient Mode (sin doble audio)
     const miniPlayer = document.getElementById('miniPlayer');
     const miniPlayerTitle = document.getElementById('miniPlayerTitle');
     const miniPlayerIframe = document.getElementById('miniPlayerIframe');
@@ -1367,12 +1420,26 @@
     const miniPlayerClose = document.getElementById('miniPlayerClose');
 
     const videoModal = document.getElementById('videoModal');
+    const videoModalStage = document.getElementById('videoModalStage');
     const videoModalTitle = document.getElementById('videoModalTitle');
     const videoModalIframe = document.getElementById('videoModalIframe');
     const videoModalClose = document.getElementById('videoModalClose');
     let lastFocusedTrigger = null;
     let activeVideoId = '';
     let activeVideoTitle = '';
+
+    const ambientPalettes = {
+      '1256591938': ['rgba(143, 163, 74, 0.88)', 'rgba(66, 110, 96, 0.80)', 'rgba(183, 203, 110, 0.62)'],
+      '1256567103': ['rgba(183, 203, 110, 0.82)', 'rgba(143, 163, 74, 0.78)', 'rgba(92, 108, 42, 0.72)'],
+      '1256577030': ['rgba(116, 148, 86, 0.85)', 'rgba(58, 92, 112, 0.75)', 'rgba(168, 192, 104, 0.65)']
+    };
+
+    const applyAmbientPalette = (id) => {
+      const [c1, c2, c3] = ambientPalettes[id] || ['rgba(143, 163, 74, 0.85)', 'rgba(72, 118, 92, 0.75)', 'rgba(183, 203, 110, 0.6)'];
+      videoModalStage.style.setProperty('--amb-1', c1);
+      videoModalStage.style.setProperty('--amb-2', c2);
+      videoModalStage.style.setProperty('--amb-3', c3);
+    };
 
     const stopAllLocalVideos = () => {
       document.querySelectorAll('#disciplineGallery video, #videoModal video, #miniPlayer video').forEach((vid) => {
@@ -1412,6 +1479,7 @@
       stopAllLocalVideos();
       closeMiniPlayer();
       resetIframe(videoModalIframe);
+      applyAmbientPalette(id);
       videoModalTitle.textContent = activeVideoTitle;
       videoModalIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=1&autoplay=1&player_id=0&app_id=58479`;
       videoModal.classList.add('is-open');
