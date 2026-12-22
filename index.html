@@ -550,7 +550,7 @@
     .image-modal.is-open { display: flex; animation: modalFade 0.2s var(--ease-out); }
     .image-modal-box { width: min(1040px, 100%); max-height: 92svh; background: var(--c-void); border: 1px solid var(--c-olive); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85); }
     .image-modal-frame { background: #070708; display: flex; align-items: center; justify-content: center; padding: 0.75rem; overflow: auto; }
-    .image-modal-frame canvas { max-width: 100%; max-height: 80svh; width: auto; height: auto; display: block; }
+    .image-modal-frame canvas { max-width: 100%; max-height: 80svh; width: auto; height: auto; display: block; object-fit: contain; }
 
     .discipline-modal { position: fixed; inset: 0; z-index: 95; background: rgba(6, 6, 7, 0.92); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1.25rem; }
     .discipline-modal.is-open { display: flex; animation: modalFade 0.22s var(--ease-out); }
@@ -665,8 +665,9 @@
     .video-thumb-sub { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.1; }
 
     .gallery-item { background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
-    .gallery-media { aspect-ratio: 16 / 10; background: #000; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
-    .gallery-media img, .gallery-media video, .gallery-media iframe, .gallery-media canvas { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+    .gallery-media { aspect-ratio: 16 / 10; background: #070708; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .gallery-media img, .gallery-media video, .gallery-media iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+    .gallery-media canvas { width: 100%; height: 100%; border: 0; object-fit: contain; display: block; background: #070708; }
     .gallery-body { padding: 0.95rem; display: grid; gap: 0.35rem; }
     .gallery-type { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--c-olive-bright); font-weight: 700; }
     .gallery-body h4 { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--c-ink); }
@@ -1492,6 +1493,35 @@
       }
     }
 
+    function drawContainCanvas(targetCanvas, img, watermarkText) {
+      if (!targetCanvas || !img) return;
+      const ctx = targetCanvas.getContext('2d');
+      const cw = targetCanvas.width;
+      const ch = targetCanvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.fillStyle = '#070708';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const scale = Math.min(cw / img.naturalWidth, ch / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+
+      ctx.drawImage(img, dx, dy, dw, dh);
+
+      if (watermarkText) {
+        ctx.save();
+        ctx.translate(cw / 2, ch / 2);
+        ctx.rotate(-0.26);
+        ctx.font = `700 ${Math.max(18, Math.round(Math.min(dw, dh) * 0.06))}px Syne, sans-serif`;
+        ctx.fillStyle = 'rgba(245, 243, 240, 0.14)';
+        ctx.textAlign = 'center';
+        ctx.fillText(watermarkText, 0, 0);
+        ctx.restore();
+      }
+    }
+
     const aetherisBgCanvas = document.getElementById('aetherisBgCanvas');
     loadFirstAvailable(artSources.bg, (img) => {
       loadedArt.bg = img;
@@ -1566,9 +1596,14 @@
       imageModalTitle.textContent = title || 'Ilustración';
       const img = loadedArt[key];
       if (img) {
-        imageModalCanvas.width = Math.min(1440, img.naturalWidth || 1280);
-        imageModalCanvas.height = Math.min(900, img.naturalHeight || 800);
-        drawCoverCanvas(imageModalCanvas, img, 'CHERRY FILMS MX');
+        const natW = img.naturalWidth || 1280;
+        const natH = img.naturalHeight || 800;
+        const maxW = Math.min(1600, Math.floor(window.innerWidth * 0.9));
+        const maxH = Math.min(1000, Math.floor(window.innerHeight * 0.78));
+        const fitScale = Math.min(1, maxW / natW, maxH / natH);
+        imageModalCanvas.width = Math.max(1, Math.round(natW * fitScale));
+        imageModalCanvas.height = Math.max(1, Math.round(natH * fitScale));
+        drawContainCanvas(imageModalCanvas, img, 'CHERRY FILMS MX');
       }
       imageModal.classList.add('is-open'); document.body.classList.add('modal-open'); imageModalClose.focus();
     };
@@ -1715,7 +1750,7 @@
       disciplineGallery.querySelectorAll('video').forEach((v) => lockFullscreen(v));
       disciplineGallery.querySelectorAll('[data-gallery-art]').forEach((c) => {
         const key = c.dataset.galleryArt;
-        if (loadedArt[key]) drawCoverCanvas(c, loadedArt[key], 'CHERRY FILMS MX');
+        if (loadedArt[key]) drawContainCanvas(c, loadedArt[key], 'CHERRY FILMS MX');
       });
       disciplineGallery.querySelectorAll('[data-vimeo-id]').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn.dataset.vimeoId, btn.dataset.vimeoTitle, btn)));
       disciplineGallery.querySelectorAll('[data-art-key]').forEach((btn) => btn.addEventListener('click', () => openImageModal(btn.dataset.artKey, btn.dataset.artTitle, btn)));
@@ -1783,8 +1818,8 @@
           preview.appendChild(c);
 
           const paint = () => {
-            if (firstArt && loadedArt[firstArt.artKey]) drawCoverCanvas(c, loadedArt[firstArt.artKey], 'CHERRY FILMS MX');
-            else if (firstImg) loadFirstAvailable([firstImg.src], (img) => drawCoverCanvas(c, img, 'CHERRY FILMS MX'));
+            if (firstArt && loadedArt[firstArt.artKey]) drawContainCanvas(c, loadedArt[firstArt.artKey], 'CHERRY FILMS MX');
+            else if (firstImg) loadFirstAvailable([firstImg.src], (img) => drawContainCanvas(c, img, 'CHERRY FILMS MX'));
           };
 
           if (firstArt && loadedArt[firstArt.artKey]) paint();
@@ -1801,7 +1836,7 @@
         const startPreview = () => {
           if (firstArt && loadedArt[firstArt.artKey]) {
             const c = preview.querySelector('canvas');
-            if (c) drawCoverCanvas(c, loadedArt[firstArt.artKey], 'CHERRY FILMS MX');
+            if (c) drawContainCanvas(c, loadedArt[firstArt.artKey], 'CHERRY FILMS MX');
           }
           if (videoEl) videoEl.play().catch(() => {});
         };
