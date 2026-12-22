@@ -734,6 +734,78 @@
     .aetheris-map-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.35) 50%, rgba(12, 12, 13, 0.88) 100%); pointer-events: none; z-index: 0; }
     .aetheris-box .highlight { background: rgba(12, 12, 13, 0.86); }
 
+    .aetheris-left-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      height: 100%;
+    }
+
+    .aetheris-art-card {
+      background: rgba(12, 12, 13, 0.9);
+      border: 1px solid var(--line-olive);
+      padding: 0.75rem;
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .aetheris-art-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--c-void);
+      border: 1px solid var(--line);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aetheris-art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .aetheris-art-thumb:hover img { transform: scale(1.06); }
+
+    .aetheris-art-fallback {
+      display: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--c-olive-bright);
+      padding: 0.4rem;
+      text-align: center;
+    }
+
+    .aetheris-art-thumb.is-fallback img { display: none; }
+    .aetheris-art-thumb.is-fallback .aetheris-art-fallback { display: block; }
+
+    .aetheris-art-badge {
+      position: absolute;
+      right: 0.35rem;
+      bottom: 0.35rem;
+      background: rgba(12, 12, 13, 0.88);
+      border: 1px solid var(--line-olive);
+      color: var(--c-ink);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.14rem 0.42rem;
+      border-radius: 2px;
+    }
+
+    .aetheris-art-meta { display: grid; gap: 0.2rem; }
+    .aetheris-art-meta strong { font-size: 0.9rem; color: var(--c-ink); }
+    .aetheris-art-meta span { font-size: 0.78rem; color: var(--muted); }
+
     .cherry-script-grid { margin-top: 1.25rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; align-items: start; }
     .script-preview { background: var(--c-surface); border: 1px dashed var(--line-olive); padding: 1.5rem; display: grid; gap: 0.75rem; }
     .script-hud { display: flex; justify-content: space-between; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.12em; color: var(--c-olive-bright); border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
@@ -931,6 +1003,48 @@
     .video-modal-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .video-modal-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
+    /* Modal de previsualización de ilustración */
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      background: rgba(6, 6, 7, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .image-modal.is-open { display: flex; animation: modalFade 0.2s var(--ease-out); }
+
+    .image-modal-box {
+      width: min(980px, 100%);
+      max-height: 92svh;
+      background: var(--c-void);
+      border: 1px solid var(--c-olive);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .image-modal-frame {
+      background: #070708;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      overflow: auto;
+    }
+
+    .image-modal-frame img {
+      max-width: 100%;
+      max-height: 78svh;
+      object-fit: contain;
+      display: block;
+    }
+
     /* Modal de galería por disciplina */
     .discipline-modal {
       position: fixed;
@@ -1105,6 +1219,7 @@
       .direction-strip { grid-template-columns: 1fr; }
       .mini-preview-row { grid-template-columns: 1fr; }
       .mini-thumb { width: 100%; max-width: 240px; }
+      .aetheris-art-card { grid-template-columns: 1fr; }
       .sec-brand-badge { height: 112px; }
     }
   </style>
@@ -1437,16 +1552,35 @@
       <div class="cherry-box aetheris-box" id="aetheris">
         <div class="aetheris-map-bg" aria-hidden="true"></div>
         <div class="aetheris-map-overlay" aria-hidden="true"></div>
-        <div>
-          <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
-          <h3>The World of Aetheris</h3>
-          <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
-          <div class="mini-actions" style="margin-top: 0.85rem;">
-            <button type="button" class="mini-open-btn" data-mini-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Mini reproductor</button>
-            <button type="button" class="mini-open-btn" data-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Ver en modal</button>
-            <a class="highlight-link" href="https://vimeo.com/1257232317?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
+
+        <div class="aetheris-left-col">
+          <div>
+            <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
+            <h3>The World of Aetheris</h3>
+            <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
+            <div class="mini-actions" style="margin-top: 0.85rem;">
+              <button type="button" class="mini-open-btn" data-mini-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Mini reproductor</button>
+              <button type="button" class="mini-open-btn" data-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Ver en modal</button>
+              <a class="highlight-link" href="https://vimeo.com/1257232317?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
+            </div>
+          </div>
+
+          <div class="aetheris-art-card">
+            <button type="button" class="aetheris-art-thumb" id="aetherisArtThumb" data-img-src="Ilustracion%20Concept%20Art%20Gris.jpg" data-img-title="Ilustración — The World of Aetheris · CHERRY FILMS MX" aria-label="Ampliar ilustración de The World of Aetheris">
+              <img src="Ilustracion%20Concept%20Art%20Gris.jpg" alt="Ilustración Concept Art Gris de The World of Aetheris" onerror="this.parentElement.classList.add('is-fallback')" />
+              <span class="aetheris-art-fallback">AETHERIS · ILUSTRACIÓN</span>
+              <span class="aetheris-art-badge">⤢ Ampliar</span>
+            </button>
+            <div class="aetheris-art-meta">
+              <strong>Ilustración conceptual</strong>
+              <span>Ilustracion Concept Art Gris.jpg · CHERRY FILMS MX</span>
+              <div class="mini-actions">
+                <button type="button" class="mini-open-btn" id="aetherisArtExpand" data-img-src="Ilustracion%20Concept%20Art%20Gris.jpg" data-img-title="Ilustración — The World of Aetheris · CHERRY FILMS MX">Ampliar ilustración</button>
+              </div>
+            </div>
           </div>
         </div>
+
         <div class="cherry-highlights">
           <div class="highlight"><strong>Céfiro &amp; Taro</strong><span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span></div>
           <div class="highlight"><strong>Ghibert &amp; Luneth</strong><span>Autómata y expansión del lore en un mundo industrial-fantástico.</span></div>
@@ -1657,6 +1791,19 @@
         <div class="video-modal-frame">
           <iframe id="videoModalIframe" src="" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de previsualización de ilustración -->
+  <div class="image-modal" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+    <div class="image-modal-box">
+      <div class="video-modal-top">
+        <strong class="video-modal-title" id="imageModalTitle">Ilustración</strong>
+        <button type="button" class="video-modal-close" id="imageModalClose" aria-label="Cerrar ilustración">✕</button>
+      </div>
+      <div class="image-modal-frame">
+        <img id="imageModalImg" src="" alt="" />
       </div>
     </div>
   </div>
@@ -1934,13 +2081,56 @@
 
     const closeVideoModal = () => {
       videoModal.classList.remove('is-open');
-      if (!disciplineModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
+      if (!disciplineModal.classList.contains('is-open') && (!imageModal || !imageModal.classList.contains('is-open'))) {
+        document.body.classList.remove('modal-open');
+      }
       resetIframe(videoModalIframe);
       if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
         lastFocusedTrigger.focus();
         lastFocusedTrigger = null;
       }
     };
+
+    // Modal de previsualización de ilustración
+    const imageModal = document.getElementById('imageModal');
+    const imageModalTitle = document.getElementById('imageModalTitle');
+    const imageModalImg = document.getElementById('imageModalImg');
+    const imageModalClose = document.getElementById('imageModalClose');
+    let lastImageTrigger = null;
+
+    const openImageModal = (src, title, triggerEl) => {
+      if (!imageModal || !imageModalImg || !src) return;
+      lastImageTrigger = triggerEl || document.activeElement;
+      imageModalTitle.textContent = title || 'Ilustración';
+      imageModalImg.src = src;
+      imageModalImg.alt = title || 'Ilustración de The World of Aetheris';
+      imageModal.classList.add('is-open');
+      document.body.classList.add('modal-open');
+      imageModalClose.focus();
+    };
+
+    const closeImageModal = () => {
+      if (!imageModal) return;
+      imageModal.classList.remove('is-open');
+      imageModalImg.src = '';
+      if (!videoModal.classList.contains('is-open') && !disciplineModal.classList.contains('is-open')) {
+        document.body.classList.remove('modal-open');
+      }
+      if (lastImageTrigger && typeof lastImageTrigger.focus === 'function') {
+        lastImageTrigger.focus();
+        lastImageTrigger = null;
+      }
+    };
+
+    ['aetherisArtThumb', 'aetherisArtExpand'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', () => openImageModal(el.dataset.imgSrc, el.dataset.imgTitle, el));
+      }
+    });
+
+    if (imageModalClose) imageModalClose.addEventListener('click', closeImageModal);
+    if (imageModal) imageModal.addEventListener('click', (e) => { if (e.target === imageModal) closeImageModal(); });
 
     // Galería por disciplina (01 - 08)
     const disciplineData = {
@@ -1952,6 +2142,7 @@
           { type: 'video', vimeoId: '1256591938', title: 'Documental FRAME 2026', note: 'Dirección del equipo y coproducción (UTMSLP & CEART SLP).' },
           { type: 'video', vimeoId: '1257227453', title: 'Piloto NUEVE9TV (2022–2023)', note: 'Dirección de producción animada para TV local.' },
           { type: 'video', vimeoId: '1257232317', title: 'Preview · The World of Aetheris', note: 'Universo original y dirección de arte bajo CHERRY FILMS MX.' },
+          { type: 'image', src: 'Ilustracion%20Concept%20Art%20Gris.jpg', title: 'Concept Art · Aetheris', note: 'Ilustración conceptual en escala de grises.' },
           { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
           { type: 'image', src: 'buttelfly.jpg', title: 'Estudio de luz y color', note: 'Referencia cromática para piezas editoriales.' }
         ]
@@ -1961,6 +2152,7 @@
         title: 'Fondos (BGs)',
         desc: 'Escenarios, atmósfera, profundidad y continuidad visual.',
         items: [
+          { type: 'image', src: 'Ilustracion%20Concept%20Art%20Gris.jpg', title: 'Concept Art Gris · Aetheris', note: 'Estudio de volumen y composición de entorno.' },
           { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
           { type: 'video', vimeoId: '1257232317', title: 'Preview · Territorio Aetheris', note: 'Recorrido animado del universo.' },
           { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Secuencia 01_1 · Atmósfera', note: 'Prueba de movimiento y lectura de plano.' }
@@ -2092,7 +2284,9 @@
     const closeDisciplineModal = () => {
       stopAllLocalVideos();
       disciplineModal.classList.remove('is-open');
-      if (!videoModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
+      if (!videoModal.classList.contains('is-open') && (!imageModal || !imageModal.classList.contains('is-open'))) {
+        document.body.classList.remove('modal-open');
+      }
       disciplineGallery.innerHTML = '';
       if (lastDisciplineTrigger && typeof lastDisciplineTrigger.focus === 'function') {
         lastDisciplineTrigger.focus();
@@ -2146,7 +2340,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (videoModal.classList.contains('is-open')) closeVideoModal();
+        if (imageModal && imageModal.classList.contains('is-open')) closeImageModal();
+        else if (videoModal.classList.contains('is-open')) closeVideoModal();
         else if (disciplineModal.classList.contains('is-open')) closeDisciplineModal();
       }
     });
