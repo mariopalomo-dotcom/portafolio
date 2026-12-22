@@ -447,11 +447,110 @@
 
     .chip:hover { border-color: var(--c-olive); color: var(--c-olive-bright); }
 
-    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 2rem; }
-    .metric { background: var(--c-surface); padding: 1.35rem; min-height: 112px; display: flex; flex-direction: column; justify-content: space-between; transition: background 0.22s var(--ease-out); }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 1.5rem;
+    }
+
+    .metric {
+      background: var(--c-surface);
+      padding: 0.85rem 1rem;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.12rem;
+      transition: background 0.22s var(--ease-out);
+    }
+
     .metric:hover { background: var(--c-surface-2); }
-    .metric strong { display: block; font-family: 'Syne', sans-serif; font-size: 2.2rem; color: var(--c-olive); }
-    .metric span { font-size: 0.85rem; color: var(--muted); }
+    .metric strong { display: block; font-family: 'Syne', sans-serif; font-size: 1.55rem; line-height: 1.05; color: var(--c-olive); }
+    .metric span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Catálogo de herramientas */
+    .tools-catalog {
+      margin-top: 1.15rem;
+      padding: 1.25rem 1.35rem;
+      background: var(--c-void);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .tools-catalog-head {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .tools-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem 1.75rem;
+    }
+
+    .tools-cat-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .tools-icon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .tool-tile {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #f5f3f0;
+      border: 2px solid #f5f3f0;
+      padding: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+
+    .tool-tile:nth-child(odd) { transform: rotate(-3.5deg); }
+    .tool-tile:nth-child(even) { transform: rotate(3.5deg); }
+    .tool-tile:hover {
+      transform: rotate(0deg) translateY(-3px) scale(1.06);
+      border-color: var(--c-olive-bright);
+      z-index: 2;
+    }
+
+    .tool-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .tool-fallback {
+      display: none;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0c0c0d;
+      letter-spacing: 0.02em;
+    }
+
+    .tool-tile.is-fallback .tool-fallback { display: inline-flex; }
+    .tool-tile.is-fallback img { display: none; }
 
     .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .panel { background: var(--c-surface); border: 1px solid var(--line); padding: 1.5rem; }
@@ -862,6 +961,10 @@
       .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 760px) {
+      .tools-catalog-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 600px) {
       .cards { grid-template-columns: 1fr; }
       .direction-strip { grid-template-columns: 1fr; }
@@ -961,6 +1064,76 @@
         <div class="metric"><strong>4</strong><span>Mini cortos dirigidos (FRAME)</span></div>
         <div class="metric"><strong>1.º &amp; 3.º</strong><span>Premios obtenidos en FRAME</span></div>
         <div class="metric"><strong>2026–27</strong><span>Licenciatura en curso</span></div>
+      </div>
+
+      <div class="tools-catalog" aria-label="Herramientas catalogadas">
+        <p class="tools-catalog-head">Herramientas</p>
+
+        <div class="tools-catalog-grid">
+          <div>
+            <p class="tools-cat-title">Animación &amp; 3D</p>
+            <div class="tools-icon-row">
+              <span class="tool-tile" title="Toon Boom Harmony">
+                <img src="Toonboom01.png" alt="Toon Boom Harmony" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">TB</span>
+              </span>
+              <span class="tool-tile" title="Autodesk Maya">
+                <img src="MAYA01.png" alt="Autodesk Maya" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">MA</span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <p class="tools-cat-title">Diseño &amp; Ilustración</p>
+            <div class="tools-icon-row">
+              <span class="tool-tile" title="Adobe Photoshop">
+                <img src="Photoshop01.png" alt="Adobe Photoshop" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Ps</span>
+              </span>
+              <span class="tool-tile" title="Adobe Illustrator">
+                <img src="adobeillustrator01.png" alt="Adobe Illustrator" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Ai</span>
+              </span>
+              <span class="tool-tile" title="Clip Studio Paint">
+                <img src="Clipstudiopaint01.png" alt="Clip Studio Paint" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">CSP</span>
+              </span>
+              <span class="tool-tile" title="Canva">
+                <img src="CANVA01.png" alt="Canva" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Cn</span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <p class="tools-cat-title">Edición &amp; Guion</p>
+            <div class="tools-icon-row">
+              <span class="tool-tile" title="Adobe Premiere">
+                <img src="Premiere01.png" alt="Adobe Premiere" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Pr</span>
+              </span>
+              <span class="tool-tile" title="Scenarist">
+                <img src="Scenarist01.png" alt="Scenarist" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Sc</span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <p class="tools-cat-title">IA &amp; Organización</p>
+            <div class="tools-icon-row">
+              <span class="tool-tile" title="Gemini AI">
+                <img src="Gemini01.png" alt="Gemini AI" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Gm</span>
+              </span>
+              <span class="tool-tile" title="Obsidian">
+                <img src="Obisidian01.png" alt="Obsidian" onerror="this.parentElement.classList.add('is-fallback')" />
+                <span class="tool-fallback">Ob</span>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
