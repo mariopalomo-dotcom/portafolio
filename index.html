@@ -730,8 +730,6 @@
     .highlight-link { font-size: 0.76rem; color: var(--c-olive-bright); text-decoration: underline; }
 
     .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: var(--line-olive); }
-    .aetheris-map-bg { position: absolute; inset: 0; background-image: url('Map%20Preview%20TOA.jpg'); background-size: cover; background-position: center; opacity: 0.72; filter: brightness(1.08) contrast(1.06); pointer-events: none; z-index: 0; }
-    .aetheris-map-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.35) 50%, rgba(12, 12, 13, 0.88) 100%); pointer-events: none; z-index: 0; }
     .aetheris-box .highlight { background: rgba(12, 12, 13, 0.86); }
 
     .cherry-script-grid { margin-top: 1.25rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.25rem; align-items: start; }
@@ -778,7 +776,6 @@
     .media-slot.media-embed { padding: 0; background: #0c0c0d; display: block; }
     .media-slot.media-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
     .media-slot.media-draft { background: linear-gradient(160deg, var(--c-void) 0%, var(--c-surface-2) 100%); }
-    .media-slot.media-map { background-image: linear-gradient(180deg, rgba(12, 12, 13, 0.12) 20%, rgba(12, 12, 13, 0.86) 100%), url('Map%20Preview%20TOA.jpg'); background-size: cover; background-position: center; }
 
     .slot-code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.16em; color: var(--c-olive); margin-bottom: 0.2rem; }
     .media-slot strong { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--c-ink); }
@@ -1435,14 +1432,20 @@
       </div>
 
       <div class="cherry-box aetheris-box" id="aetheris">
-        <div class="aetheris-map-bg" aria-hidden="true"></div>
-        <div class="aetheris-map-overlay" aria-hidden="true"></div>
         <div>
           <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
           <h3>The World of Aetheris</h3>
-          <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
+          <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, preview en video y desarrollo narrativo en curso.</p>
+          <div class="mini-actions" style="margin-top: 0.85rem;">
+            <button type="button" class="mini-open-btn" data-mini-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Mini reproductor</button>
+            <button type="button" class="mini-open-btn" data-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Ver en modal</button>
+            <a class="highlight-link" href="https://vimeo.com/1257232317?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
+          </div>
         </div>
         <div class="cherry-highlights">
+          <div class="media-slot media-embed" style="border: 1px solid var(--line-olive);">
+            <iframe src="https://player.vimeo.com/video/1257232317?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Preview The World of Aetheris — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          </div>
           <div class="highlight"><strong>Céfiro &amp; Taro</strong><span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span></div>
           <div class="highlight"><strong>Ghibert &amp; Luneth</strong><span>Autómata y expansión del lore en un mundo industrial-fantástico.</span></div>
         </div>
@@ -1562,11 +1565,17 @@
         </article>
 
         <article class="card" data-category="cherry">
-          <div class="media-slot media-map"><span class="slot-code">05 · UNIVERSO</span></div>
+          <div class="media-slot media-embed">
+            <iframe src="https://player.vimeo.com/video/1257232317?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="The World of Aetheris (Preview) — CHERRY FILMS MX" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen loading="lazy"></iframe>
+          </div>
           <div class="card-body">
-            <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span></div>
+            <div class="card-top"><span class="asset-tag">CHERRY FILMS MX</span><a class="card-link" href="https://vimeo.com/1257232317?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a></div>
             <h3>The World of Aetheris</h3>
-            <p>Biblia visual, lore y fantasía industrial animada en desarrollo.</p>
+            <p>Preview en video, biblia visual y fantasía industrial animada en desarrollo.</p>
+            <div class="card-actions">
+              <button type="button" class="card-mini-btn" data-mini-vimeo-id="1257232317" data-vimeo-title="The World of Aetheris (Preview) — CHERRY FILMS MX">Mini reproductor</button>
+              <button type="button" class="card-expand-btn" data-vimeo-id="1257232317" data-vimeo-title="The World of Aetheris (Preview) — CHERRY FILMS MX">Ampliar reproductor</button>
+            </div>
           </div>
         </article>
 
@@ -1942,7 +1951,7 @@
         items: [
           { type: 'video', vimeoId: '1256591938', title: 'Documental FRAME 2026', note: 'Dirección del equipo y coproducción (UTMSLP & CEART SLP).' },
           { type: 'video', vimeoId: '1257227453', title: 'Piloto NUEVE9TV (2022–2023)', note: 'Dirección de producción animada para TV local.' },
-          { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
+          { type: 'video', vimeoId: '1257232317', title: 'Preview · The World of Aetheris', note: 'Universo original y dirección de arte bajo CHERRY FILMS MX.' },
           { type: 'image', src: 'buttelfly.jpg', title: 'Estudio de luz y color', note: 'Referencia cromática para piezas editoriales.' }
         ]
       },
@@ -1951,7 +1960,7 @@
         title: 'Fondos (BGs)',
         desc: 'Escenarios, atmósfera, profundidad y continuidad visual.',
         items: [
-          { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
+          { type: 'video', vimeoId: '1257232317', title: 'Preview · Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
           { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Secuencia 01_1 · Atmósfera', note: 'Prueba de movimiento y lectura de plano.' }
         ]
       },
