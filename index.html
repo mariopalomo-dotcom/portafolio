@@ -72,28 +72,23 @@
       transition: width 0.08s linear;
     }
 
-    /* Navegación */
+    /* Navegación tipo cápsula con indicador deslizante */
     nav {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(12, 12, 13, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(12, 12, 13, 0.86);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .nav-inner {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 1rem;
-      padding: 0.78rem 0;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
+      padding: 0.72rem 0;
     }
-
-    .nav-inner::-webkit-scrollbar { display: none; }
 
     .brand {
       font-family: 'Syne', sans-serif;
@@ -107,36 +102,125 @@
 
     .brand span { color: var(--c-olive); }
 
+    .nav-pill {
+      position: relative;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: rgba(18, 18, 20, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      overflow: visible;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 0.25rem;
+      left: 0.25rem;
+      height: calc(100% - 0.5rem);
+      width: 0;
+      border-radius: 999px;
+      background: var(--c-olive);
+      box-shadow: 0 0 18px rgba(143, 163, 74, 0.35);
+      transition: transform 0.34s var(--ease-out), width 0.34s var(--ease-out), opacity 0.2s var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .nav-links {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 1.1rem;
-      font-size: 0.84rem;
+      gap: 0.15rem;
+      font-size: 0.82rem;
       color: var(--muted);
       flex-wrap: nowrap;
+    }
+
+    .nav-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .nav-links a::after { display: none; }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: #0c0c0d;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 0.55rem);
+      left: 50%;
+      transform: translate(-50%, 6px);
+      min-width: 225px;
+      padding: 0.5rem;
+      background: var(--c-surface);
+      border: 1px solid var(--line-olive);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: grid;
+      gap: 0.15rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s var(--ease-out), transform 0.24s var(--ease-out), visibility 0.2s;
+      z-index: 45;
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .nav-dropdown-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--c-olive-bright);
+      padding: 0.25rem 0.6rem 0.35rem;
+      font-weight: 700;
+    }
+
+    .nav-dropdown a {
+      border-radius: 2px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--c-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-dropdown a:hover {
+      background: rgba(143, 163, 74, 0.16);
+      color: var(--c-olive-bright);
+    }
+
+    .nav-cta {
+      padding: 0.44rem 1rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
       flex-shrink: 0;
     }
-
-    .nav-links a:not(.btn) {
-      position: relative;
-      white-space: nowrap;
-      transition: color 0.2s var(--ease-out);
-    }
-
-    .nav-links a:not(.btn)::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 0;
-      height: 1.5px;
-      background: var(--c-olive);
-      transition: width 0.26s var(--ease-out);
-    }
-
-    .nav-links a:not(.btn):hover { color: var(--c-ink); }
-    .nav-links a:not(.btn):hover::after { width: 100%; }
-    .nav-links .btn { padding: 0.44rem 1rem; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; }
 
     .btn {
       display: inline-flex;
@@ -992,7 +1076,16 @@
       [data-reveal] { opacity: 1; transform: none; transition: none; }
     }
 
-    @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 980px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .nav-inner {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-inner::-webkit-scrollbar { display: none; }
+      .nav-dropdown { display: none; }
+    }
 
     @media (max-width: 900px) {
       .hero { min-height: auto; padding: 3.25rem 0 3rem; }
@@ -1019,16 +1112,32 @@
 <body>
   <div class="scroll-track" aria-hidden="true"><div class="scroll-line" id="scrollLine"></div></div>
 
-  <nav>
+  <nav aria-label="Navegación principal">
     <div class="wrap nav-inner">
       <a class="brand" href="#inicio">MARIO A. PALOMO D. <span>· DIR. CREATIVO</span></a>
-      <div class="nav-links">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#trayectoria">Formación</a>
-        <a href="#cherry-films">CHERRY FILMS MX</a>
-        <a href="#proyectos">Proyectos</a>
-        <a class="btn" href="#contacto">Contacto</a>
+
+      <div class="nav-pill" id="navPill">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <div class="nav-links" id="navLinks">
+          <div class="nav-item"><a href="#inicio" data-nav="inicio">Inicio</a></div>
+          <div class="nav-item"><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a></div>
+          <div class="nav-item"><a href="#trayectoria" data-nav="trayectoria">Formación</a></div>
+          <div class="nav-item"><a href="#cherry-films" data-nav="cherry-films">CHERRY FILMS MX</a></div>
+          <div class="nav-item">
+            <a href="#proyectos" data-nav="proyectos">Proyectos ▾</a>
+            <div class="nav-dropdown" role="menu">
+              <span class="nav-dropdown-label">Líneas y piezas</span>
+              <a href="#proyectos" data-filter-jump="all">Todos los proyectos <span>↗</span></a>
+              <a href="#cherry-films" data-filter-jump="cherry">CHERRY FILMS MX <span>↗</span></a>
+              <a href="#aetheris">The World of Aetheris <span>↗</span></a>
+              <a href="#cherry-guion">Cortometraje (Guion) <span>↗</span></a>
+              <a href="#proyectos" data-filter-jump="editorial">Editorial 2027 <span>↗</span></a>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <a class="btn nav-cta" href="#contacto">Contacto</a>
     </div>
   </nav>
 
@@ -2041,6 +2150,74 @@
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-flipped'); }
     });
+
+    // Indicador deslizante en la cápsula de navegación
+    const navPill = document.getElementById('navPill');
+    const navIndicator = document.getElementById('navIndicator');
+    const navItems = Array.from(document.querySelectorAll('#navLinks [data-nav]'));
+    const navSections = navItems
+      .map((link) => document.getElementById(link.dataset.nav))
+      .filter(Boolean);
+
+    let activeNavKey = 'inicio';
+
+    const moveNavIndicator = (targetEl) => {
+      if (!navPill || !navIndicator || !targetEl) return;
+      const pillRect = navPill.getBoundingClientRect();
+      const linkRect = targetEl.getBoundingClientRect();
+      const x = linkRect.left - pillRect.left;
+      navIndicator.style.width = `${linkRect.width}px`;
+      navIndicator.style.transform = `translateX(${x}px)`;
+    };
+
+    const setActiveNav = (key) => {
+      activeNavKey = key;
+      let activeLink = navItems[0];
+      navItems.forEach((link) => {
+        const isMatch = link.dataset.nav === key;
+        link.classList.toggle('is-active', isMatch);
+        if (isMatch) activeLink = link;
+      });
+      moveNavIndicator(activeLink);
+    };
+
+    navItems.forEach((link) => {
+      link.addEventListener('pointerenter', () => moveNavIndicator(link));
+      link.addEventListener('focus', () => moveNavIndicator(link));
+      link.addEventListener('click', () => setActiveNav(link.dataset.nav));
+    });
+
+    if (navPill) {
+      navPill.addEventListener('pointerleave', () => {
+        const current = navItems.find((l) => l.dataset.nav === activeNavKey) || navItems[0];
+        moveNavIndicator(current);
+      });
+    }
+
+    const syncActiveSection = () => {
+      const scrollPos = window.scrollY + 180;
+      let currentKey = 'inicio';
+      for (const sec of navSections) {
+        if (sec.offsetTop <= scrollPos) currentKey = sec.id;
+      }
+      if (currentKey !== activeNavKey) setActiveNav(currentKey);
+    };
+
+    window.addEventListener('scroll', syncActiveSection, { passive: true });
+    window.addEventListener('resize', () => {
+      const current = navItems.find((l) => l.dataset.nav === activeNavKey) || navItems[0];
+      moveNavIndicator(current);
+    }, { passive: true });
+
+    document.querySelectorAll('[data-filter-jump]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const filter = link.dataset.filterJump;
+        const btn = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+        if (btn) btn.click();
+      });
+    });
+
+    setActiveNav('inicio');
   </script>
 </body>
 </html>
