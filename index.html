@@ -407,6 +407,25 @@
     .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
     h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--c-ink); }
 
+    .sec-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0.35rem 0.7rem;
+      background: var(--c-surface);
+      border: 1px solid var(--line-olive);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .sec-brand-badge img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; }
     .about-copy { color: var(--muted); margin-top: 0.9rem; }
     .about-copy strong { color: var(--c-ink); }
@@ -999,6 +1018,9 @@
     <div class="wrap" data-reveal>
       <div class="sec-head">
         <div><p class="kicker">Productora · Case Studies</p><h2>Apartado CHERRY FILMS MX</h2></div>
+        <div class="sec-brand-badge" aria-label="Logo CHERRY FILMS MX">
+          <img src="CherryFilmsMx_logo.png" alt="Logo CHERRY FILMS MX" onerror="this.parentElement.style.display='none'" />
+        </div>
       </div>
 
       <div class="cherry-box">
