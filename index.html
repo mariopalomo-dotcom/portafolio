@@ -1018,7 +1018,7 @@
             <p>Dirección del equipo y coproducción para UTMSLP y CEART SLP.</p>
             <div class="card-actions">
               <button type="button" class="card-mini-btn" data-mini-vimeo-id="1256591938" data-vimeo-title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP">Mini reproductor</button>
-              <button type="button" class="card-expand-btn" data-vimeo-id="1256591938" data-vimeo-title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP">Ampliar en modal</button>
+              <button type="button" class="card-expand-btn" data-vimeo-id="1256591938" data-vimeo-title="Documental FRAME 2026 — UTMSLP &amp; CEART SLP">Ampliar reproductor</button>
             </div>
           </div>
         </article>
@@ -1035,7 +1035,7 @@
             <p>Dirección creativa y narrativa en festival universitario y cultural.</p>
             <div class="card-actions">
               <button type="button" class="card-mini-btn" data-mini-vimeo-id="1256567103" data-vimeo-title="Mini cortos FRAME 2026 (Selección) — CHERRY FILMS MX">Mini reproductor</button>
-              <button type="button" class="card-expand-btn" data-vimeo-id="1256567103" data-vimeo-title="Mini cortos FRAME 2026 (Selección) — CHERRY FILMS MX">Ampliar en modal</button>
+              <button type="button" class="card-expand-btn" data-vimeo-id="1256567103" data-vimeo-title="Mini cortos FRAME 2026 (Selección) — CHERRY FILMS MX">Ampliar reproductor</button>
             </div>
           </div>
         </article>
@@ -1050,7 +1050,7 @@
             <p>Pieza breve desarrollada bajo el sello de la productora.</p>
             <div class="card-actions">
               <button type="button" class="card-mini-btn" data-mini-vimeo-id="1256567103" data-vimeo-title="Mini Corto FRAME 2026 — CHERRY FILMS MX">Mini reproductor</button>
-              <button type="button" class="card-expand-btn" data-vimeo-id="1256567103" data-vimeo-title="Mini Corto FRAME 2026 — CHERRY FILMS MX">Ampliar en modal</button>
+              <button type="button" class="card-expand-btn" data-vimeo-id="1256567103" data-vimeo-title="Mini Corto FRAME 2026 — CHERRY FILMS MX">Ampliar reproductor</button>
             </div>
           </div>
         </article>
@@ -1065,7 +1065,7 @@
             <p>Producción de piloto y desarrollo narrativo.</p>
             <div class="card-actions">
               <button type="button" class="card-mini-btn" data-mini-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX">Mini reproductor</button>
-              <button type="button" class="card-expand-btn" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX">Ampliar en modal</button>
+              <button type="button" class="card-expand-btn" data-vimeo-id="1256577030" data-vimeo-title="Piloto Fundación ELIC (2026) — CHERRY FILMS MX">Ampliar reproductor</button>
             </div>
           </div>
         </article>
@@ -1358,7 +1358,7 @@
       }
     }
 
-    // Mini reproductor flotante + Modal de Vimeo
+    // Mini reproductor flotante + Modal de Vimeo (sin doble audio)
     const miniPlayer = document.getElementById('miniPlayer');
     const miniPlayerTitle = document.getElementById('miniPlayerTitle');
     const miniPlayerIframe = document.getElementById('miniPlayerIframe');
@@ -1374,29 +1374,46 @@
     let activeVideoId = '';
     let activeVideoTitle = '';
 
-    const openMiniPlayer = (id, title) => {
-      activeVideoId = id;
-      activeVideoTitle = title || 'Mini reproductor';
-      miniPlayerTitle.textContent = activeVideoTitle;
-      miniPlayer.classList.remove('is-collapsed');
-      miniPlayerToggle.textContent = '—';
-      miniPlayerIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=0&autoplay=1&player_id=0&app_id=58479`;
-      miniPlayer.classList.add('is-open');
+    const stopAllLocalVideos = () => {
+      document.querySelectorAll('#disciplineGallery video, #videoModal video, #miniPlayer video').forEach((vid) => {
+        vid.pause();
+      });
+    };
+
+    const resetIframe = (iframe) => {
+      if (!iframe) return;
+      iframe.src = 'about:blank';
+      iframe.removeAttribute('src');
     };
 
     const closeMiniPlayer = () => {
       miniPlayer.classList.remove('is-open');
       miniPlayer.classList.remove('is-collapsed');
-      miniPlayerIframe.src = '';
+      resetIframe(miniPlayerIframe);
+    };
+
+    const openMiniPlayer = (id, title) => {
+      activeVideoId = id;
+      activeVideoTitle = title || 'Mini reproductor';
+      stopAllLocalVideos();
+      videoModal.classList.remove('is-open');
+      resetIframe(videoModalIframe);
+      miniPlayerTitle.textContent = activeVideoTitle;
+      miniPlayer.classList.remove('is-collapsed');
+      miniPlayerToggle.textContent = '—';
+      miniPlayerIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=1&autoplay=1&player_id=0&app_id=58479`;
+      miniPlayer.classList.add('is-open');
     };
 
     const openVideoModal = (id, title, triggerEl) => {
       lastFocusedTrigger = triggerEl || document.activeElement;
       activeVideoId = id;
       activeVideoTitle = title || 'Reproductor';
+      stopAllLocalVideos();
       closeMiniPlayer();
+      resetIframe(videoModalIframe);
       videoModalTitle.textContent = activeVideoTitle;
-      videoModalIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=0&autoplay=1&player_id=0&app_id=58479`;
+      videoModalIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=1&autoplay=1&player_id=0&app_id=58479`;
       videoModal.classList.add('is-open');
       document.body.classList.add('modal-open');
       videoModalClose.focus();
@@ -1405,7 +1422,7 @@
     const closeVideoModal = () => {
       videoModal.classList.remove('is-open');
       if (!disciplineModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
-      videoModalIframe.src = '';
+      resetIframe(videoModalIframe);
       if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
         lastFocusedTrigger.focus();
         lastFocusedTrigger = null;
@@ -1515,10 +1532,9 @@
         let actionHtml = '';
 
         if (item.type === 'video' && item.vimeoId) {
-          mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+          mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=1&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
           actionHtml = `
-            <button type="button" class="mini-open-btn" data-mini-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Mini reproductor</button>
-            <button type="button" class="card-expand-btn" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Modal grande</button>
+            <button type="button" class="card-expand-btn" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Ampliar reproductor</button>
           `;
         } else if (item.type === 'video' && item.localVideo) {
           mediaHtml = `<video src="${item.localVideo}" controls muted playsinline preload="metadata"></video>`;
@@ -1539,9 +1555,6 @@
         `;
       }).join('');
 
-      disciplineGallery.querySelectorAll('[data-mini-vimeo-id]').forEach((btn) => {
-        btn.addEventListener('click', () => openMiniPlayer(btn.dataset.miniVimeoId, btn.dataset.vimeoTitle));
-      });
       disciplineGallery.querySelectorAll('[data-vimeo-id]').forEach((btn) => {
         btn.addEventListener('click', () => openVideoModal(btn.dataset.vimeoId, btn.dataset.vimeoTitle, btn));
       });
@@ -1560,6 +1573,7 @@
     };
 
     const closeDisciplineModal = () => {
+      stopAllLocalVideos();
       disciplineModal.classList.remove('is-open');
       if (!videoModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       disciplineGallery.innerHTML = '';
