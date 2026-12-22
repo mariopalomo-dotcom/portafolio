@@ -411,8 +411,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 52px;
-      padding: 0.35rem 0.7rem;
+      height: 148px;
+      padding: 0.6rem 1.05rem;
       background: var(--c-surface);
       border: 1px solid var(--line-olive);
       border-radius: 2px;
@@ -477,36 +477,15 @@
       align-items: start;
     }
 
-    .cherry-box > :not(.cherry-logo-bg):not(.cherry-logo-overlay):not(.aetheris-map-bg):not(.aetheris-map-overlay) {
+    .cherry-box > :not(.aetheris-map-bg):not(.aetheris-map-overlay) {
       position: relative;
       z-index: 1;
-    }
-
-    .cherry-logo-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('CherryFilmsMx_logo.png');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
-      opacity: 0.72;
-      filter: brightness(1.04) contrast(1.06);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .cherry-logo-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.42) 50%, rgba(12, 12, 13, 0.9) 100%);
-      pointer-events: none;
-      z-index: 0;
     }
 
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; color: var(--c-ink); }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
     .cherry-highlights { display: grid; gap: 0.85rem; }
-    .highlight { background: rgba(12, 12, 13, 0.86); border: 1px solid var(--line); padding: 0.95rem 1rem; display: grid; gap: 0.35rem; transition: border-color 0.22s var(--ease-out); }
+    .highlight { background: rgba(7, 7, 8, 0.88); border: 1px solid var(--line); padding: 0.95rem 1rem; display: grid; gap: 0.35rem; transition: border-color 0.22s var(--ease-out); }
     .highlight:hover { border-color: var(--line-olive); }
     .highlight strong { display: block; font-size: 0.94rem; color: var(--c-ink); }
     .highlight span { font-size: 0.83rem; color: var(--muted); }
@@ -888,6 +867,7 @@
       .direction-strip { grid-template-columns: 1fr; }
       .mini-preview-row { grid-template-columns: 1fr; }
       .mini-thumb { width: 100%; max-width: 240px; }
+      .sec-brand-badge { height: 112px; }
     }
   </style>
 </head>
@@ -1024,8 +1004,6 @@
       </div>
 
       <div class="cherry-box">
-        <div class="cherry-logo-bg" aria-hidden="true"></div>
-        <div class="cherry-logo-overlay" aria-hidden="true"></div>
         <div>
           <p class="step-meta" style="margin-bottom: 0.25rem;">SAS · Obras y desarrollo bajo sello</p>
           <h3 style="margin-bottom: 0.65rem;">CHERRY FILMS MX</h3>
