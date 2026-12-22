@@ -409,14 +409,16 @@
     .mini-open-btn:hover { background: var(--c-olive); color: #0c0c0d; }
     .highlight-link { font-size: 0.76rem; color: var(--c-olive-bright); text-decoration: underline; }
 
-    .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: var(--line-olive); align-items: stretch; }
-    .aetheris-map-bg { position: absolute; inset: 0; background-image: url('Map%20Preview%20TOA.jpg'); background-size: cover; background-position: center; opacity: 0.72; filter: brightness(1.08) contrast(1.06); pointer-events: none; z-index: 0; }
-    .aetheris-map-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.35) 50%, rgba(12, 12, 13, 0.88) 100%); pointer-events: none; z-index: 0; }
-    .aetheris-box .highlight { background: rgba(12, 12, 13, 0.86); }
+    .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: var(--line-olive); align-items: stretch; grid-template-columns: 1fr; gap: 1.5rem; }
+    .aetheris-map-bg { position: absolute; inset: 0; background-image: url('Ilustraci%C3%B3nBGfondo.png'), url('IlustracionBGfondo.png'); background-size: cover; background-position: center; opacity: 0.68; filter: brightness(1.04) contrast(1.06); pointer-events: none; z-index: 0; }
+    .aetheris-map-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.56) 50%, rgba(12, 12, 13, 0.9) 100%); pointer-events: none; z-index: 0; }
 
-    .aetheris-left-col { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; height: 100%; }
+    .aetheris-art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
 
-    /* Tarjeta grande y visible a primera vista */
     .aetheris-art-card {
       background: rgba(12, 12, 13, 0.94);
       border: 1px solid var(--line-olive);
@@ -430,7 +432,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      min-height: 240px;
+      min-height: 220px;
       background: var(--c-void);
       border: 1px solid var(--line);
       padding: 0;
@@ -621,7 +623,7 @@
     @media (hover: none) { #heroCellsCanvas, .hero-video-spotlight { display: none; } }
     @media (prefers-reduced-motion: reduce) { #heroCellsCanvas, .hero-video-spotlight, .video-modal-ambient, .video-modal-box { animation: none; } .marquee-track, .hero-stagger { animation: none; opacity: 1; transform: none; } [data-reveal] { opacity: 1; transform: none; transition: none; } }
     @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } .nav-inner { display: flex; overflow-x: auto; scrollbar-width: none; } .nav-inner::-webkit-scrollbar { display: none; } .nav-dropdown { display: none; } }
-    @media (max-width: 900px) { .hero { min-height: auto; padding: 3.25rem 0 3rem; } .hero-top { grid-template-columns: 1fr; } .hero-side { justify-self: start; justify-items: start; max-width: 260px; } .hero-quote { text-align: left; border-right: 0; border-left: 1px solid var(--c-olive); padding-right: 0; padding-left: 0.9rem; } .direction-strip, .metrics { grid-template-columns: 1fr 1fr; } .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .hero { min-height: auto; padding: 3.25rem 0 3rem; } .hero-top { grid-template-columns: 1fr; } .hero-side { justify-self: start; justify-items: start; max-width: 260px; } .hero-quote { text-align: left; border-right: 0; border-left: 1px solid var(--c-olive); padding-right: 0; padding-left: 0.9rem; } .direction-strip, .metrics { grid-template-columns: 1fr 1fr; } .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid, .aetheris-art-grid { grid-template-columns: 1fr; } }
     @media (max-width: 760px) { .tools-catalog-grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .direction-strip { grid-template-columns: 1fr; } .mini-preview-row { grid-template-columns: 1fr; } .mini-thumb { width: 100%; max-width: 240px; } .aetheris-art-thumb { min-height: 190px; } .sec-brand-badge { height: 112px; } }
   </style>
@@ -893,37 +895,62 @@
         <div class="aetheris-map-bg" aria-hidden="true"></div>
         <div class="aetheris-map-overlay" aria-hidden="true"></div>
 
-        <div class="aetheris-left-col">
-          <div>
-            <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
-            <h3>The World of Aetheris</h3>
-            <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
-            <div class="mini-actions" style="margin-top: 0.85rem;">
-              <button type="button" class="mini-open-btn" data-mini-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Mini reproductor</button>
-              <button type="button" class="mini-open-btn" data-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Ver en modal</button>
-              <a class="highlight-link" href="https://vimeo.com/1257232317?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
-            </div>
+        <div>
+          <p class="step-meta">CHERRY FILMS MX · Universo original en desarrollo</p>
+          <h3>The World of Aetheris</h3>
+          <p>Fantasía industrial animada bajo CHERRY FILMS MX, concebida por Mario A. Palomo D. con dirección de arte, worldbuilding, biblia visual y desarrollo narrativo en curso.</p>
+          <div class="mini-actions" style="margin-top: 0.85rem;">
+            <button type="button" class="mini-open-btn" data-mini-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Mini reproductor</button>
+            <button type="button" class="mini-open-btn" data-vimeo-id="1257232317" data-vimeo-title="Preview The World of Aetheris — CHERRY FILMS MX">Ver en modal</button>
+            <a class="highlight-link" href="https://vimeo.com/1257232317?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Vimeo ↗</a>
           </div>
+        </div>
 
+        <div class="aetheris-art-grid">
           <div class="aetheris-art-card">
-            <button type="button" class="aetheris-art-thumb" id="aetherisArtThumb" data-img-title="Ilustración Concept Art Gris — The World of Aetheris" aria-label="Ampliar ilustración de The World of Aetheris">
-              <img id="aetherisArtImg" src="Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg" alt="Ilustración Concept Art Gris de The World of Aetheris" />
+            <button type="button" class="aetheris-art-thumb" data-img-key="concept" data-img-title="Ilustración Concept Art Gris — The World of Aetheris" aria-label="Ampliar Ilustración Concept Art Gris">
+              <img data-aetheris-img="concept" src="Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg" alt="Ilustración Concept Art Gris de The World of Aetheris" />
               <span class="aetheris-art-fallback">AETHERIS · ILUSTRACIÓN CONCEPT ART GRIS</span>
               <span class="aetheris-art-badge">⤢ Ampliar</span>
             </button>
             <div class="aetheris-art-footer">
               <div class="aetheris-art-meta">
-                <strong>Ilustración Concept Art Gris</strong>
-                <span>The World of Aetheris · CHERRY FILMS MX</span>
+                <strong>Concept Art Gris</strong>
+                <span>Ilustración 1/3 · CHERRY FILMS MX</span>
               </div>
-              <button type="button" class="mini-open-btn" id="aetherisArtExpand">Ampliar ilustración</button>
+              <button type="button" class="mini-open-btn" data-img-key="concept" data-img-title="Ilustración Concept Art Gris — The World of Aetheris">Ampliar</button>
             </div>
           </div>
-        </div>
 
-        <div class="cherry-highlights">
-          <div class="highlight"><strong>Céfiro &amp; Taro</strong><span>Gato usuario de magia y guerrero conejo como eje de la aventura.</span></div>
-          <div class="highlight"><strong>Ghibert &amp; Luneth</strong><span>Autómata y expansión del lore en un mundo industrial-fantástico.</span></div>
+          <div class="aetheris-art-card">
+            <button type="button" class="aetheris-art-thumb" data-img-key="map" data-img-title="Mapa Preview TOA — The World of Aetheris" aria-label="Ampliar Mapa Preview TOA">
+              <img data-aetheris-img="map" src="Map%20Preview%20TOA.jpg" alt="Mapa Preview de The World of Aetheris" />
+              <span class="aetheris-art-fallback">AETHERIS · MAP PREVIEW TOA</span>
+              <span class="aetheris-art-badge">⤢ Ampliar</span>
+            </button>
+            <div class="aetheris-art-footer">
+              <div class="aetheris-art-meta">
+                <strong>Mapa de Aetheris</strong>
+                <span>Ilustración 2/3 · Territorio</span>
+              </div>
+              <button type="button" class="mini-open-btn" data-img-key="map" data-img-title="Mapa Preview TOA — The World of Aetheris">Ampliar</button>
+            </div>
+          </div>
+
+          <div class="aetheris-art-card">
+            <button type="button" class="aetheris-art-thumb" data-img-key="characters" data-img-title="Cefiro, Luneth, Taro, Giberth — Personajes01.png" aria-label="Ampliar ilustración de personajes Cefiro, Luneth, Taro, Giberth">
+              <img data-aetheris-img="characters" src="Personajes01.png" alt="Personajes de The World of Aetheris: Cefiro, Luneth, Taro, Giberth" />
+              <span class="aetheris-art-fallback">AETHERIS · PERSONAJES01.PNG</span>
+              <span class="aetheris-art-badge">⤢ Ampliar</span>
+            </button>
+            <div class="aetheris-art-footer">
+              <div class="aetheris-art-meta">
+                <strong>Cefiro, Luneth, Taro, Giberth</strong>
+                <span>Ilustración 3/3 · Personajes01.png</span>
+              </div>
+              <button type="button" class="mini-open-btn" data-img-key="characters" data-img-title="Cefiro, Luneth, Taro, Giberth — Personajes01.png">Ampliar</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1350,35 +1377,46 @@
       if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') { lastFocusedTrigger.focus(); lastFocusedTrigger = null; }
     };
 
-    // Carga robusta de la ilustración (con tilde, sin tilde y guion bajo)
-    const aetherisArtImg = document.getElementById('aetherisArtImg');
-    const aetherisArtThumb = document.getElementById('aetherisArtThumb');
-    const aetherisArtExpand = document.getElementById('aetherisArtExpand');
-    const artCandidates = [
-      'Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg',
-      'Ilustracion%20Concept%20Art%20Gris.jpg',
-      'Ilustraci%C3%B3n_Concept_Art_Gris.jpg',
-      'Ilustracion_Concept_Art_Gris.jpg'
-    ];
-    let resolvedArtSrc = artCandidates[0];
+    const aetherisArtMap = {
+      concept: [
+        'Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg',
+        'Ilustracion%20Concept%20Art%20Gris.jpg',
+        'Ilustracion_Concept_Art_Gris.jpg'
+      ],
+      map: [
+        'Map%20Preview%20TOA.jpg'
+      ],
+      characters: [
+        'Personajes01.png',
+        'personajes01.png'
+      ]
+    };
+    const resolvedAetherisArt = {
+      concept: aetherisArtMap.concept[0],
+      map: aetherisArtMap.map[0],
+      characters: aetherisArtMap.characters[0]
+    };
 
-    if (aetherisArtImg && aetherisArtThumb) {
+    document.querySelectorAll('.aetheris-art-thumb').forEach((thumb) => {
+      const key = thumb.dataset.imgKey;
+      const img = thumb.querySelector('img');
+      const candidates = aetherisArtMap[key] || [];
       let idx = 0;
-      const tryNextCandidate = () => {
-        idx += 1;
-        if (idx < artCandidates.length) {
-          resolvedArtSrc = artCandidates[idx];
-          aetherisArtImg.src = resolvedArtSrc;
-        } else {
-          aetherisArtThumb.classList.add('is-fallback');
-        }
-      };
-      aetherisArtImg.addEventListener('load', () => {
-        resolvedArtSrc = aetherisArtImg.currentSrc || aetherisArtImg.getAttribute('src');
-        aetherisArtThumb.classList.remove('is-fallback');
+      if (!img) return;
+      img.addEventListener('load', () => {
+        resolvedAetherisArt[key] = img.currentSrc || img.getAttribute('src');
+        thumb.classList.remove('is-fallback');
       });
-      aetherisArtImg.addEventListener('error', tryNextCandidate);
-    }
+      img.addEventListener('error', () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          resolvedAetherisArt[key] = candidates[idx];
+          img.src = candidates[idx];
+        } else {
+          thumb.classList.add('is-fallback');
+        }
+      });
+    });
 
     const imageModal = document.getElementById('imageModal');
     const imageModalTitle = document.getElementById('imageModalTitle');
@@ -1405,8 +1443,11 @@
       if (lastImageTrigger && typeof lastImageTrigger.focus === 'function') { lastImageTrigger.focus(); lastImageTrigger = null; }
     };
 
-    [aetherisArtThumb, aetherisArtExpand].forEach((el) => {
-      if (el) el.addEventListener('click', () => openImageModal(resolvedArtSrc, aetherisArtThumb.dataset.imgTitle, el));
+    document.querySelectorAll('[data-img-key]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const key = el.dataset.imgKey;
+        openImageModal(resolvedAetherisArt[key], el.dataset.imgTitle, el);
+      });
     });
     if (imageModalClose) imageModalClose.addEventListener('click', closeImageModal);
     if (imageModal) imageModal.addEventListener('click', (e) => { if (e.target === imageModal) closeImageModal(); });
@@ -1416,23 +1457,23 @@
         { type: 'video', vimeoId: '1256591938', title: 'Documental FRAME 2026', note: 'Dirección del equipo y coproducción (UTMSLP & CEART SLP).' },
         { type: 'video', vimeoId: '1257227453', title: 'Piloto NUEVE9TV (2022–2023)', note: 'Dirección de producción animada para TV local.' },
         { type: 'video', vimeoId: '1257232317', title: 'Preview · The World of Aetheris', note: 'Universo original y dirección de arte bajo CHERRY FILMS MX.' },
-        { type: 'image', src: resolvedArtSrc, title: 'Concept Art · Aetheris', note: 'Ilustración conceptual en escala de grises.' },
-        { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
-        { type: 'image', src: 'buttelfly.jpg', title: 'Estudio de luz y color', note: 'Referencia cromática para piezas editoriales.' }
+        { type: 'image', imgKey: 'concept', title: 'Concept Art · Aetheris', note: 'Ilustración conceptual en escala de grises.' },
+        { type: 'image', imgKey: 'map', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
+        { type: 'image', imgKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Lineup de personajes · Personajes01.png.' }
       ]},
       fondos: { code: '02 · FONDOS (BGs)', title: 'Fondos (BGs)', desc: 'Escenarios, atmósfera, profundidad y continuidad visual.', items: [
-        { type: 'image', src: resolvedArtSrc, title: 'Concept Art Gris · Aetheris', note: 'Estudio de volumen y composición de entorno.' },
-        { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
+        { type: 'image', imgKey: 'concept', title: 'Concept Art Gris · Aetheris', note: 'Estudio de volumen y composición de entorno.' },
+        { type: 'image', imgKey: 'map', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
         { type: 'video', vimeoId: '1257232317', title: 'Preview · Territorio Aetheris', note: 'Recorrido animado del universo.' },
         { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Secuencia 01_1 · Atmósfera', note: 'Prueba de movimiento y lectura de plano.' }
       ]},
       rigging: { code: '03 · RIGGING 2D', title: 'Rigging 2D', desc: 'Sistemas Cut-Out y Puppet en Toon Boom Harmony.', items: [
         { type: 'video', vimeoId: '1256577030', title: 'Piloto Fundación ELIC (2026)', note: 'Aplicación de pipeline 2D y control de personajes.' },
-        { type: 'image', src: 'xdperfil%20copia%20sin%20ruido.jpg', title: 'Turnaround / Referencia', note: 'Limpieza de trazo y proporción base.' }
+        { type: 'image', imgKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Referencia de personajes para rigging.' }
       ]},
       storyboard: { code: '04 · STORYBOARD', title: 'Storyboard', desc: 'Ritmo, encuadres, continuidad y narrativa visual.', items: [
         { type: 'video', vimeoId: '1256567103', title: 'Mini Corto FRAME 2026', note: 'Secuencia narrativa y montaje de tiempos.' },
-        { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Bloqueo de escena', note: 'Composición y ejes de cámara.' }
+        { type: 'image', imgKey: 'map', title: 'Bloqueo de escena', note: 'Composición y ejes de cámara.' }
       ]},
       identidad: { code: '05 · IDENTIDAD', title: 'Identidad', desc: 'Logos, banners, tarjetas, GIFs y sistemas visuales.', items: [
         { type: 'image', src: 'buttelfly.jpg', title: 'Tarjeta / Portada Oliva', note: 'Sistema gráfico para CHERRY FILMS MX.' },
@@ -1440,7 +1481,7 @@
       ]},
       maya: { code: '06 · 3D MAYA', title: '3D Maya', desc: 'Modelado base, layout y renders técnicos.', items: [
         { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Pase de cámara / Layout', note: 'Bloqueo espacial y lectura de volumen.' },
-        { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Referencia de superficie', note: 'Texturas y contraste para integración.' }
+        { type: 'image', imgKey: 'map', title: 'Referencia de superficie', note: 'Texturas y contraste para integración.' }
       ]},
       edicion: { code: '07 · EDICIÓN & VIDEO', title: 'Edición & Video', desc: 'Piezas para festivales, redes, TV y promos.', items: [
         { type: 'video', vimeoId: '1256591938', title: 'Corte Documental FRAME 2026', note: 'Ritmo documental y mezcla final.' },
@@ -1475,7 +1516,7 @@
         } else if (item.type === 'video' && item.localVideo) {
           mediaHtml = `<video src="${item.localVideo}" controls muted playsinline preload="metadata"></video>`;
         } else {
-          const src = item.title.includes('Concept Art') ? resolvedArtSrc : item.src;
+          const src = item.imgKey ? resolvedAetherisArt[item.imgKey] : item.src;
           mediaHtml = `<img src="${src}" alt="${item.title}" loading="lazy" />`;
         }
         return `<article class="gallery-item"><div class="gallery-media">${mediaHtml}</div><div class="gallery-body"><span class="gallery-type">${item.type === 'video' ? 'Video' : 'Imagen'}</span><h4>${item.title}</h4><p>${item.note}</p>${actionHtml ? `<div class="gallery-actions">${actionHtml}</div>` : ''}</div></article>`;
