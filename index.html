@@ -456,6 +456,24 @@
       align-items: start;
     }
 
+    .cherry-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cherry-logo-mark {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      background: var(--c-void);
+      border: 1px solid var(--line-olive);
+      padding: 0.3rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; color: var(--c-ink); }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
     .cherry-highlights { display: grid; gap: 0.85rem; }
@@ -600,7 +618,7 @@
     .mini-player-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .mini-player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Modal de video + contorno blanco pulsante aplicado al reproductor */
+    /* Modal de video + contorno blanco pulsante */
     .video-modal {
       position: fixed;
       inset: 0;
@@ -783,6 +801,13 @@
       border-color: var(--line-olive);
     }
 
+    .card-logo-badge {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.92;
+    }
+
     .face.back { background: linear-gradient(160deg, var(--c-surface-2), var(--page-bg)); color: var(--c-ink); transform: rotateY(180deg); }
     .hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
 
@@ -792,6 +817,18 @@
     .copy-status { margin-top: 0.75rem; font-size: 0.84rem; color: var(--c-olive-bright); font-weight: 600; min-height: 1.2em; }
 
     footer.site-footer { padding: 2rem 0 3rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.86rem; color: var(--muted); }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .footer-logo-mark {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+    }
 
     @media (hover: none) {
       #heroCellsCanvas,
@@ -957,8 +994,13 @@
 
       <div class="cherry-box">
         <div>
-          <p class="step-meta">SAS · Obras y desarrollo bajo sello</p>
-          <h3>CHERRY FILMS MX</h3>
+          <div class="cherry-brand-head">
+            <img src="CherryFilmsMx_logo.png" alt="Logo de CHERRY FILMS MX" class="cherry-logo-mark" onerror="this.style.display='none'" />
+            <div>
+              <p class="step-meta" style="margin-bottom: 0.15rem;">SAS · Obras y desarrollo bajo sello</p>
+              <h3 style="margin-bottom: 0;">CHERRY FILMS MX</h3>
+            </div>
+          </div>
           <p>Productora audiovisual fundada por Mario A. Palomo D. Bajo el sello se agrupan los cortos entregados, <strong>The World of Aetheris</strong> y el <strong>cortometraje en proceso (guion)</strong>.</p>
         </div>
 
@@ -1247,7 +1289,13 @@
           <div class="flip-card" id="bizCard" tabindex="0" role="button" aria-label="Girar tarjeta de presentación">
             <div class="face front">
               <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;">Director Creativo</span>
-              <div><h3 style="font-size: 1.85rem;">Mario A. Palomo D.</h3><p style="font-size: 0.88rem; opacity: 0.92;">@Betoonz · CHERRY FILMS MX</p></div>
+              <div>
+                <h3 style="font-size: 1.85rem;">Mario A. Palomo D.</h3>
+                <div style="display:flex; align-items:center; gap:0.65rem; margin-top:0.2rem;">
+                  <img src="CherryFilmsMx_logo.png" alt="" class="card-logo-badge" onerror="this.style.display='none'" />
+                  <p style="font-size: 0.88rem; opacity: 0.92;">@Betoonz · CHERRY FILMS MX</p>
+                </div>
+              </div>
               <span style="font-size: 0.8rem;">S.L.P., México ✦</span>
             </div>
             <div class="face back">
@@ -1282,7 +1330,10 @@
   </div>
 
   <footer class="site-footer wrap">
-    <span>© 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX</span>
+    <span class="footer-brand">
+      <img src="CherryFilmsMx_logo.png" alt="" class="footer-logo-mark" onerror="this.style.display='none'" />
+      © 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX
+    </span>
     <span><a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> · <a href="mailto:artemisdiartstudio@gmail.com">Correo</a></span>
   </footer>
 
