@@ -46,10 +46,17 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     body.modal-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
+
+    img, video, canvas {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
 
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
 
@@ -386,7 +393,7 @@
       border: 1px solid var(--line-olive); padding: 2rem;
       display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: start;
     }
-    .cherry-box > :not(.aetheris-map-bg):not(.aetheris-map-overlay) { position: relative; z-index: 1; }
+    .cherry-box > :not(.aetheris-bg-canvas):not(.aetheris-map-overlay) { position: relative; z-index: 1; }
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; color: var(--c-ink); }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
     .cherry-highlights { display: grid; gap: 0.85rem; }
@@ -410,7 +417,7 @@
     .highlight-link { font-size: 0.76rem; color: var(--c-olive-bright); text-decoration: underline; }
 
     .aetheris-box { position: relative; overflow: hidden; margin-top: 2rem; border-color: var(--line-olive); align-items: stretch; grid-template-columns: 1fr; gap: 1.5rem; }
-    .aetheris-map-bg { position: absolute; inset: 0; background-image: url('Ilustraci%C3%B3nBGfondo.png'), url('IlustracionBGfondo.png'); background-size: cover; background-position: center; opacity: 0.68; filter: brightness(1.04) contrast(1.06); pointer-events: none; z-index: 0; }
+    .aetheris-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45; pointer-events: none; z-index: 0; }
     .aetheris-map-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.56) 50%, rgba(12, 12, 13, 0.9) 100%); pointer-events: none; z-index: 0; }
 
     .aetheris-art-grid {
@@ -443,28 +450,14 @@
       justify-content: center;
     }
 
-    .aetheris-art-thumb img {
+    .aetheris-art-thumb canvas {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
       transition: transform 0.35s var(--ease-out);
     }
 
-    .aetheris-art-thumb:hover img { transform: scale(1.03); }
-
-    .aetheris-art-fallback {
-      display: none;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--c-olive-bright);
-      padding: 0.5rem;
-      text-align: center;
-    }
-
-    .aetheris-art-thumb.is-fallback img { display: none; }
-    .aetheris-art-thumb.is-fallback .aetheris-art-fallback { display: block; }
+    .aetheris-art-thumb:hover canvas { transform: scale(1.03); }
 
     .aetheris-art-badge {
       position: absolute;
@@ -581,7 +574,7 @@
     .image-modal.is-open { display: flex; animation: modalFade 0.2s var(--ease-out); }
     .image-modal-box { width: min(1040px, 100%); max-height: 92svh; background: var(--c-void); border: 1px solid var(--c-olive); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85); }
     .image-modal-frame { background: #070708; display: flex; align-items: center; justify-content: center; padding: 0.75rem; overflow: auto; }
-    .image-modal-frame img { max-width: 100%; max-height: 80svh; object-fit: contain; display: block; }
+    .image-modal-frame canvas { max-width: 100%; max-height: 80svh; width: auto; height: auto; display: block; }
 
     .discipline-modal { position: fixed; inset: 0; z-index: 95; background: rgba(6, 6, 7, 0.92); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1.25rem; }
     .discipline-modal.is-open { display: flex; animation: modalFade 0.22s var(--ease-out); }
@@ -628,7 +621,7 @@
     @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .direction-strip { grid-template-columns: 1fr; } .mini-preview-row { grid-template-columns: 1fr; } .mini-thumb { width: 100%; max-width: 240px; } .aetheris-art-thumb { min-height: 190px; } .sec-brand-badge { height: 112px; } }
   </style>
 </head>
-<body>
+<body data-protected="true">
   <div class="scroll-track" aria-hidden="true"><div class="scroll-line" id="scrollLine"></div></div>
 
   <nav aria-label="Navegación principal">
@@ -892,7 +885,7 @@
       </div>
 
       <div class="cherry-box aetheris-box" id="aetheris">
-        <div class="aetheris-map-bg" aria-hidden="true"></div>
+        <canvas class="aetheris-bg-canvas" id="aetherisBgCanvas" aria-hidden="true"></canvas>
         <div class="aetheris-map-overlay" aria-hidden="true"></div>
 
         <div>
@@ -908,47 +901,44 @@
 
         <div class="aetheris-art-grid">
           <div class="aetheris-art-card">
-            <button type="button" class="aetheris-art-thumb" data-img-key="concept" data-img-title="Ilustración Concept Art Gris — The World of Aetheris" aria-label="Ampliar Ilustración Concept Art Gris">
-              <img data-aetheris-img="concept" src="Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg" alt="Ilustración Concept Art Gris de The World of Aetheris" />
-              <span class="aetheris-art-fallback">AETHERIS · ILUSTRACIÓN CONCEPT ART GRIS</span>
-              <span class="aetheris-art-badge">⤢ Ampliar</span>
+            <button type="button" class="aetheris-art-thumb" data-art-key="concept" data-art-title="Ilustración Concept Art Gris — The World of Aetheris" aria-label="Ampliar Ilustración Concept Art Gris">
+              <canvas data-art-canvas="concept" width="960" height="600"></canvas>
+              <span class="aetheris-art-badge">⤢ Ver</span>
             </button>
             <div class="aetheris-art-footer">
               <div class="aetheris-art-meta">
                 <strong>Concept Art Gris</strong>
                 <span>Ilustración 1/3 · CHERRY FILMS MX</span>
               </div>
-              <button type="button" class="mini-open-btn" data-img-key="concept" data-img-title="Ilustración Concept Art Gris — The World of Aetheris">Ampliar</button>
+              <button type="button" class="mini-open-btn" data-art-key="concept" data-art-title="Ilustración Concept Art Gris — The World of Aetheris">Ampliar</button>
             </div>
           </div>
 
           <div class="aetheris-art-card">
-            <button type="button" class="aetheris-art-thumb" data-img-key="map" data-img-title="Mapa Preview TOA — The World of Aetheris" aria-label="Ampliar Mapa Preview TOA">
-              <img data-aetheris-img="map" src="Map%20Preview%20TOA.jpg" alt="Mapa Preview de The World of Aetheris" />
-              <span class="aetheris-art-fallback">AETHERIS · MAP PREVIEW TOA</span>
-              <span class="aetheris-art-badge">⤢ Ampliar</span>
+            <button type="button" class="aetheris-art-thumb" data-art-key="map" data-art-title="Mapa Preview TOA — The World of Aetheris" aria-label="Ampliar Mapa Preview TOA">
+              <canvas data-art-canvas="map" width="960" height="600"></canvas>
+              <span class="aetheris-art-badge">⤢ Ver</span>
             </button>
             <div class="aetheris-art-footer">
               <div class="aetheris-art-meta">
                 <strong>Mapa de Aetheris</strong>
                 <span>Ilustración 2/3 · Territorio</span>
               </div>
-              <button type="button" class="mini-open-btn" data-img-key="map" data-img-title="Mapa Preview TOA — The World of Aetheris">Ampliar</button>
+              <button type="button" class="mini-open-btn" data-art-key="map" data-art-title="Mapa Preview TOA — The World of Aetheris">Ampliar</button>
             </div>
           </div>
 
           <div class="aetheris-art-card">
-            <button type="button" class="aetheris-art-thumb" data-img-key="characters" data-img-title="Cefiro, Luneth, Taro, Giberth — Personajes01.png" aria-label="Ampliar ilustración de personajes Cefiro, Luneth, Taro, Giberth">
-              <img data-aetheris-img="characters" src="Personajes01.png" alt="Personajes de The World of Aetheris: Cefiro, Luneth, Taro, Giberth" />
-              <span class="aetheris-art-fallback">AETHERIS · PERSONAJES01.PNG</span>
-              <span class="aetheris-art-badge">⤢ Ampliar</span>
+            <button type="button" class="aetheris-art-thumb" data-art-key="characters" data-art-title="Cefiro, Luneth, Taro, Giberth — Personajes01.png" aria-label="Ampliar ilustración de personajes Cefiro, Luneth, Taro, Giberth">
+              <canvas data-art-canvas="characters" width="960" height="600"></canvas>
+              <span class="aetheris-art-badge">⤢ Ver</span>
             </button>
             <div class="aetheris-art-footer">
               <div class="aetheris-art-meta">
                 <strong>Cefiro, Luneth, Taro, Giberth</strong>
                 <span>Ilustración 3/3 · Personajes01.png</span>
               </div>
-              <button type="button" class="mini-open-btn" data-img-key="characters" data-img-title="Cefiro, Luneth, Taro, Giberth — Personajes01.png">Ampliar</button>
+              <button type="button" class="mini-open-btn" data-art-key="characters" data-art-title="Cefiro, Luneth, Taro, Giberth — Personajes01.png">Ampliar</button>
             </div>
           </div>
         </div>
@@ -1158,7 +1148,7 @@
         <button type="button" class="video-modal-close" id="imageModalClose" aria-label="Cerrar ilustración">✕</button>
       </div>
       <div class="image-modal-frame">
-        <img id="imageModalImg" src="" alt="" />
+        <canvas id="imageModalCanvas" width="1280" height="800"></canvas>
       </div>
     </div>
   </div>
@@ -1228,6 +1218,17 @@
   </footer>
 
   <script>
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('[data-protected="true"]')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target.closest('[data-protected="true"]')) e.preventDefault();
+    });
+    document.addEventListener('keydown', (e) => {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ['s', 'u'].includes(key)) e.preventDefault();
+    });
+
     const scrollLine = document.getElementById('scrollLine');
     let ticking = false;
     const updateScrollLine = () => {
@@ -1337,6 +1338,62 @@
       }
     }
 
+    const artSources = {
+      bg: ['Ilustraci%C3%B3nBGfondo.png', 'IlustracionBGfondo.png'],
+      concept: ['Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg', 'Ilustracion%20Concept%20Art%20Gris.jpg', 'Ilustracion_Concept_Art_Gris.jpg'],
+      map: ['Map%20Preview%20TOA.jpg'],
+      characters: ['Personajes01.png', 'personajes01.png']
+    };
+    const loadedArt = {};
+
+    function loadFirstAvailable(candidates, onLoaded) {
+      let idx = 0;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => onLoaded(img);
+      img.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) img.src = candidates[idx];
+      };
+      img.src = candidates[0];
+    }
+
+    function drawCoverCanvas(targetCanvas, img, watermarkText) {
+      if (!targetCanvas || !img) return;
+      const ctx = targetCanvas.getContext('2d');
+      const cw = targetCanvas.width;
+      const ch = targetCanvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const sw = img.naturalWidth * scale;
+      const sh = img.naturalHeight * scale;
+      ctx.drawImage(img, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
+      if (watermarkText) {
+        ctx.save();
+        ctx.translate(cw / 2, ch / 2);
+        ctx.rotate(-0.26);
+        ctx.font = '700 28px Syne, sans-serif';
+        ctx.fillStyle = 'rgba(245, 243, 240, 0.14)';
+        ctx.textAlign = 'center';
+        ctx.fillText(watermarkText, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    const aetherisBgCanvas = document.getElementById('aetherisBgCanvas');
+    loadFirstAvailable(artSources.bg, (img) => {
+      loadedArt.bg = img;
+      drawCoverCanvas(aetherisBgCanvas, img, '');
+    });
+
+    Object.entries(artSources).forEach(([key, candidates]) => {
+      if (key === 'bg') return;
+      loadFirstAvailable(candidates, (img) => {
+        loadedArt[key] = img;
+        document.querySelectorAll(`[data-art-canvas="${key}"]`).forEach((c) => drawCoverCanvas(c, img, 'CHERRY FILMS MX'));
+      });
+    });
+
     const miniPlayer = document.getElementById('miniPlayer');
     const miniPlayerTitle = document.getElementById('miniPlayerTitle');
     const miniPlayerIframe = document.getElementById('miniPlayerIframe');
@@ -1348,7 +1405,22 @@
     const videoModalTitle = document.getElementById('videoModalTitle');
     const videoModalIframe = document.getElementById('videoModalIframe');
     const videoModalClose = document.getElementById('videoModalClose');
-    let lastFocusedTrigger = null, activeVideoId = '', activeVideoTitle = '';
+
+    const imageModal = document.getElementById('imageModal');
+    const imageModalTitle = document.getElementById('imageModalTitle');
+    const imageModalCanvas = document.getElementById('imageModalCanvas');
+    const imageModalClose = document.getElementById('imageModalClose');
+
+    const disciplineModal = document.getElementById('disciplineModal');
+    const disciplineModalCode = document.getElementById('disciplineModalCode');
+    const disciplineModalTitle = document.getElementById('disciplineModalTitle');
+    const disciplineModalDesc = document.getElementById('disciplineModalDesc');
+    const disciplineModalClose = document.getElementById('disciplineModalClose');
+    const disciplineGallery = document.getElementById('disciplineGallery');
+    const disciplineTabs = document.querySelectorAll('[data-media-filter]');
+
+    let lastFocusedTrigger = null, lastImageTrigger = null, lastDisciplineTrigger = null;
+    let activeVideoId = '', activeVideoTitle = '', currentDisciplineKey = 'direccion', currentMediaFilter = 'all';
 
     const stopAllLocalVideos = () => document.querySelectorAll('#disciplineGallery video, #videoModal video, #miniPlayer video').forEach((v) => v.pause());
     const resetIframe = (iframe) => { if (!iframe) return; iframe.src = 'about:blank'; iframe.removeAttribute('src'); };
@@ -1372,108 +1444,57 @@
 
     const closeVideoModal = () => {
       videoModal.classList.remove('is-open');
-      if (!disciplineModal.classList.contains('is-open') && (!imageModal || !imageModal.classList.contains('is-open'))) document.body.classList.remove('modal-open');
+      if (!disciplineModal.classList.contains('is-open') && !imageModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       resetIframe(videoModalIframe);
       if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') { lastFocusedTrigger.focus(); lastFocusedTrigger = null; }
     };
 
-    const aetherisArtMap = {
-      concept: [
-        'Ilustraci%C3%B3n%20Concept%20Art%20Gris.jpg',
-        'Ilustracion%20Concept%20Art%20Gris.jpg',
-        'Ilustracion_Concept_Art_Gris.jpg'
-      ],
-      map: [
-        'Map%20Preview%20TOA.jpg'
-      ],
-      characters: [
-        'Personajes01.png',
-        'personajes01.png'
-      ]
-    };
-    const resolvedAetherisArt = {
-      concept: aetherisArtMap.concept[0],
-      map: aetherisArtMap.map[0],
-      characters: aetherisArtMap.characters[0]
-    };
-
-    document.querySelectorAll('.aetheris-art-thumb').forEach((thumb) => {
-      const key = thumb.dataset.imgKey;
-      const img = thumb.querySelector('img');
-      const candidates = aetherisArtMap[key] || [];
-      let idx = 0;
-      if (!img) return;
-      img.addEventListener('load', () => {
-        resolvedAetherisArt[key] = img.currentSrc || img.getAttribute('src');
-        thumb.classList.remove('is-fallback');
-      });
-      img.addEventListener('error', () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          resolvedAetherisArt[key] = candidates[idx];
-          img.src = candidates[idx];
-        } else {
-          thumb.classList.add('is-fallback');
-        }
-      });
-    });
-
-    const imageModal = document.getElementById('imageModal');
-    const imageModalTitle = document.getElementById('imageModalTitle');
-    const imageModalImg = document.getElementById('imageModalImg');
-    const imageModalClose = document.getElementById('imageModalClose');
-    let lastImageTrigger = null;
-
-    const openImageModal = (src, title, triggerEl) => {
-      if (!imageModal || !imageModalImg || !src) return;
+    const openImageModal = (key, title, triggerEl) => {
       lastImageTrigger = triggerEl || document.activeElement;
       imageModalTitle.textContent = title || 'Ilustración';
-      imageModalImg.src = src;
-      imageModalImg.alt = title || 'Ilustración de The World of Aetheris';
-      imageModal.classList.add('is-open');
-      document.body.classList.add('modal-open');
-      imageModalClose.focus();
+      const img = loadedArt[key];
+      if (img) {
+        imageModalCanvas.width = Math.min(1440, img.naturalWidth || 1280);
+        imageModalCanvas.height = Math.min(900, img.naturalHeight || 800);
+        drawCoverCanvas(imageModalCanvas, img, 'CHERRY FILMS MX');
+      }
+      imageModal.classList.add('is-open'); document.body.classList.add('modal-open'); imageModalClose.focus();
     };
 
     const closeImageModal = () => {
-      if (!imageModal) return;
       imageModal.classList.remove('is-open');
-      imageModalImg.src = '';
       if (!videoModal.classList.contains('is-open') && !disciplineModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       if (lastImageTrigger && typeof lastImageTrigger.focus === 'function') { lastImageTrigger.focus(); lastImageTrigger = null; }
     };
 
-    document.querySelectorAll('[data-img-key]').forEach((el) => {
-      el.addEventListener('click', () => {
-        const key = el.dataset.imgKey;
-        openImageModal(resolvedAetherisArt[key], el.dataset.imgTitle, el);
-      });
+    document.querySelectorAll('[data-art-key]').forEach((el) => {
+      el.addEventListener('click', () => openImageModal(el.dataset.artKey, el.dataset.artTitle, el));
     });
-    if (imageModalClose) imageModalClose.addEventListener('click', closeImageModal);
-    if (imageModal) imageModal.addEventListener('click', (e) => { if (e.target === imageModal) closeImageModal(); });
+    imageModalClose.addEventListener('click', closeImageModal);
+    imageModal.addEventListener('click', (e) => { if (e.target === imageModal) closeImageModal(); });
 
     const disciplineData = {
       direccion: { code: '01 · DIRECCIÓN CREATIVA', title: 'Dirección Creativa', desc: 'Visión estética, concepto, dirección de equipos y entregas bajo CHERRY FILMS MX.', items: [
         { type: 'video', vimeoId: '1256591938', title: 'Documental FRAME 2026', note: 'Dirección del equipo y coproducción (UTMSLP & CEART SLP).' },
         { type: 'video', vimeoId: '1257227453', title: 'Piloto NUEVE9TV (2022–2023)', note: 'Dirección de producción animada para TV local.' },
         { type: 'video', vimeoId: '1257232317', title: 'Preview · The World of Aetheris', note: 'Universo original y dirección de arte bajo CHERRY FILMS MX.' },
-        { type: 'image', imgKey: 'concept', title: 'Concept Art · Aetheris', note: 'Ilustración conceptual en escala de grises.' },
-        { type: 'image', imgKey: 'map', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
-        { type: 'image', imgKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Lineup de personajes · Personajes01.png.' }
+        { type: 'image', artKey: 'concept', title: 'Concept Art · Aetheris', note: 'Ilustración conceptual en escala de grises.' },
+        { type: 'image', artKey: 'map', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
+        { type: 'image', artKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Lineup de personajes · Personajes01.png.' }
       ]},
       fondos: { code: '02 · FONDOS (BGs)', title: 'Fondos (BGs)', desc: 'Escenarios, atmósfera, profundidad y continuidad visual.', items: [
-        { type: 'image', imgKey: 'concept', title: 'Concept Art Gris · Aetheris', note: 'Estudio de volumen y composición de entorno.' },
-        { type: 'image', imgKey: 'map', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
+        { type: 'image', artKey: 'concept', title: 'Concept Art Gris · Aetheris', note: 'Estudio de volumen y composición de entorno.' },
+        { type: 'image', artKey: 'map', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
         { type: 'video', vimeoId: '1257232317', title: 'Preview · Territorio Aetheris', note: 'Recorrido animado del universo.' },
         { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Secuencia 01_1 · Atmósfera', note: 'Prueba de movimiento y lectura de plano.' }
       ]},
       rigging: { code: '03 · RIGGING 2D', title: 'Rigging 2D', desc: 'Sistemas Cut-Out y Puppet en Toon Boom Harmony.', items: [
         { type: 'video', vimeoId: '1256577030', title: 'Piloto Fundación ELIC (2026)', note: 'Aplicación de pipeline 2D y control de personajes.' },
-        { type: 'image', imgKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Referencia de personajes para rigging.' }
+        { type: 'image', artKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Referencia de personajes para rigging.' }
       ]},
       storyboard: { code: '04 · STORYBOARD', title: 'Storyboard', desc: 'Ritmo, encuadres, continuidad y narrativa visual.', items: [
         { type: 'video', vimeoId: '1256567103', title: 'Mini Corto FRAME 2026', note: 'Secuencia narrativa y montaje de tiempos.' },
-        { type: 'image', imgKey: 'map', title: 'Bloqueo de escena', note: 'Composición y ejes de cámara.' }
+        { type: 'image', artKey: 'map', title: 'Bloqueo de escena', note: 'Composición y ejes de cámara.' }
       ]},
       identidad: { code: '05 · IDENTIDAD', title: 'Identidad', desc: 'Logos, banners, tarjetas, GIFs y sistemas visuales.', items: [
         { type: 'image', src: 'buttelfly.jpg', title: 'Tarjeta / Portada Oliva', note: 'Sistema gráfico para CHERRY FILMS MX.' },
@@ -1481,7 +1502,7 @@
       ]},
       maya: { code: '06 · 3D MAYA', title: '3D Maya', desc: 'Modelado base, layout y renders técnicos.', items: [
         { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Pase de cámara / Layout', note: 'Bloqueo espacial y lectura de volumen.' },
-        { type: 'image', imgKey: 'map', title: 'Referencia de superficie', note: 'Texturas y contraste para integración.' }
+        { type: 'image', artKey: 'map', title: 'Referencia de superficie', note: 'Texturas y contraste para integración.' }
       ]},
       edicion: { code: '07 · EDICIÓN & VIDEO', title: 'Edición & Video', desc: 'Piezas para festivales, redes, TV y promos.', items: [
         { type: 'video', vimeoId: '1256591938', title: 'Corte Documental FRAME 2026', note: 'Ritmo documental y mezcla final.' },
@@ -1494,33 +1515,30 @@
       ]}
     };
 
-    const disciplineModal = document.getElementById('disciplineModal');
-    const disciplineModalCode = document.getElementById('disciplineModalCode');
-    const disciplineModalTitle = document.getElementById('disciplineModalTitle');
-    const disciplineModalDesc = document.getElementById('disciplineModalDesc');
-    const disciplineModalClose = document.getElementById('disciplineModalClose');
-    const disciplineGallery = document.getElementById('disciplineGallery');
-    const disciplineTabs = document.querySelectorAll('[data-media-filter]');
-    let currentDisciplineKey = 'direccion', currentMediaFilter = 'all', lastDisciplineTrigger = null;
-
     const renderDisciplineGallery = () => {
       const data = disciplineData[currentDisciplineKey];
       if (!data) return;
       disciplineModalCode.textContent = data.code; disciplineModalTitle.textContent = data.title; disciplineModalDesc.textContent = data.desc;
       const filtered = data.items.filter((item) => currentMediaFilter === 'all' || item.type === currentMediaFilter);
-      disciplineGallery.innerHTML = filtered.map((item) => {
+      disciplineGallery.innerHTML = filtered.map((item, i) => {
         let mediaHtml = '', actionHtml = '';
         if (item.type === 'video' && item.vimeoId) {
           mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=1&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
           actionHtml = `<button type="button" class="card-expand-btn" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Ampliar reproductor</button>`;
         } else if (item.type === 'video' && item.localVideo) {
           mediaHtml = `<video src="${item.localVideo}" controls muted playsinline preload="metadata"></video>`;
+        } else if (item.artKey) {
+          mediaHtml = `<canvas data-gallery-art="${item.artKey}" data-gallery-idx="${i}" width="640" height="400"></canvas>`;
         } else {
-          const src = item.imgKey ? resolvedAetherisArt[item.imgKey] : item.src;
-          mediaHtml = `<img src="${src}" alt="${item.title}" loading="lazy" />`;
+          mediaHtml = `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
         }
         return `<article class="gallery-item"><div class="gallery-media">${mediaHtml}</div><div class="gallery-body"><span class="gallery-type">${item.type === 'video' ? 'Video' : 'Imagen'}</span><h4>${item.title}</h4><p>${item.note}</p>${actionHtml ? `<div class="gallery-actions">${actionHtml}</div>` : ''}</div></article>`;
       }).join('');
+
+      disciplineGallery.querySelectorAll('[data-gallery-art]').forEach((c) => {
+        const key = c.dataset.galleryArt;
+        if (loadedArt[key]) drawCoverCanvas(c, loadedArt[key], 'CHERRY FILMS MX');
+      });
       disciplineGallery.querySelectorAll('[data-vimeo-id]').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn.dataset.vimeoId, btn.dataset.vimeoTitle, btn)));
     };
 
@@ -1533,7 +1551,7 @@
 
     const closeDisciplineModal = () => {
       stopAllLocalVideos(); disciplineModal.classList.remove('is-open');
-      if (!videoModal.classList.contains('is-open') && (!imageModal || !imageModal.classList.contains('is-open'))) document.body.classList.remove('modal-open');
+      if (!videoModal.classList.contains('is-open') && !imageModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       disciplineGallery.innerHTML = '';
       if (lastDisciplineTrigger && typeof lastDisciplineTrigger.focus === 'function') { lastDisciplineTrigger.focus(); lastDisciplineTrigger = null; }
     };
@@ -1554,7 +1572,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (imageModal && imageModal.classList.contains('is-open')) closeImageModal();
+        if (imageModal.classList.contains('is-open')) closeImageModal();
         else if (videoModal.classList.contains('is-open')) closeVideoModal();
         else if (disciplineModal.classList.contains('is-open')) closeDisciplineModal();
       }
