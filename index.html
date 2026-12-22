@@ -474,46 +474,77 @@
     /* Catálogo de herramientas */
     .tools-catalog {
       margin-top: 1.15rem;
-      padding: 1.25rem 1.35rem;
-      background: var(--c-void);
+      padding: 1.2rem 1.3rem;
+      background: var(--c-surface);
       border: 1px solid var(--line);
       display: grid;
-      gap: 1.15rem;
+      gap: 1.1rem;
+    }
+
+    .tools-catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     .tools-catalog-head {
       font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--c-olive-bright);
       font-weight: 700;
+    }
+
+    .tools-catalog-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .tools-catalog-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem 1.75rem;
+      gap: 1rem 1.5rem;
+    }
+
+    .tools-cat-box {
+      background: var(--c-surface-2);
+      border: 1px solid var(--line);
+      padding: 0.9rem 1rem;
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
     }
 
     .tools-cat-title {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 0.65rem;
+      color: var(--c-ink);
     }
 
     .tools-icon-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.7rem 0.85rem;
+      align-items: flex-start;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 0.35rem;
+      width: 68px;
     }
 
     .tool-tile {
       position: relative;
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
       background: #f5f3f0;
       border: 2px solid #f5f3f0;
       padding: 5px;
@@ -521,13 +552,14 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
       transition: transform 0.22s var(--ease-out), border-color 0.2s var(--ease-out);
     }
 
-    .tool-tile:nth-child(odd) { transform: rotate(-3.5deg); }
-    .tool-tile:nth-child(even) { transform: rotate(3.5deg); }
-    .tool-tile:hover {
+    .tool-card:nth-child(odd) .tool-tile { transform: rotate(-3.5deg); }
+    .tool-card:nth-child(even) .tool-tile { transform: rotate(3.5deg); }
+
+    .tool-card:hover .tool-tile {
       transform: rotate(0deg) translateY(-3px) scale(1.06);
       border-color: var(--c-olive-bright);
       z-index: 2;
@@ -551,6 +583,16 @@
 
     .tool-tile.is-fallback .tool-fallback { display: inline-flex; }
     .tool-tile.is-fallback img { display: none; }
+
+    .tool-name {
+      font-size: 0.7rem;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tool-card:hover .tool-name { color: var(--c-ink); }
 
     .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .panel { background: var(--c-surface); border: 1px solid var(--line); padding: 1.5rem; }
@@ -1067,70 +1109,103 @@
       </div>
 
       <div class="tools-catalog" aria-label="Herramientas catalogadas">
-        <p class="tools-catalog-head">Herramientas</p>
+        <div class="tools-catalog-top">
+          <p class="tools-catalog-head">Herramientas</p>
+          <span class="tools-catalog-sub">Animación · Arte · Guion · IA · Organización</span>
+        </div>
 
         <div class="tools-catalog-grid">
-          <div>
+          <div class="tools-cat-box">
             <p class="tools-cat-title">Animación &amp; 3D</p>
             <div class="tools-icon-row">
-              <span class="tool-tile" title="Toon Boom Harmony">
-                <img src="Toonboom01.png" alt="Toon Boom Harmony" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">TB</span>
-              </span>
-              <span class="tool-tile" title="Autodesk Maya">
-                <img src="MAYA01.png" alt="Autodesk Maya" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">MA</span>
-              </span>
+              <div class="tool-card">
+                <span class="tool-tile" title="Toon Boom Harmony">
+                  <img src="Toonboom01.png" alt="Toon Boom Harmony" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">TB</span>
+                </span>
+                <span class="tool-name">Harmony</span>
+              </div>
+              <div class="tool-card">
+                <span class="tool-tile" title="Autodesk Maya">
+                  <img src="MAYA01.png" alt="Autodesk Maya" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">MA</span>
+                </span>
+                <span class="tool-name">Maya</span>
+              </div>
             </div>
           </div>
 
-          <div>
+          <div class="tools-cat-box">
             <p class="tools-cat-title">Diseño &amp; Ilustración</p>
             <div class="tools-icon-row">
-              <span class="tool-tile" title="Adobe Photoshop">
-                <img src="Photoshop01.png" alt="Adobe Photoshop" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Ps</span>
-              </span>
-              <span class="tool-tile" title="Adobe Illustrator">
-                <img src="adobeillustrator01.png" alt="Adobe Illustrator" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Ai</span>
-              </span>
-              <span class="tool-tile" title="Clip Studio Paint">
-                <img src="Clipstudiopaint01.png" alt="Clip Studio Paint" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">CSP</span>
-              </span>
-              <span class="tool-tile" title="Canva">
-                <img src="CANVA01.png" alt="Canva" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Cn</span>
-              </span>
+              <div class="tool-card">
+                <span class="tool-tile" title="Adobe Photoshop">
+                  <img src="Photoshop01.png" alt="Adobe Photoshop" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Ps</span>
+                </span>
+                <span class="tool-name">Photoshop</span>
+              </div>
+              <div class="tool-card">
+                <span class="tool-tile" title="Adobe Illustrator">
+                  <img src="adobeillustrator01.png" alt="Adobe Illustrator" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Ai</span>
+                </span>
+                <span class="tool-name">Illustrator</span>
+              </div>
+              <div class="tool-card">
+                <span class="tool-tile" title="Clip Studio Paint">
+                  <img src="Clipstudiopaint01.png" alt="Clip Studio Paint" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">CSP</span>
+                </span>
+                <span class="tool-name">Clip Studio</span>
+              </div>
+              <div class="tool-card">
+                <span class="tool-tile" title="Canva">
+                  <img src="CANVA01.png" alt="Canva" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Cn</span>
+                </span>
+                <span class="tool-name">Canva</span>
+              </div>
             </div>
           </div>
 
-          <div>
+          <div class="tools-cat-box">
             <p class="tools-cat-title">Edición &amp; Guion</p>
             <div class="tools-icon-row">
-              <span class="tool-tile" title="Adobe Premiere">
-                <img src="Premiere01.png" alt="Adobe Premiere" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Pr</span>
-              </span>
-              <span class="tool-tile" title="Scenarist">
-                <img src="Scenarist01.png" alt="Scenarist" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Sc</span>
-              </span>
+              <div class="tool-card">
+                <span class="tool-tile" title="Adobe Premiere">
+                  <img src="Premiere01.png" alt="Adobe Premiere" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Pr</span>
+                </span>
+                <span class="tool-name">Premiere</span>
+              </div>
+              <div class="tool-card">
+                <span class="tool-tile" title="Scenarist">
+                  <img src="Scenarist01.png" alt="Scenarist" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Sc</span>
+                </span>
+                <span class="tool-name">Scenarist</span>
+              </div>
             </div>
           </div>
 
-          <div>
+          <div class="tools-cat-box">
             <p class="tools-cat-title">IA &amp; Organización</p>
             <div class="tools-icon-row">
-              <span class="tool-tile" title="Gemini AI">
-                <img src="Gemini01.png" alt="Gemini AI" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Gm</span>
-              </span>
-              <span class="tool-tile" title="Obsidian">
-                <img src="Obisidian01.png" alt="Obsidian" onerror="this.parentElement.classList.add('is-fallback')" />
-                <span class="tool-fallback">Ob</span>
-              </span>
+              <div class="tool-card">
+                <span class="tool-tile" title="Gemini AI">
+                  <img src="Gemini01.png" alt="Gemini AI" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Gm</span>
+                </span>
+                <span class="tool-name">Gemini AI</span>
+              </div>
+              <div class="tool-card">
+                <span class="tool-tile" title="Obsidian">
+                  <img src="Obisidian01.png" alt="Obsidian" onerror="this.parentElement.classList.add('is-fallback')" />
+                  <span class="tool-fallback">Ob</span>
+                </span>
+                <span class="tool-name">Obsidian</span>
+              </div>
             </div>
           </div>
         </div>
