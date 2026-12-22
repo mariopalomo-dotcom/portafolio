@@ -467,11 +467,11 @@
       position: absolute;
       inset: 0;
       background-image: url('CherryFilmsMx_logo.png');
-      background-size: contain;
+      background-size: cover;
       background-repeat: no-repeat;
-      background-position: 18% center;
-      opacity: 0.32;
-      filter: contrast(1.08) brightness(0.95);
+      background-position: center;
+      opacity: 0.72;
+      filter: brightness(1.04) contrast(1.06);
       pointer-events: none;
       z-index: 0;
     }
@@ -479,34 +479,15 @@
     .cherry-logo-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(12, 12, 13, 0.72) 0%, rgba(12, 12, 13, 0.86) 46%, rgba(12, 12, 13, 0.95) 100%);
+      background: linear-gradient(90deg, rgba(12, 12, 13, 0.88) 0%, rgba(12, 12, 13, 0.42) 50%, rgba(12, 12, 13, 0.9) 100%);
       pointer-events: none;
       z-index: 0;
-    }
-
-    .cherry-brand-head {
-      display: flex;
-      align-items: center;
-      gap: 1.15rem;
-      margin-bottom: 0.95rem;
-      flex-wrap: wrap;
-    }
-
-    .cherry-logo-mark {
-      width: 168px;
-      height: 168px;
-      object-fit: contain;
-      background: rgba(7, 7, 8, 0.9);
-      border: 1px solid var(--line-olive);
-      padding: 0.55rem;
-      border-radius: 2px;
-      flex-shrink: 0;
     }
 
     .cherry-box h3 { font-size: 2rem; margin-bottom: 0.65rem; color: var(--c-ink); }
     .cherry-box p { color: var(--muted); font-size: 0.95rem; }
     .cherry-highlights { display: grid; gap: 0.85rem; }
-    .highlight { background: rgba(7, 7, 8, 0.88); border: 1px solid var(--line); padding: 0.95rem 1rem; display: grid; gap: 0.35rem; transition: border-color 0.22s var(--ease-out); }
+    .highlight { background: rgba(12, 12, 13, 0.86); border: 1px solid var(--line); padding: 0.95rem 1rem; display: grid; gap: 0.35rem; transition: border-color 0.22s var(--ease-out); }
     .highlight:hover { border-color: var(--line-olive); }
     .highlight strong { display: block; font-size: 0.94rem; color: var(--c-ink); }
     .highlight span { font-size: 0.83rem; color: var(--muted); }
@@ -888,7 +869,6 @@
       .direction-strip { grid-template-columns: 1fr; }
       .mini-preview-row { grid-template-columns: 1fr; }
       .mini-thumb { width: 100%; max-width: 240px; }
-      .cherry-logo-mark { width: 136px; height: 136px; }
     }
   </style>
 </head>
@@ -1025,13 +1005,8 @@
         <div class="cherry-logo-bg" aria-hidden="true"></div>
         <div class="cherry-logo-overlay" aria-hidden="true"></div>
         <div>
-          <div class="cherry-brand-head">
-            <img src="CherryFilmsMx_logo.png" alt="Logo de CHERRY FILMS MX" class="cherry-logo-mark" onerror="this.style.display='none'" />
-            <div>
-              <p class="step-meta" style="margin-bottom: 0.25rem;">SAS · Obras y desarrollo bajo sello</p>
-              <h3 style="margin-bottom: 0;">CHERRY FILMS MX</h3>
-            </div>
-          </div>
+          <p class="step-meta" style="margin-bottom: 0.25rem;">SAS · Obras y desarrollo bajo sello</p>
+          <h3 style="margin-bottom: 0.65rem;">CHERRY FILMS MX</h3>
           <p>Productora audiovisual fundada por Mario A. Palomo D. Bajo el sello se agrupan los cortos entregados, <strong>The World of Aetheris</strong> y el <strong>cortometraje en proceso (guion)</strong>.</p>
         </div>
 
