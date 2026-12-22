@@ -600,12 +600,12 @@
     .mini-player-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .mini-player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Modal de video + Video difuminado de fondo sin audio (TV LED Hue) */
+    /* Modal de video + contorno blanco pulsante aplicado al reproductor */
     .video-modal {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(6, 6, 7, 0.94);
+      background: rgba(6, 6, 7, 0.92);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -623,21 +623,16 @@
       align-items: center;
     }
 
-    .video-modal-ambient-video {
+    .video-modal-ambient {
       position: absolute;
-      inset: -44px;
-      width: calc(100% + 88px);
-      height: calc(100% + 88px);
-      object-fit: cover;
-      border-radius: 28px;
+      inset: -14px;
+      border-radius: 6px;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.78;
-      filter: blur(58px) saturate(1.9) contrast(1.18) brightness(1.08);
-      transform: scale(1.14);
-      -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 0, 0, 0.95) 48%, rgba(0, 0, 0, 0) 100%);
-      mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 0, 0, 0.95) 48%, rgba(0, 0, 0, 0) 100%);
-      transition: opacity 0.35s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 68%, transparent 100%);
+      filter: blur(22px);
+      opacity: 0.55;
+      animation: hueAmbientPulse 3.2s ease-in-out infinite;
     }
 
     .video-modal-box {
@@ -645,10 +640,40 @@
       z-index: 1;
       width: 100%;
       background: var(--c-void);
-      border: 1px solid var(--c-olive);
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.45),
+        0 0 28px rgba(255, 255, 255, 0.34),
+        0 0 68px rgba(255, 255, 255, 0.18),
+        0 28px 90px rgba(0, 0, 0, 0.82);
       overflow: hidden;
+      animation: huePulseWhite 3.2s ease-in-out infinite;
     }
+
+    @keyframes huePulseWhite {
+      0%, 100% {
+        border-color: rgba(255, 255, 255, 0.55);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.28),
+          0 0 18px rgba(255, 255, 255, 0.2),
+          0 0 42px rgba(255, 255, 255, 0.1),
+          0 28px 90px rgba(0, 0, 0, 0.82);
+      }
+      50% {
+        border-color: rgba(255, 255, 255, 1);
+        box-shadow:
+          0 0 0 2px rgba(255, 255, 255, 0.7),
+          0 0 38px rgba(255, 255, 255, 0.5),
+          0 0 92px rgba(255, 255, 255, 0.28),
+          0 28px 90px rgba(0, 0, 0, 0.82);
+      }
+    }
+
+    @keyframes hueAmbientPulse {
+      0%, 100% { opacity: 0.32; transform: scale(0.99); }
+      50% { opacity: 0.82; transform: scale(1.025); }
+    }
+
     .video-modal-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.85rem 1.15rem; border-bottom: 1px solid var(--line); background: var(--page-bg); }
     .video-modal-title { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--c-ink); }
     .video-modal-close { background: transparent; border: 1px solid var(--line); color: var(--c-ink); width: 34px; height: 34px; border-radius: 2px; font-size: 1rem; cursor: pointer; }
@@ -776,7 +801,8 @@
     @media (prefers-reduced-motion: reduce) {
       #heroCellsCanvas,
       .hero-video-spotlight,
-      .video-modal-ambient-video { animation: none; display: none; }
+      .video-modal-ambient,
+      .video-modal-box { animation: none; }
       .marquee-track, .hero-stagger { animation: none; opacity: 1; transform: none; }
       [data-reveal] { opacity: 1; transform: none; transition: none; }
     }
@@ -1189,10 +1215,10 @@
     </div>
   </aside>
 
-  <!-- Modal grande con video difuminado sin audio por debajo (TV LED Hue) -->
+  <!-- Modal grande con contorno blanco pulsante -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="video-modal-stage" id="videoModalStage">
-      <video class="video-modal-ambient-video" id="videoModalAmbientVideo" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="video-modal-ambient" aria-hidden="true"></div>
       <div class="video-modal-box">
         <div class="video-modal-top">
           <strong class="video-modal-title" id="videoModalTitle">Reproductor</strong>
@@ -1406,7 +1432,7 @@
       }
     }
 
-    // Mini reproductor flotante + Modal de Vimeo con video difuminado sin audio por debajo
+    // Mini reproductor flotante + Modal de Vimeo con contorno blanco pulsante
     const miniPlayer = document.getElementById('miniPlayer');
     const miniPlayerTitle = document.getElementById('miniPlayerTitle');
     const miniPlayerIframe = document.getElementById('miniPlayerIframe');
@@ -1415,39 +1441,12 @@
     const miniPlayerClose = document.getElementById('miniPlayerClose');
 
     const videoModal = document.getElementById('videoModal');
-    const videoModalAmbientVideo = document.getElementById('videoModalAmbientVideo');
     const videoModalTitle = document.getElementById('videoModalTitle');
     const videoModalIframe = document.getElementById('videoModalIframe');
     const videoModalClose = document.getElementById('videoModalClose');
     let lastFocusedTrigger = null;
     let activeVideoId = '';
     let activeVideoTitle = '';
-
-    const ambientVideoById = {
-      '1256591938': 'Secuencia%2001_1.mp4',
-      '1256567103': 'Secuencia%2001_1.mp4',
-      '1256577030': 'Secuencia%2001_1.mp4'
-    };
-
-    const startAmbientVideo = (id, customSrc = '') => {
-      if (!videoModalAmbientVideo || prefersReducedMotion) return;
-      const src = customSrc || ambientVideoById[id] || 'Secuencia%2001_1.mp4';
-      videoModalAmbientVideo.muted = true;
-      videoModalAmbientVideo.defaultMuted = true;
-      videoModalAmbientVideo.volume = 0;
-      if (videoModalAmbientVideo.getAttribute('src') !== src) {
-        videoModalAmbientVideo.src = src;
-        videoModalAmbientVideo.load();
-      }
-      videoModalAmbientVideo.play().catch(() => {});
-    };
-
-    const stopAmbientVideo = () => {
-      if (!videoModalAmbientVideo) return;
-      videoModalAmbientVideo.pause();
-      videoModalAmbientVideo.removeAttribute('src');
-      videoModalAmbientVideo.load();
-    };
 
     const stopAllLocalVideos = () => {
       document.querySelectorAll('#disciplineGallery video, #videoModal video, #miniPlayer video').forEach((vid) => {
@@ -1471,7 +1470,6 @@
       activeVideoId = id;
       activeVideoTitle = title || 'Mini reproductor';
       stopAllLocalVideos();
-      stopAmbientVideo();
       videoModal.classList.remove('is-open');
       resetIframe(videoModalIframe);
       miniPlayerTitle.textContent = activeVideoTitle;
@@ -1481,14 +1479,13 @@
       miniPlayer.classList.add('is-open');
     };
 
-    const openVideoModal = (id, title, triggerEl, ambientSrc = '') => {
+    const openVideoModal = (id, title, triggerEl) => {
       lastFocusedTrigger = triggerEl || document.activeElement;
       activeVideoId = id;
       activeVideoTitle = title || 'Reproductor';
       stopAllLocalVideos();
       closeMiniPlayer();
       resetIframe(videoModalIframe);
-      startAmbientVideo(id, ambientSrc);
       videoModalTitle.textContent = activeVideoTitle;
       videoModalIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=1&autoplay=1&player_id=0&app_id=58479`;
       videoModal.classList.add('is-open');
@@ -1497,7 +1494,6 @@
     };
 
     const closeVideoModal = () => {
-      stopAmbientVideo();
       videoModal.classList.remove('is-open');
       if (!disciplineModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       resetIframe(videoModalIframe);
