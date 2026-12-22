@@ -600,7 +600,7 @@
     .mini-player-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .mini-player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Modal de video + Ambient Mode (Hue / YouTube) */
+    /* Modal de video + Ambient Mode 4 cuadrantes (Hue / YouTube) */
     .video-modal {
       position: fixed;
       inset: 0;
@@ -625,24 +625,19 @@
 
     .video-modal-ambient {
       position: absolute;
-      inset: -42px;
-      border-radius: 28px;
+      inset: -64px;
+      border-radius: 32px;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.72;
-      filter: blur(68px) saturate(1.45);
+      opacity: 0.92;
+      filter: blur(54px) saturate(1.9) contrast(1.15);
       background:
-        radial-gradient(circle at 20% 25%, var(--amb-1, rgba(143, 163, 74, 0.85)), transparent 52%),
-        radial-gradient(circle at 82% 28%, var(--amb-2, rgba(72, 118, 92, 0.78)), transparent 54%),
-        radial-gradient(circle at 50% 85%, var(--amb-3, rgba(183, 203, 110, 0.65)), transparent 56%);
-      animation: ambientPulse 7s ease-in-out infinite alternate;
-      transition: background 0.6s ease, opacity 0.4s ease;
-    }
-
-    @keyframes ambientPulse {
-      0% { transform: scale(0.98) translate3d(0, 0, 0); opacity: 0.62; }
-      50% { transform: scale(1.03) translate3d(0, -4px, 0); opacity: 0.82; }
-      100% { transform: scale(1.0) translate3d(0, 4px, 0); opacity: 0.68; }
+        radial-gradient(ellipse 46% 36% at 14% 18%, var(--hue-tl, rgba(143, 163, 74, 0.95)), transparent 70%),
+        radial-gradient(ellipse 46% 36% at 86% 18%, var(--hue-tr, rgba(72, 118, 92, 0.9)), transparent 70%),
+        radial-gradient(ellipse 46% 38% at 16% 84%, var(--hue-bl, rgba(183, 203, 110, 0.85)), transparent 72%),
+        radial-gradient(ellipse 46% 38% at 84% 84%, var(--hue-br, rgba(58, 92, 112, 0.88)), transparent 72%);
+      transform: translate3d(var(--hue-x, 0px), var(--hue-y, 0px), 0) scale(var(--hue-scale, 1.04));
+      transition: opacity 0.35s ease;
     }
 
     .video-modal-box {
@@ -1194,7 +1189,7 @@
     </div>
   </aside>
 
-  <!-- Modal grande con Ambient Mode (Hue / YouTube) -->
+  <!-- Modal grande con Ambient Mode 4 cuadrantes (Hue / YouTube) -->
   <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
     <div class="video-modal-stage" id="videoModalStage">
       <div class="video-modal-ambient" aria-hidden="true"></div>
@@ -1411,7 +1406,7 @@
       }
     }
 
-    // Mini reproductor flotante + Modal de Vimeo con Ambient Mode (sin doble audio)
+    // Mini reproductor flotante + Modal de Vimeo con Ambient Mode 4 cuadrantes (sin doble audio)
     const miniPlayer = document.getElementById('miniPlayer');
     const miniPlayerTitle = document.getElementById('miniPlayerTitle');
     const miniPlayerIframe = document.getElementById('miniPlayerIframe');
@@ -1428,17 +1423,57 @@
     let activeVideoId = '';
     let activeVideoTitle = '';
 
-    const ambientPalettes = {
-      '1256591938': ['rgba(143, 163, 74, 0.88)', 'rgba(66, 110, 96, 0.80)', 'rgba(183, 203, 110, 0.62)'],
-      '1256567103': ['rgba(183, 203, 110, 0.82)', 'rgba(143, 163, 74, 0.78)', 'rgba(92, 108, 42, 0.72)'],
-      '1256577030': ['rgba(116, 148, 86, 0.85)', 'rgba(58, 92, 112, 0.75)', 'rgba(168, 192, 104, 0.65)']
+    const hueZonesByVideo = {
+      '1256591938': [
+        ['rgba(154, 176, 92, 0.95)', 'rgba(92, 128, 86, 0.9)', 'rgba(42, 62, 54, 0.88)', 'rgba(183, 203, 110, 0.82)'],
+        ['rgba(110, 142, 98, 0.9)', 'rgba(176, 194, 118, 0.92)', 'rgba(54, 78, 72, 0.86)', 'rgba(130, 152, 74, 0.88)']
+      ],
+      '1256567103': [
+        ['rgba(183, 203, 110, 0.95)', 'rgba(143, 163, 74, 0.9)', 'rgba(112, 126, 48, 0.85)', 'rgba(214, 224, 148, 0.85)']
+      ],
+      '1256577030': [
+        ['rgba(116, 148, 86, 0.92)', 'rgba(58, 92, 112, 0.92)', 'rgba(168, 192, 104, 0.84)', 'rgba(44, 68, 88, 0.9)']
+      ]
     };
 
-    const applyAmbientPalette = (id) => {
-      const [c1, c2, c3] = ambientPalettes[id] || ['rgba(143, 163, 74, 0.85)', 'rgba(72, 118, 92, 0.75)', 'rgba(183, 203, 110, 0.6)'];
-      videoModalStage.style.setProperty('--amb-1', c1);
-      videoModalStage.style.setProperty('--amb-2', c2);
-      videoModalStage.style.setProperty('--amb-3', c3);
+    let hueTimer = null;
+
+    const stopHueReactive = () => {
+      if (hueTimer) {
+        clearInterval(hueTimer);
+        hueTimer = null;
+      }
+      videoModalStage.style.setProperty('--hue-x', '0px');
+      videoModalStage.style.setProperty('--hue-y', '0px');
+      videoModalStage.style.setProperty('--hue-scale', '1');
+    };
+
+    const startHueReactive = (id) => {
+      stopHueReactive();
+      const frames = hueZonesByVideo[id] || [
+        ['rgba(143, 163, 74, 0.92)', 'rgba(72, 118, 92, 0.88)', 'rgba(183, 203, 110, 0.82)', 'rgba(58, 92, 112, 0.85)']
+      ];
+      let step = 0;
+
+      const applyFrame = () => {
+        const [tl, tr, bl, br] = frames[step % frames.length];
+        const angle = step * 0.85;
+        const dx = (Math.cos(angle) * 14).toFixed(1);
+        const dy = (Math.sin(angle * 1.3) * 10).toFixed(1);
+        const scale = (1.03 + Math.sin(angle * 0.7) * 0.04).toFixed(3);
+
+        videoModalStage.style.setProperty('--hue-tl', tl);
+        videoModalStage.style.setProperty('--hue-tr', tr);
+        videoModalStage.style.setProperty('--hue-bl', bl);
+        videoModalStage.style.setProperty('--hue-br', br);
+        videoModalStage.style.setProperty('--hue-x', `${dx}px`);
+        videoModalStage.style.setProperty('--hue-y', `${dy}px`);
+        videoModalStage.style.setProperty('--hue-scale', scale);
+        step += 1;
+      };
+
+      applyFrame();
+      hueTimer = setInterval(applyFrame, 1800);
     };
 
     const stopAllLocalVideos = () => {
@@ -1463,6 +1498,7 @@
       activeVideoId = id;
       activeVideoTitle = title || 'Mini reproductor';
       stopAllLocalVideos();
+      stopHueReactive();
       videoModal.classList.remove('is-open');
       resetIframe(videoModalIframe);
       miniPlayerTitle.textContent = activeVideoTitle;
@@ -1479,7 +1515,7 @@
       stopAllLocalVideos();
       closeMiniPlayer();
       resetIframe(videoModalIframe);
-      applyAmbientPalette(id);
+      startHueReactive(id);
       videoModalTitle.textContent = activeVideoTitle;
       videoModalIframe.src = `https://player.vimeo.com/video/${id}?badge=0&autopause=1&autoplay=1&player_id=0&app_id=58479`;
       videoModal.classList.add('is-open');
@@ -1488,6 +1524,7 @@
     };
 
     const closeVideoModal = () => {
+      stopHueReactive();
       videoModal.classList.remove('is-open');
       if (!disciplineModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       resetIframe(videoModalIframe);
