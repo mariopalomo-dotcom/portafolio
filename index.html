@@ -173,7 +173,7 @@
       background: rgba(143, 163, 74, 0.1);
     }
 
-    /* Hero: ÚNICA sección con cuadrícula + video Secuencia 01_1.mp4 reactivo al cursor */
+    /* Hero */
     .hero {
       min-height: calc(100svh - 92px);
       padding: 2.5rem 0;
@@ -245,7 +245,6 @@
     .hero > .wrap { position: relative; z-index: 4; width: 100%; }
     .hero-top { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 2rem; align-items: center; }
 
-    /* Entrada escalonada del hero */
     .hero-stagger {
       opacity: 0;
       transform: translateY(18px);
@@ -392,7 +391,6 @@
     .marquee-track span:nth-child(odd) { color: var(--c-ink); }
     @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* Revelado al hacer scroll */
     [data-reveal] {
       opacity: 0;
       transform: translateY(22px);
@@ -492,11 +490,28 @@
     .script-lines { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; color: var(--c-ink); background: var(--c-void); border: 1px solid var(--line); padding: 1rem; display: grid; gap: 0.45rem; }
     .script-lines .dim { color: var(--muted); }
 
-    /* Disciplinas */
+    /* Disciplinas interactivas */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .service-item { background: var(--c-surface); padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; transition: background 0.22s var(--ease-out), transform 0.25s var(--ease-out); }
-    .service-item:hover { background: var(--c-surface-2); transform: translateY(-2px); }
+    .service-item {
+      background: var(--c-surface);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border: 0;
+      text-align: left;
+      color: var(--c-ink);
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.22s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+    .service-item:hover,
+    .service-item:focus-visible { background: var(--c-surface-2); transform: translateY(-2px); outline: 1px solid var(--c-olive); outline-offset: -1px; }
+    .service-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .service-num { font-size: 0.76rem; color: var(--c-olive); font-weight: 700; letter-spacing: 0.16em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .service-cta { font-size: 0.7rem; color: var(--c-olive-bright); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
     .service-item h3 { font-size: 1.35rem; color: var(--c-ink); }
     .service-item p { font-size: 0.86rem; color: var(--muted); }
 
@@ -532,7 +547,7 @@
     .card-expand-btn:hover,
     .card-mini-btn:hover { border-color: var(--c-olive); background: var(--c-olive); color: #0c0c0d; }
 
-    /* Mini reproductor flotante en la esquina */
+    /* Mini reproductor flotante */
     .mini-player {
       position: fixed;
       right: 1.15rem;
@@ -585,7 +600,7 @@
     .mini-player-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .mini-player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Modal */
+    /* Modal de video */
     .video-modal { position: fixed; inset: 0; z-index: 100; background: rgba(6, 6, 7, 0.92); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1.25rem; }
     .video-modal.is-open { display: flex; animation: modalFade 0.22s var(--ease-out); }
     @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
@@ -598,6 +613,91 @@
     .video-modal-frame { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     .video-modal-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
+    /* Modal de galería por disciplina */
+    .discipline-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(6, 6, 7, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .discipline-modal.is-open { display: flex; animation: modalFade 0.22s var(--ease-out); }
+
+    .discipline-modal-box {
+      width: min(1040px, 100%);
+      max-height: 90svh;
+      background: var(--c-void);
+      border: 1px solid var(--c-olive);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .discipline-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--page-bg);
+    }
+
+    .discipline-modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 0.25rem; }
+
+    .discipline-modal-tabs {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--c-surface);
+      flex-wrap: wrap;
+    }
+
+    .discipline-gallery {
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      background: var(--c-surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-media {
+      aspect-ratio: 16 / 10;
+      background: #000;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-media img,
+    .gallery-media video,
+    .gallery-media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-body { padding: 0.95rem; display: grid; gap: 0.35rem; }
+    .gallery-type { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--c-olive-bright); font-weight: 700; }
+    .gallery-body h4 { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--c-ink); }
+    .gallery-body p { font-size: 0.82rem; color: var(--muted); }
+    .gallery-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.35rem; }
+
     /* Carta y tarjeta giratoria */
     .letter-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 2rem; align-items: center; }
     .letter-box { background: var(--c-surface); border: 1px solid var(--line); border-left: 2px solid var(--c-olive); padding: 1.5rem; display: grid; gap: 0.8rem; font-size: 0.94rem; color: var(--muted); }
@@ -607,7 +707,6 @@
     .flip-card.is-flipped { transform: rotateY(180deg); }
     .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-strong); overflow: hidden; }
 
-    /* Frente de tarjeta con buttelfly.jpg + lectura limpia */
     .face.front {
       background:
         linear-gradient(90deg, rgba(7, 7, 8, 0.78) 0%, rgba(7, 7, 8, 0.42) 52%, rgba(29, 34, 18, 0.48) 100%),
@@ -884,14 +983,14 @@
     <div class="wrap" data-reveal>
       <div class="sec-head"><div><p class="kicker">Capacidades</p><h2>Disciplinas numeradas</h2></div></div>
       <div class="services-grid">
-        <article class="service-item"><span class="service-num">01</span><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></article>
-        <article class="service-item"><span class="service-num">02</span><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></article>
-        <article class="service-item"><span class="service-num">03</span><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></article>
-        <article class="service-item"><span class="service-num">04</span><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></article>
-        <article class="service-item"><span class="service-num">05</span><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></article>
-        <article class="service-item"><span class="service-num">06</span><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></article>
-        <article class="service-item"><span class="service-num">07</span><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></article>
-        <article class="service-item"><span class="service-num">08</span><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></article>
+        <button type="button" class="service-item" data-discipline="direccion"><div class="service-top"><span class="service-num">01</span><span class="service-cta">Galería ↗</span></div><h3>Dirección Creativa</h3><p>Visión estética, concepto y rumbo artístico.</p></button>
+        <button type="button" class="service-item" data-discipline="fondos"><div class="service-top"><span class="service-num">02</span><span class="service-cta">Galería ↗</span></div><h3>Fondos (BGs)</h3><p>Escenarios, atmósfera y continuidad.</p></button>
+        <button type="button" class="service-item" data-discipline="rigging"><div class="service-top"><span class="service-num">03</span><span class="service-cta">Galería ↗</span></div><h3>Rigging 2D</h3><p>Sistemas Cut-Out y Puppet en Harmony.</p></button>
+        <button type="button" class="service-item" data-discipline="storyboard"><div class="service-top"><span class="service-num">04</span><span class="service-cta">Galería ↗</span></div><h3>Storyboard</h3><p>Ritmo, encuadres y narrativa visual.</p></button>
+        <button type="button" class="service-item" data-discipline="identidad"><div class="service-top"><span class="service-num">05</span><span class="service-cta">Galería ↗</span></div><h3>Identidad</h3><p>Logos, banners, GIFs y sistemas.</p></button>
+        <button type="button" class="service-item" data-discipline="maya"><div class="service-top"><span class="service-num">06</span><span class="service-cta">Galería ↗</span></div><h3>3D Maya</h3><p>Modelado base y renders técnicos.</p></button>
+        <button type="button" class="service-item" data-discipline="edicion"><div class="service-top"><span class="service-num">07</span><span class="service-cta">Galería ↗</span></div><h3>Edición &amp; Video</h3><p>Piezas para redes, TV y promos.</p></button>
+        <button type="button" class="service-item" data-discipline="cinematografia"><div class="service-top"><span class="service-num">08</span><span class="service-cta">Galería ↗</span></div><h3>Cinematografía</h3><p>Bases de producción · CANACINE SLP.</p></button>
       </div>
     </div>
   </section>
@@ -1009,6 +1108,26 @@
     </div>
   </section>
 
+  <!-- Modal de galería por disciplina -->
+  <div class="discipline-modal" id="disciplineModal" role="dialog" aria-modal="true" aria-labelledby="disciplineModalTitle">
+    <div class="discipline-modal-box">
+      <div class="discipline-modal-top">
+        <div>
+          <span class="step-meta" id="disciplineModalCode">DISCIPLINA</span>
+          <h3 id="disciplineModalTitle" style="font-size: 1.5rem;">Galería</h3>
+          <p class="discipline-modal-sub" id="disciplineModalDesc"></p>
+        </div>
+        <button type="button" class="video-modal-close" id="disciplineModalClose" aria-label="Cerrar galería">✕</button>
+      </div>
+      <div class="discipline-modal-tabs" role="tablist" aria-label="Filtrar medios de la disciplina">
+        <button type="button" class="filter-btn active" data-media-filter="all">Todo</button>
+        <button type="button" class="filter-btn" data-media-filter="image">Imágenes</button>
+        <button type="button" class="filter-btn" data-media-filter="video">Videos</button>
+      </div>
+      <div class="discipline-gallery" id="disciplineGallery"></div>
+    </div>
+  </div>
+
   <!-- Mini reproductor flotante -->
   <aside class="mini-player" id="miniPlayer" aria-label="Mini reproductor de video">
     <div class="mini-player-bar">
@@ -1107,7 +1226,6 @@
     }, { passive: true });
     updateScrollLine();
 
-    // Revelado suave por intersección
     const revealEls = document.querySelectorAll('[data-reveal]');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -1124,7 +1242,6 @@
       revealEls.forEach((el) => observer.observe(el));
     }
 
-    // Cuadrícula reactiva por celda + iluminación de Secuencia 01_1.mp4 al cursor solo en el hero
     const hero = document.getElementById('inicio');
     const canvas = document.getElementById('heroCellsCanvas');
     const heroVideoBase = document.querySelector('.hero-video-base');
@@ -1201,12 +1318,8 @@
           const col = Math.floor((clientX - rect.left) / CELL);
           const row = Math.floor((clientY - rect.top) / CELL);
           const offsets = [
-            [0, 0, 1],
-            [1, 0, 0.55],
-            [-1, 0, 0.45],
-            [0, 1, 0.5],
-            [0, -1, 0.4],
-            [1, 1, 0.32]
+            [0, 0, 1], [1, 0, 0.55], [-1, 0, 0.45],
+            [0, 1, 0.5], [0, -1, 0.4], [1, 1, 0.32]
           ];
           for (const [dc, dr, strength] of offsets) {
             const c = col + dc;
@@ -1222,24 +1335,17 @@
           const w = hero.clientWidth;
           const h = hero.clientHeight;
           ctx.clearRect(0, 0, w, h);
-
           let hasActive = false;
           for (const [key, cell] of litCells.entries()) {
-            if (cell.alpha <= 0.015) {
-              litCells.delete(key);
-              continue;
-            }
+            if (cell.alpha <= 0.015) { litCells.delete(key); continue; }
             hasActive = true;
             const x = cell.col * CELL;
             const y = cell.row * CELL;
-
             ctx.fillStyle = `rgba(143, 163, 74, ${cell.alpha * 0.18})`;
             ctx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
-
             ctx.strokeStyle = `rgba(183, 203, 110, ${cell.alpha * 0.85})`;
             ctx.lineWidth = 1;
             ctx.strokeRect(x + 0.5, y + 0.5, CELL - 1, CELL - 1);
-
             cell.alpha *= 0.91;
           }
           rafId = hasActive ? requestAnimationFrame(draw) : null;
@@ -1298,13 +1404,185 @@
 
     const closeVideoModal = () => {
       videoModal.classList.remove('is-open');
-      document.body.classList.remove('modal-open');
+      if (!disciplineModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
       videoModalIframe.src = '';
       if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
         lastFocusedTrigger.focus();
         lastFocusedTrigger = null;
       }
     };
+
+    // Galería por disciplina (01 - 08)
+    const disciplineData = {
+      direccion: {
+        code: '01 · DIRECCIÓN CREATIVA',
+        title: 'Dirección Creativa',
+        desc: 'Visión estética, concepto, dirección de equipos y entregas bajo CHERRY FILMS MX.',
+        items: [
+          { type: 'video', vimeoId: '1256591938', title: 'Documental FRAME 2026', note: 'Dirección del equipo y coproducción (UTMSLP & CEART SLP).' },
+          { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Biblia Visual · Aetheris', note: 'Sistema cartográfico y dirección de arte.' },
+          { type: 'image', src: 'buttelfly.jpg', title: 'Estudio de luz y color', note: 'Referencia cromática para piezas editoriales.' }
+        ]
+      },
+      fondos: {
+        code: '02 · FONDOS (BGs)',
+        title: 'Fondos (BGs)',
+        desc: 'Escenarios, atmósfera, profundidad y continuidad visual.',
+        items: [
+          { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Mapa & Territorio Aetheris', note: 'Diseño de entornos industriales y fantasía.' },
+          { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Secuencia 01_1 · Atmósfera', note: 'Prueba de movimiento y lectura de plano.' }
+        ]
+      },
+      rigging: {
+        code: '03 · RIGGING 2D',
+        title: 'Rigging 2D',
+        desc: 'Sistemas Cut-Out y Puppet en Toon Boom Harmony.',
+        items: [
+          { type: 'video', vimeoId: '1256577030', title: 'Piloto Fundación ELIC (2026)', note: 'Aplicación de pipeline 2D y control de personajes.' },
+          { type: 'image', src: 'xdperfil%20copia%20sin%20ruido.jpg', title: 'Turnaround / Referencia', note: 'Limpieza de trazo y proporción base.' }
+        ]
+      },
+      storyboard: {
+        code: '04 · STORYBOARD',
+        title: 'Storyboard',
+        desc: 'Ritmo, encuadres, continuidad y narrativa visual.',
+        items: [
+          { type: 'video', vimeoId: '1256567103', title: 'Mini Corto FRAME 2026', note: 'Secuencia narrativa y montaje de tiempos.' },
+          { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Bloqueo de escena', note: 'Composición y ejes de cámara.' }
+        ]
+      },
+      identidad: {
+        code: '05 · IDENTIDAD',
+        title: 'Identidad',
+        desc: 'Logos, banners, tarjetas, GIFs y sistemas visuales.',
+        items: [
+          { type: 'image', src: 'buttelfly.jpg', title: 'Tarjeta / Portada Oliva', note: 'Sistema gráfico para CHERRY FILMS MX.' },
+          { type: 'image', src: 'xdperfil%20copia%20sin%20ruido.jpg', title: 'Presencia de marca', note: 'Dirección de retrato y coherencia editorial.' }
+        ]
+      },
+      maya: {
+        code: '06 · 3D MAYA',
+        title: '3D Maya',
+        desc: 'Modelado base, layout y renders técnicos.',
+        items: [
+          { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Pase de cámara / Layout', note: 'Bloqueo espacial y lectura de volumen.' },
+          { type: 'image', src: 'Map%20Preview%20TOA.jpg', title: 'Referencia de superficie', note: 'Texturas y contraste para integración.' }
+        ]
+      },
+      edicion: {
+        code: '07 · EDICIÓN & VIDEO',
+        title: 'Edición & Video',
+        desc: 'Piezas para festivales, redes, TV y promos.',
+        items: [
+          { type: 'video', vimeoId: '1256591938', title: 'Corte Documental FRAME 2026', note: 'Ritmo documental y mezcla final.' },
+          { type: 'video', vimeoId: '1256567103', title: 'Edición Mini Corto FRAME', note: 'Montaje ágil para festival.' }
+        ]
+      },
+      cinematografia: {
+        code: '08 · CINEMATOGRAFÍA',
+        title: 'Cinematografía',
+        desc: 'Bases de producción cinematográfica · CANACINE SLP.',
+        items: [
+          { type: 'video', vimeoId: '1256577030', title: 'Puesta en escena · Piloto ELIC', note: 'Encuadre, intención dramática y cierre.' },
+          { type: 'image', src: 'buttelfly.jpg', title: 'Estudio de iluminación', note: 'Relación luces/sombras en tono oliva.' }
+        ]
+      }
+    };
+
+    const disciplineModal = document.getElementById('disciplineModal');
+    const disciplineModalCode = document.getElementById('disciplineModalCode');
+    const disciplineModalTitle = document.getElementById('disciplineModalTitle');
+    const disciplineModalDesc = document.getElementById('disciplineModalDesc');
+    const disciplineModalClose = document.getElementById('disciplineModalClose');
+    const disciplineGallery = document.getElementById('disciplineGallery');
+    const disciplineTabs = document.querySelectorAll('[data-media-filter]');
+
+    let currentDisciplineKey = 'direccion';
+    let currentMediaFilter = 'all';
+    let lastDisciplineTrigger = null;
+
+    const renderDisciplineGallery = () => {
+      const data = disciplineData[currentDisciplineKey];
+      if (!data) return;
+
+      disciplineModalCode.textContent = data.code;
+      disciplineModalTitle.textContent = data.title;
+      disciplineModalDesc.textContent = data.desc;
+
+      const filtered = data.items.filter((item) => currentMediaFilter === 'all' || item.type === currentMediaFilter);
+      disciplineGallery.innerHTML = filtered.map((item) => {
+        let mediaHtml = '';
+        let actionHtml = '';
+
+        if (item.type === 'video' && item.vimeoId) {
+          mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+          actionHtml = `
+            <button type="button" class="mini-open-btn" data-mini-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Mini reproductor</button>
+            <button type="button" class="card-expand-btn" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Modal grande</button>
+          `;
+        } else if (item.type === 'video' && item.localVideo) {
+          mediaHtml = `<video src="${item.localVideo}" controls muted playsinline preload="metadata"></video>`;
+        } else {
+          mediaHtml = `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
+        }
+
+        return `
+          <article class="gallery-item">
+            <div class="gallery-media">${mediaHtml}</div>
+            <div class="gallery-body">
+              <span class="gallery-type">${item.type === 'video' ? 'Video' : 'Imagen'}</span>
+              <h4>${item.title}</h4>
+              <p>${item.note}</p>
+              ${actionHtml ? `<div class="gallery-actions">${actionHtml}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      disciplineGallery.querySelectorAll('[data-mini-vimeo-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openMiniPlayer(btn.dataset.miniVimeoId, btn.dataset.vimeoTitle));
+      });
+      disciplineGallery.querySelectorAll('[data-vimeo-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openVideoModal(btn.dataset.vimeoId, btn.dataset.vimeoTitle, btn));
+      });
+    };
+
+    const openDisciplineModal = (key, triggerEl) => {
+      if (!disciplineData[key]) return;
+      lastDisciplineTrigger = triggerEl || document.activeElement;
+      currentDisciplineKey = key;
+      currentMediaFilter = 'all';
+      disciplineTabs.forEach((t) => t.classList.toggle('active', t.dataset.mediaFilter === 'all'));
+      renderDisciplineGallery();
+      disciplineModal.classList.add('is-open');
+      document.body.classList.add('modal-open');
+      disciplineModalClose.focus();
+    };
+
+    const closeDisciplineModal = () => {
+      disciplineModal.classList.remove('is-open');
+      if (!videoModal.classList.contains('is-open')) document.body.classList.remove('modal-open');
+      disciplineGallery.innerHTML = '';
+      if (lastDisciplineTrigger && typeof lastDisciplineTrigger.focus === 'function') {
+        lastDisciplineTrigger.focus();
+        lastDisciplineTrigger = null;
+      }
+    };
+
+    document.querySelectorAll('.service-item[data-discipline]').forEach((btn) => {
+      btn.addEventListener('click', () => openDisciplineModal(btn.dataset.discipline, btn));
+    });
+
+    disciplineTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentMediaFilter = tab.dataset.mediaFilter;
+        disciplineTabs.forEach((t) => t.classList.toggle('active', t === tab));
+        renderDisciplineGallery();
+      });
+    });
+
+    disciplineModalClose.addEventListener('click', closeDisciplineModal);
+    disciplineModal.addEventListener('click', (e) => { if (e.target === disciplineModal) closeDisciplineModal(); });
 
     document.querySelectorAll('[data-mini-vimeo-id]').forEach((el) => {
       el.addEventListener('click', () => {
@@ -1334,9 +1612,14 @@
     miniPlayerClose.addEventListener('click', closeMiniPlayer);
     videoModalClose.addEventListener('click', closeVideoModal);
     videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && videoModal.classList.contains('is-open')) closeVideoModal(); });
 
-    // Copiar correo
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (videoModal.classList.contains('is-open')) closeVideoModal();
+        else if (disciplineModal.classList.contains('is-open')) closeDisciplineModal();
+      }
+    });
+
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyStatus = document.getElementById('copyStatus');
     const emailValue = 'artemisdiartstudio@gmail.com';
@@ -1349,10 +1632,9 @@
       setTimeout(() => { copyEmailBtn.textContent = 'Copiar correo'; }, 2400);
     });
 
-    // Filtros
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const filter = btn.dataset.filter;
         document.querySelectorAll('.card').forEach((card) => {
@@ -1361,7 +1643,6 @@
       });
     });
 
-    // Tarjeta giratoria
     const card = document.getElementById('bizCard');
     card.addEventListener('click', (e) => { if (e.target.closest('a')) return; card.classList.toggle('is-flipped'); });
     card.addEventListener('keydown', (e) => {
