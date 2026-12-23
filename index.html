@@ -1337,9 +1337,7 @@
       ]},
       maya: { code: '06 · 3D MAYA', title: '3D Maya', desc: 'Modelado base, layout y renders técnicos.', items: [
         { type: 'video', vimeoId: '1165044102', title: '3D Maya · Pieza 01', note: 'Modelado, bloqueo espacial y avance en Autodesk Maya.' },
-        { type: 'video', vimeoId: '1257470107', title: '3D Maya · Pieza 02', note: 'Render técnico y presentación de escena en Autodesk Maya.' },
-        { type: 'video', localVideo: 'Secuencia%2001_1.mp4', title: 'Pase de cámara / Layout', note: 'Bloqueo espacial y lectura de volumen.' },
-        { type: 'image', artKey: 'map', title: 'Referencia de superficie', note: 'Texturas y contraste para integración.' }
+        { type: 'video', vimeoId: '1257470107', title: '3D Maya · Pieza 02', note: 'Render técnico y presentación de escena en Autodesk Maya.' }
       ]},
       edicion: { code: '07 · EDICIÓN & VIDEO', title: 'Edición & Video', desc: 'Piezas para festivales, redes, TV y promos.', items: [
         { type: 'video', vimeoId: '1256591938', title: 'Corte Documental FRAME 2026', note: 'Ritmo documental y mezcla final.' },
@@ -1489,18 +1487,20 @@
         const caption = document.createElement('div');
         caption.className = 'service-hover-caption';
 
-        const firstLocalVideo = data.items.find((it) => it.type === 'video' && it.localVideo);
+        const previewVideoSrc = key === 'maya'
+          ? 'Scenery_Camera_Tour_Frame2026.mp4'
+          : (data.items.find((it) => it.type === 'video' && it.localVideo)?.localVideo || '');
         const firstArt = data.items.find((it) => it.type === 'image' && it.artKey);
         const firstImg = data.items.find((it) => it.type === 'image' && it.src);
         let videoEl = null;
 
-        if (firstLocalVideo) {
+        if (previewVideoSrc) {
           videoEl = document.createElement('video');
-          videoEl.src = firstLocalVideo.localVideo;
+          videoEl.src = previewVideoSrc;
           videoEl.muted = true; videoEl.loop = true; videoEl.playsInline = true; videoEl.preload = 'none';
           lockFullscreen(videoEl);
           preview.appendChild(videoEl);
-          caption.innerHTML = `<strong>▶ Vista previa</strong><span>${firstLocalVideo.title}</span>`;
+          caption.innerHTML = `<strong>▶ Vista previa</strong><span>${key === 'maya' ? '3D Maya · Preview' : 'Vista previa'}</span>`;
         } else if (firstArt || firstImg) {
           const c = document.createElement('canvas');
           c.width = 640; c.height = 360;
