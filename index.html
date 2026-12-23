@@ -43,12 +43,12 @@
     .scroll-line { height: 100%; width: 0; background: var(--c-olive-bright); transition: width 0.08s linear; }
 
     nav { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(11, 11, 12, 0.86); border-bottom: 1px solid var(--line); }
-    .nav-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.75rem; min-height: 60px; padding: 0.45rem 0; }
+    .nav-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 60px; padding: 0.45rem 0; }
     .brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; justify-self: start; }
     .brand span { color: var(--c-olive-bright); }
 
-    .nav-pill { position: relative; display: flex; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem; justify-self: center; }
-    .nav-indicator { position: absolute; top: 0.22rem; left: 0; height: calc(100% - 0.44rem); border-radius: 999px; background: var(--c-olive); transition: transform 0.32s var(--ease-out), width 0.32s var(--ease-out); pointer-events: none; z-index: 0; }
+    .nav-pill { position: relative; display: flex; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem; justify-self: center; max-width: 100%; overflow: hidden; }
+    .nav-indicator { position: absolute; top: 0.22rem; left: 0; height: calc(100% - 0.44rem); border-radius: 999px; background: var(--c-olive); transition: transform 0.32s var(--ease-out), width 0.32s var(--ease-out); pointer-events: none; z-index: 0; will-change: transform, width; }
     .nav-links { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.1rem; }
     .nav-item { position: relative; }
     .nav-links > .nav-item > a { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0.72rem; border-radius: 999px; font-size: 0.79rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color 0.2s ease; }
@@ -124,21 +124,21 @@
     .metric strong { display: block; font-family: 'Syne', sans-serif; font-size: 1.8rem; color: var(--c-olive-bright); }
     .metric span { font-size: 0.8rem; color: var(--muted); }
 
-    .tools-catalog { margin-top: 1.8rem; background: var(--c-surface); border: 1px solid var(--line); padding: 1.15rem; }
-    .tools-catalog-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.95rem; }
+    .tools-catalog { margin-top: 1.8rem; background: var(--c-surface); border: 1px solid var(--line); padding: 1.15rem 1.25rem; }
+    .tools-catalog-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
     .tools-catalog-head { font-family: 'Syne', sans-serif; font-size: 1rem; }
     .tools-catalog-sub { font-size: 0.76rem; color: var(--muted); }
-    .tools-catalog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
-    .tools-cat-box { background: var(--page-bg); border: 1px solid var(--line); padding: 0.8rem; }
-    .tools-cat-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.65rem; }
-    .tools-icon-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .tool-card { display: grid; justify-items: center; gap: 0.25rem; width: 56px; }
-    .tool-tile { position: relative; width: 42px; height: 42px; display: grid; place-items: center; background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; }
-    .tool-tile img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
-    .tool-fallback { display: none; font-size: 0.7rem; font-weight: 700; color: var(--c-olive-bright); }
+    .tools-catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; align-items: stretch; }
+    .tools-cat-box { background: var(--page-bg); border: 1px solid var(--line); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+    .tools-cat-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 0.1rem; }
+    .tools-icon-row { display: flex; flex-wrap: wrap; gap: 0.7rem 0.85rem; align-items: flex-start; }
+    .tool-card { display: grid; justify-items: center; gap: 0.35rem; width: 68px; }
+    .tool-tile { position: relative; width: 48px; height: 48px; display: grid; place-items: center; background: #f4f3ef; border: 1px solid rgba(11, 11, 12, 0.16); border-radius: 4px; overflow: hidden; }
+    .tool-tile img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .tool-fallback { display: none; font-size: 0.7rem; font-weight: 700; color: #0b0b0c; }
     .tool-tile.is-fallback img { display: none; }
     .tool-tile.is-fallback .tool-fallback { display: block; }
-    .tool-name { font-size: 0.68rem; color: var(--muted); text-align: center; }
+    .tool-name { font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.2; }
 
     .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .panel { background: var(--c-surface); border: 1px solid var(--line); padding: 1.45rem; }
@@ -156,9 +156,10 @@
     .service-cta { font-size: 0.72rem; color: var(--muted); }
     .service-item p { font-size: 0.84rem; color: var(--muted); }
     .service-hover-preview { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s var(--ease-out); pointer-events: none; z-index: 1; }
-    .service-item:hover .service-hover-preview { opacity: 0.34; }
+    .service-item:hover .service-hover-preview,
+    .service-item:focus-visible .service-hover-preview { opacity: 0.3; }
     .service-hover-preview video, .service-hover-preview canvas { width: 100%; height: 100%; object-fit: cover; }
-    .service-hover-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,0.5), rgba(11,11,12,0.92)); }
+    .service-hover-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,0.58) 0%, rgba(11,11,12,0.92) 100%); }
     .service-hover-caption { position: relative; z-index: 3; margin-top: 0.65rem; font-size: 0.7rem; color: var(--c-olive-bright); opacity: 0; transition: opacity 0.2s ease; }
     .service-item:hover .service-hover-caption { opacity: 1; }
 
@@ -277,11 +278,11 @@
     .letter-box { background: var(--c-surface); border: 1px solid var(--line); border-left: 2px solid var(--c-olive); padding: 1.35rem; display: grid; gap: 0.8rem; font-size: 0.94rem; color: var(--muted); }
     .letter-box strong { color: var(--c-ink); }
     .flip-wrap { perspective: 1000px; }
-    .flip-card { width: 100%; aspect-ratio: 1.65 / 1; position: relative; transform-style: preserve-3d; transition: transform 0.72s var(--ease-out); cursor: pointer; touch-action: manipulation; }
+    .flip-card { width: 100%; aspect-ratio: 1.65 / 1; position: relative; transform-style: preserve-3d; transition: transform 0.72s var(--ease-out); cursor: pointer; touch-action: manipulation; border-radius: 16px; }
     .flip-card.is-flipped { transform: rotateY(180deg); }
-    .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 2px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-strong); overflow: hidden; }
+    .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line-strong); overflow: hidden; }
     .face.front { background: linear-gradient(90deg, rgba(7, 7, 8, 0.78) 0%, rgba(7, 7, 8, 0.42) 52%, rgba(29, 34, 18, 0.48) 100%), url('buttelfly.jpg') center / cover no-repeat; color: var(--c-ink); border-color: var(--line-olive); }
-    .card-logo-badge { height: 42px; width: auto; object-fit: contain; opacity: 0.96; }
+    .card-logo-badge { height: 42px; width: auto; object-fit: contain; opacity: 0.96; border-radius: 6px; }
     .face.back { background: linear-gradient(160deg, var(--c-surface-2), var(--page-bg)); color: var(--c-ink); transform: rotateY(180deg); }
     .hint { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 0.7rem; }
 
@@ -304,6 +305,10 @@
       .nav-toggle { display: inline-flex; }
     }
 
+    @media (max-width: 960px) {
+      .tools-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 900px) {
       .hero { min-height: auto; padding: 2.4rem 0 2.5rem; }
       .hero-top { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -311,6 +316,8 @@
       .hero-quote { text-align: left; border-right: 0; border-left: 1px solid var(--c-olive); padding-right: 0; padding-left: 0.9rem; }
       .direction-strip, .metrics { grid-template-columns: 1fr 1fr; }
       .about-grid, .two-col, .cherry-box, .cherry-script-grid, .letter-grid, .aetheris-art-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .service-item { min-width: 0; padding: 0.95rem; }
     }
 
     @media (max-width: 760px) {
@@ -331,6 +338,10 @@
       .video-thumb-btn { flex: 0 0 112px; max-width: 124px; }
       .video-thumb-box { max-height: 50px; }
       .hero-actions .btn, .cta-actions .btn { flex: 1 1 auto; }
+    }
+
+    @media (max-width: 440px) {
+      .services-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -939,9 +950,10 @@
             </div>
             <div class="face back">
               <span style="font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-olive);">Contacto &amp; Enlaces</span>
-              <div>
-                <p style="font-weight: 700; word-break: break-word;">artemisdiartstudio@gmail.com</p>
-                <p style="font-size: 0.85rem; color: var(--muted);">
+              <div style="display: grid; gap: 0.25rem;">
+                <p style="font-weight: 700; word-break: break-word;">CHERRY FILMS MX: cherryfilmsmx@gmail.com</p>
+                <p style="font-size: 0.85rem; color: var(--muted); word-break: break-word;">Personal: palomomario12@gmail.com</p>
+                <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem;">
                   <a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener" style="text-decoration: underline;">Instagram</a> ·
                   <a href="https://vimeo.com/1256591938?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener" style="text-decoration: underline;">Vimeo Reel</a>
                 </p>
@@ -960,8 +972,9 @@
       <p class="kicker">¿Tienes un proyecto?</p>
       <h2>Hagamos algo que deje marca.</h2>
       <div class="cta-actions">
-        <a class="btn" href="mailto:artemisdiartstudio@gmail.com">Escribir por correo ↗</a>
-        <button type="button" class="btn ghost" id="copyEmailBtn">Copiar correo</button>
+        <a class="btn" href="mailto:cherryfilmsmx@gmail.com">Escribir a CHERRY FILMS MX ↗</a>
+        <a class="btn ghost" href="mailto:palomomario12@gmail.com">Correo personal ↗</a>
+        <button type="button" class="btn ghost" id="copyEmailBtn">Copiar correo productora</button>
         <a class="btn ghost" href="https://vimeo.com/1256591938?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Ver Reel en Vimeo ↗</a>
       </div>
       <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
@@ -973,7 +986,7 @@
       <img src="CherryFilmsMx_logo.png" alt="" class="footer-logo-mark" onerror="this.style.display='none'" />
       © 2026 Mario A. Palomo D. · Director Creativo · CHERRY FILMS MX
     </span>
-    <span><a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> · <a href="mailto:artemisdiartstudio@gmail.com">Correo</a></span>
+    <span><a href="https://www.instagram.com/artemisdi_art" target="_blank" rel="noopener">@artemisdi_art</a> · <a href="mailto:cherryfilmsmx@gmail.com">Correo</a></span>
   </footer>
 
   <script>
@@ -1560,11 +1573,11 @@
       }
     });
 
-    const copyEmailBtn = document.getElementById('copyEmailBtn'), copyStatus = document.getElementById('copyStatus'), emailValue = 'artemisdiartstudio@gmail.com';
+    const copyEmailBtn = document.getElementById('copyEmailBtn'), copyStatus = document.getElementById('copyStatus'), emailValue = 'cherryfilmsmx@gmail.com';
     copyEmailBtn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(emailValue); copyEmailBtn.textContent = 'Copiado ✓'; copyStatus.textContent = `${emailValue} copiado al portapapeles.`; }
       catch { copyStatus.textContent = `Correo: ${emailValue}`; }
-      setTimeout(() => { copyEmailBtn.textContent = 'Copiar correo'; }, 2400);
+      setTimeout(() => { copyEmailBtn.textContent = 'Copiar correo productora'; }, 2400);
     });
 
     document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
@@ -1588,8 +1601,9 @@
     const moveNavIndicator = (targetEl) => {
       if (!navPill || !navIndicator || !targetEl || window.innerWidth <= 980) return;
       const pillRect = navPill.getBoundingClientRect(), linkRect = targetEl.getBoundingClientRect();
-      navIndicator.style.width = `${linkRect.width}px`;
-      navIndicator.style.transform = `translateX(${linkRect.left - pillRect.left}px)`;
+      const left = linkRect.left - pillRect.left + navPill.scrollLeft;
+      navIndicator.style.width = `${Math.round(linkRect.width)}px`;
+      navIndicator.style.transform = `translate3d(${Math.round(left)}px, 0, 0)`;
     };
 
     const setActiveNav = (key) => {
@@ -1613,14 +1627,23 @@
       if (currentKey !== activeNavKey) setActiveNav(currentKey);
     };
 
+    const syncNavIndicatorNow = () => {
+      moveNavIndicator(navItems.find((l) => l.dataset.nav === activeNavKey) || navItems[0]);
+    };
+
     window.addEventListener('scroll', syncActiveSection, { passive: true });
     window.addEventListener('resize', () => {
-      moveNavIndicator(navItems.find((l) => l.dataset.nav === activeNavKey) || navItems[0]);
+      syncNavIndicatorNow();
       if (imageModal.classList.contains('is-open') && activeImageKey) renderImageModalCanvas(activeImageKey);
       resetMobileViewportOffset();
     }, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavIndicatorNow);
+    }
+    window.addEventListener('load', syncNavIndicatorNow, { once: true });
     document.querySelectorAll('[data-filter-jump]').forEach((link) => link.addEventListener('click', () => { const btn = document.querySelector(`.filter-btn[data-filter="${link.dataset.filterJump}"]`); if (btn) btn.click(); }));
     setActiveNav('inicio');
+    requestAnimationFrame(() => requestAnimationFrame(syncNavIndicatorNow));
   </script>
 </body>
 </html>
