@@ -118,6 +118,7 @@
     .tools-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.45rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .chip { padding: 0.32rem 0.65rem; background: var(--c-surface); border: 1px solid var(--line); font-size: 0.78rem; color: var(--c-ink); }
+    .tools-group .chip { font-size: 0.74rem; padding: 0.28rem 0.58rem; white-space: nowrap; }
 
     .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-top: 2rem; }
     .metric { background: var(--c-surface); border: 1px solid var(--line); padding: 1.1rem; }
@@ -157,9 +158,11 @@
     .service-item p { font-size: 0.84rem; color: var(--muted); }
     .service-hover-preview { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s var(--ease-out); pointer-events: none; z-index: 1; }
     .service-item:hover .service-hover-preview,
-    .service-item:focus-visible .service-hover-preview { opacity: 0.3; }
-    .service-hover-preview video, .service-hover-preview canvas { width: 100%; height: 100%; object-fit: cover; }
-    .service-hover-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,0.58) 0%, rgba(11,11,12,0.92) 100%); }
+    .service-item:focus-visible .service-hover-preview { opacity: 1; }
+    .service-hover-preview video,
+    .service-hover-preview canvas,
+    .service-hover-preview img { width: 100%; height: 100%; object-fit: cover; filter: brightness(1.1) contrast(1.08); }
+    .service-hover-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,0.1) 0%, rgba(11,11,12,0.55) 100%); }
     .service-hover-caption { position: relative; z-index: 3; margin-top: 0.65rem; font-size: 0.7rem; color: var(--c-olive-bright); opacity: 0; transition: opacity 0.2s ease; }
     .service-item:hover .service-hover-caption { opacity: 1; }
 
@@ -442,18 +445,37 @@
           <p class="kicker">Sobre mí</p>
           <h2>Dirección creativa que se ve, se entiende y se recuerda.</h2>
           <p class="about-copy">
-            Como Director Creativo dirigí el documental de <strong>FRAME 2026</strong> para <strong>UTMSLP</strong> y <strong>CEART SLP</strong>, además de <strong>4 mini cortos para FRAME</strong> (con un <strong>1.er lugar / ganador</strong> y un <strong>3.er lugar</strong>). También he liderado pilotos animados (<strong>NUEVE9TV</strong> 2022–2023, <strong>UTMSLP BIS</strong> 2023 y <strong>Fundación ELIC</strong> 2026), participado en 2026 con <strong>3 ilustraciones</strong> para un libro de inclusión social de distribución estatal (2027) y trabajado en publicidad visual y 3D freelance desde 2020.
+            Como Director Creativo dirigí el documental de <strong>FRAME 2026</strong> para <strong>UTMSLP</strong> y <strong>CEART SLP</strong>, además de <strong>4 mini cortos para FRAME</strong> (con un <strong>1.er lugar / ganador</strong> y un <strong>3.er lugar</strong>). También he liderado pilotos animados (<strong>NUEVE9TV</strong> 2022–2023, <strong>UTMSLP BIS</strong> 2023 y <strong>Fundación ELIC</strong> 2026), participado en 2026 con <strong>4 ilustraciones</strong> para un libro de inclusión social de distribución estatal (2027) y trabajado en publicidad visual y 3D freelance desde 2020.
           </p>
         </div>
 
         <div class="tools-group">
           <div>
             <p class="tools-label">Animación &amp; Post</p>
-            <div class="chips"><span class="chip">Toon Boom Harmony</span><span class="chip">Photoshop</span><span class="chip">Premiere</span><span class="chip">Storyboard &amp; BGs</span></div>
+            <div class="chips">
+              <span class="chip">Toon Boom Harmony</span>
+              <span class="chip">Photoshop</span>
+              <span class="chip">Illustrator</span>
+              <span class="chip">Clip Studio</span>
+              <span class="chip">Premiere</span>
+              <span class="chip">Scenarist</span>
+              <span class="chip">Storyboard &amp; BGs</span>
+            </div>
           </div>
           <div>
-            <p class="tools-label">3D &amp; Cine</p>
-            <div class="chips"><span class="chip">Maya Autodesk</span><span class="chip">Cut-Out &amp; Puppet</span><span class="chip">Cine · CANACINE</span><span class="chip">TSU Animación</span></div>
+            <p class="tools-label">3D, Cine &amp; Flujo</p>
+            <div class="chips">
+              <span class="chip">Maya Autodesk</span>
+              <span class="chip">Cut-Out &amp; Puppet</span>
+              <span class="chip">Canva</span>
+              <span class="chip">Gemini AI</span>
+              <span class="chip">Obsidian</span>
+              <span class="chip">Cine · CANACINE</span>
+              <span class="chip">TSU Animación</span>
+              <span class="chip">CHERRY FILMS MX</span>
+              <span class="chip">FRAME 1.º &amp; 3.º</span>
+              <span class="chip">Inclusión Social (4)</span>
+            </div>
           </div>
         </div>
       </div>
@@ -530,7 +552,7 @@
           <li><span class="step-meta">Documental · FRAME 2026 (UTMSLP &amp; CEART SLP)</span><p>Dirección del equipo y apoyo en coproducción para el documental oficial del evento.</p></li>
           <li><span class="step-meta">Dirección · 4 mini cortos FRAME 2026</span><p>Concepto y narrativa con <strong>1.er lugar (ganador)</strong> y <strong>3.er lugar</strong>.</p></li>
           <li><span class="step-meta">Pilotos · 2022–2023 &amp; 2026</span><p><strong>Fundación ELIC</strong> (2026), <strong>NUEVE9TV</strong> (2022–2023) y <strong>UTMSLP BIS</strong> (2023).</p></li>
-          <li><span class="step-meta">Editorial · 2026 (Reparto estatal 2027)</span><p>3 ilustraciones para libro estatal de inclusión social.</p></li>
+          <li><span class="step-meta">Editorial · 2026 (Reparto estatal 2027)</span><p>4 ilustraciones para libro estatal de inclusión social.</p></li>
         </ul>
         <div class="compact-badges" aria-label="Encuentros y reconocimientos">
           <span class="chip">EFD Studios MX</span><span class="chip">MEXAV 2.ª Ed.</span><span class="chip">Ideatoon / Pixelatl</span><span class="chip">Contraportada cómic ind.</span>
@@ -847,11 +869,19 @@
         </article>
 
         <article class="card" data-category="editorial">
-          <div class="media-slot media-draft"><span class="slot-code">07 · EDITORIAL</span><strong>Inclusión Social</strong><span>3 ilustraciones · 2027</span></div>
+          <div class="media-slot" style="padding: 0; background: #070708;">
+            <img src="Ilustraci%C3%B3n01.jpg" alt="Ilustración 01 — Inclusión Social" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          </div>
           <div class="card-body">
             <div class="card-top"><span class="asset-tag">Editorial · 2026–2027</span></div>
             <h3>Ilustraciones Inclusión Social</h3>
-            <p>Ilustraciones desarrolladas en 2026 para publicación estatal.</p>
+            <p>4 ilustraciones (01–04) desarrolladas para publicación estatal.</p>
+            <div class="card-actions">
+              <button type="button" class="card-expand-btn" data-art-key="inclusion_01" data-art-title="Ilustración 01 — Inclusión Social">01</button>
+              <button type="button" class="card-mini-btn" data-art-key="inclusion_02" data-art-title="Ilustración 02 — Inclusión Social">02</button>
+              <button type="button" class="card-mini-btn" data-art-key="inclusion_03" data-art-title="Ilustración 03 — Inclusión Social">03</button>
+              <button type="button" class="card-mini-btn" data-art-key="inclusion_04" data-art-title="Ilustración 04 — Inclusión Social">04</button>
+            </div>
           </div>
         </article>
       </div>
@@ -1162,7 +1192,11 @@
       bg_line: ['BGSlineBG2.jpg'],
       bg_sketch_barco: ['Bg2Sketchbarco.jpg'],
       cine_172: ['IMG-20260912-WA0172.jpg'],
-      cine_208: ['20260910_201208(1).jpg']
+      cine_208: ['20260910_201208(1).jpg'],
+      inclusion_01: ['Ilustraci%C3%B3n01.jpg', 'Ilustracion01.jpg'],
+      inclusion_02: ['Ilustraci%C3%B3n02.jpg', 'Ilustracion02.jpg'],
+      inclusion_03: ['Ilustraci%C3%B3n03.jpg', 'Ilustracion03.jpg'],
+      inclusion_04: ['Ilustraci%C3%B3n04.jpg', 'Ilustracion04.jpg']
     };
     const loadedArt = {};
 
@@ -1337,6 +1371,8 @@
         { type: 'image', artKey: 'bg_sketch_barco', title: 'Bg2Sketchbarco.jpg', note: 'Boceto de fondo (barco) · CHERRY FILMS MX.' }
       ]},
       rigging: { code: '03 · RIGGING 2D', title: 'Rigging 2D', desc: 'Sistemas Cut-Out y Puppet en Toon Boom Harmony.', items: [
+        { type: 'video', vimeoId: '1114577224', title: 'Rigging 2D · Pieza 01', note: 'Sistema Cut-Out / Puppet y pruebas de articulación en Harmony.' },
+        { type: 'video', vimeoId: '1114546411', title: 'Rigging 2D · Pieza 02', note: 'Control de deformadores, jerarquía y movimiento en Harmony.' },
         { type: 'video', vimeoId: '1256577030', title: 'Piloto Fundación ELIC (2026)', note: 'Aplicación de pipeline 2D y control de personajes.' },
         { type: 'image', artKey: 'characters', title: 'Cefiro, Luneth, Taro, Giberth', note: 'Referencia de personajes para rigging.' }
       ]},
