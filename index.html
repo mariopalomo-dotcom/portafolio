@@ -42,22 +42,26 @@
     .scroll-track { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.06); z-index: 120; pointer-events: none; }
     .scroll-line { height: 100%; width: 0; background: var(--c-olive-bright); transition: width 0.08s linear; }
 
-    nav { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(11, 11, 12, 0.86); border-bottom: 1px solid var(--line); }
+    /* NavMenu estilo píldora translúcida + submenú */
+    nav, .nav-menu { position: sticky; top: 0; z-index: 100; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(11, 11, 12, 0.78); border-bottom: 1px solid var(--line); }
     .nav-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 60px; padding: 0.45rem 0; }
     .brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; justify-self: start; }
     .brand span { color: var(--c-olive-bright); }
 
-    .nav-pill { position: relative; display: flex; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem; justify-self: center; max-width: 100%; overflow: hidden; }
+    .nav-pill { position: relative; display: flex; align-items: center; background: rgba(255,255,255,0.05); border: 1px solid var(--line-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 999px; padding: 0.22rem; justify-self: center; max-width: 100%; overflow: visible; }
     .nav-indicator { position: absolute; top: 0.22rem; left: 0; height: calc(100% - 0.44rem); border-radius: 999px; background: var(--c-olive); transition: transform 0.32s var(--ease-out), width 0.32s var(--ease-out); pointer-events: none; z-index: 0; will-change: transform, width; }
-    .nav-links { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.1rem; }
+    .nav-links { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
     .nav-item { position: relative; }
     .nav-links > .nav-item > a { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.4rem 0.72rem; border-radius: 999px; font-size: 0.79rem; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color 0.2s ease; }
     .nav-links > .nav-item > a:hover, .nav-links > .nav-item > a.is-active { color: #0b0b0c; }
 
-    .nav-dropdown { position: absolute; top: calc(100% + 0.5rem); left: 50%; transform: translateX(-50%) translateY(6px); min-width: 210px; background: var(--c-surface-2); border: 1px solid var(--line-strong); padding: 0.45rem; display: grid; gap: 0.15rem; opacity: 0; pointer-events: none; transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); z-index: 110; }
-    .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .nav-sub-trigger { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.4rem 0.75rem; border: 0; border-radius: 999px; background: transparent; font-size: 0.79rem; font-weight: 600; color: var(--muted); white-space: nowrap; cursor: pointer; transition: color 0.2s ease, background 0.2s ease; }
+    .nav-sub-trigger:hover, .nav-sub-trigger[aria-expanded="true"] { color: var(--c-ink); background: rgba(255,255,255,0.07); }
+
+    .nav-dropdown { position: absolute; top: calc(100% + 0.65rem); left: 50%; transform: translateX(-50%) translateY(6px); min-width: 210px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(23, 24, 27, 0.96); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.45rem; display: grid; gap: 0.15rem; opacity: 0; pointer-events: none; transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out); z-index: 110; }
+    .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown, .nav-item.has-sub.is-open .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
     .nav-dropdown-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); padding: 0.25rem 0.55rem; }
-    .nav-dropdown a { display: flex; justify-content: space-between; padding: 0.45rem 0.55rem; font-size: 0.8rem; color: var(--c-ink); border-radius: 2px; }
+    .nav-dropdown a { display: flex; justify-content: space-between; padding: 0.45rem 0.55rem; font-size: 0.8rem; color: var(--c-ink); border-radius: 6px; }
     .nav-dropdown a:hover { background: rgba(143, 163, 74, 0.16); color: var(--c-olive-bright); }
 
     .nav-right { display: flex; align-items: center; gap: 0.45rem; justify-self: end; }
@@ -223,6 +227,18 @@
     .card-mini-btn, .card-expand-btn { background: var(--c-surface-2); border: 1px solid var(--line); padding: 0.32rem 0.6rem; font-size: 0.74rem; cursor: pointer; }
     .card-expand-btn { border-color: var(--line-olive); color: var(--c-olive-bright); }
 
+    /* Transición Masked Window al filtrar Selección de piezas (#proyectos) */
+    #proyectos .cards { position: relative; transform-origin: center top; will-change: clip-path, opacity, transform; }
+    #proyectos .cards.is-mask-out { opacity: 0; transform: translateY(10px) scale(0.985); clip-path: inset(0 0 100% 0 round 12px); transition: clip-path 0.28s cubic-bezier(0.7, 0, 0.84, 0), opacity 0.22s ease, transform 0.28s cubic-bezier(0.7, 0, 0.84, 0); }
+    #proyectos .cards.is-mask-in { animation: projectsMaskReveal 0.56s var(--ease-out) forwards; }
+    @keyframes projectsMaskReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(0.985); clip-path: inset(12% 4% 88% 4% round 16px); }
+      55% { opacity: 1; clip-path: inset(0% 0% 0% 0% round 10px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0% 0% 0% 0% round 0px); }
+    }
+    #proyectos .cards.is-mask-in::after { content: ''; position: absolute; inset: 0; pointer-events: none; border: 1px solid var(--line-olive); border-radius: 10px; opacity: 0; animation: projectsMaskFrame 0.56s var(--ease-out) forwards; }
+    @keyframes projectsMaskFrame { 0% { opacity: 0.9; } 70% { opacity: 0.45; } 100% { opacity: 0; } }
+
     .mini-player { position: fixed; right: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px)); background: var(--c-surface); border: 1px solid var(--line-olive); z-index: 150; display: none; box-shadow: 0 18px 40px rgba(0,0,0,0.65); }
     .mini-player.is-open { display: block; }
     .mini-player-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--line); background: var(--c-surface-2); }
@@ -250,6 +266,27 @@
     .discipline-tabs-left { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .fullscreen-note { font-size: 0.74rem; color: var(--muted); }
     .discipline-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; padding: 1.15rem 1.25rem; }
+
+    /* Liquid Glass Carousel dentro del modal de Disciplinas */
+    .liquid-carousel-wrap { padding: 1.5rem 0 1.25rem; display: grid; gap: 1.15rem; overflow: hidden; user-select: none; }
+    .liquid-stage { position: relative; width: 100%; height: clamp(260px, 46dvh, 420px); display: flex; align-items: center; justify-content: center; perspective: 1100px; transform-style: preserve-3d; overflow: hidden; cursor: grab; }
+    .liquid-stage:active { cursor: grabbing; }
+    .liquid-slide { position: absolute; width: min(560px, 72vw); height: 100%; border-radius: 18px; overflow: hidden; border: 1px solid rgba(245, 243, 240, 0.14); background: #070708; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); transition: transform 0.6s var(--ease-out), opacity 0.5s var(--ease-out), filter 0.5s var(--ease-out), border-color 0.3s ease; will-change: transform, opacity; }
+    .liquid-slide.is-center { border-color: var(--line-olive); z-index: 5; cursor: default; }
+    .liquid-slide img, .liquid-slide video, .liquid-slide canvas, .liquid-slide iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+    .liquid-slide canvas { object-fit: contain; background: #070708; }
+    .liquid-slide-action { position: absolute; bottom: 12px; right: 12px; z-index: 4; background: rgba(11, 11, 12, 0.82); backdrop-filter: blur(8px); border: 1px solid var(--line-olive); color: var(--c-olive-bright); padding: 0.32rem 0.68rem; font-size: 0.72rem; font-weight: 700; border-radius: 999px; cursor: pointer; }
+    .liquid-hud { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 0 1.5rem; }
+    .liquid-meta { display: grid; gap: 0.18rem; min-width: 0; }
+    .liquid-kicker { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--c-olive-bright); font-weight: 700; }
+    .liquid-title { font-family: 'Syne', sans-serif; font-size: clamp(1.35rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.05; color: var(--c-ink); }
+    .liquid-note { font-size: 0.82rem; color: var(--muted); }
+    .liquid-controls { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .liquid-progress { width: 64px; height: 2px; background: rgba(245, 243, 240, 0.16); position: relative; overflow: hidden; }
+    .liquid-progress-bar { position: absolute; inset: 0 auto 0 0; background: var(--c-olive-bright); transition: width 0.35s var(--ease-out); }
+    .liquid-counter { font-family: ui-monospace, monospace; font-size: 0.76rem; color: var(--muted); min-width: 48px; text-align: right; }
+    .liquid-nav-btn { width: 34px; height: 34px; border-radius: 999px; background: var(--c-surface); border: 1px solid var(--line-strong); color: var(--c-ink); cursor: pointer; display: grid; place-items: center; transition: border-color 0.2s ease, color 0.2s ease; }
+    .liquid-nav-btn:hover { border-color: var(--c-olive-bright); color: var(--c-olive-bright); }
 
     .video-stage-layout { padding: 1.15rem 1.25rem; display: grid; gap: 0.85rem; }
     .video-stage-main { background: var(--c-surface); border: 1px solid var(--line); overflow: hidden; }
@@ -341,6 +378,8 @@
       .video-thumb-btn { flex: 0 0 112px; max-width: 124px; }
       .video-thumb-box { max-height: 50px; }
       .hero-actions .btn, .cta-actions .btn { flex: 1 1 auto; }
+      .liquid-slide { width: 82vw; }
+      .liquid-hud { flex-direction: column; align-items: flex-start; padding: 0 1rem; }
     }
 
     @media (max-width: 440px) {
@@ -351,20 +390,22 @@
 <body data-protected="true">
   <div class="scroll-track" aria-hidden="true"><div class="scroll-line" id="scrollLine"></div></div>
 
-  <nav aria-label="Navegación principal">
+  <nav class="nav-menu" aria-label="Navegación principal">
     <div class="wrap nav-inner">
       <a class="brand" href="#inicio">MARIO A. PALOMO D. <span>· DIR. CREATIVO</span></a>
       <div class="nav-pill" id="navPill">
         <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-        <div class="nav-links" id="navLinks">
-          <div class="nav-item"><a href="#inicio" data-nav="inicio">Inicio</a></div>
-          <div class="nav-item"><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a></div>
-          <div class="nav-item"><a href="#trayectoria" data-nav="trayectoria">Formación</a></div>
-          <div class="nav-item"><a href="#servicios" data-nav="servicios">Disciplinas</a></div>
-          <div class="nav-item"><a href="#cherry-films" data-nav="cherry-films">CHERRY FILMS MX</a></div>
-          <div class="nav-item">
-            <a href="#proyectos" data-nav="proyectos">Proyectos ▾</a>
-            <div class="nav-dropdown" role="menu">
+        <ul class="nav-links" id="navLinks">
+          <li class="nav-item"><a href="#inicio" data-nav="inicio">Inicio</a></li>
+          <li class="nav-item"><a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a></li>
+          <li class="nav-item"><a href="#trayectoria" data-nav="trayectoria">Formación</a></li>
+          <li class="nav-item"><a href="#servicios" data-nav="servicios">Disciplinas</a></li>
+          <li class="nav-item"><a href="#cherry-films" data-nav="cherry-films">CHERRY FILMS MX</a></li>
+          <li class="nav-item has-sub">
+            <button type="button" class="nav-sub-trigger" aria-expanded="false" aria-controls="navSubmenu">
+              Proyectos <span aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown" id="navSubmenu" role="menu">
               <span class="nav-dropdown-label">Líneas y piezas</span>
               <a href="#proyectos" data-filter-jump="all">Todos los proyectos <span>↗</span></a>
               <a href="#cherry-films" data-filter-jump="cherry">CHERRY FILMS MX <span>↗</span></a>
@@ -372,8 +413,8 @@
               <a href="#cherry-guion">Cortometraje (Guion) <span>↗</span></a>
               <a href="#proyectos" data-filter-jump="editorial">Editorial 2027 <span>↗</span></a>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
       <div class="nav-right">
         <a class="btn nav-cta" href="#contacto">Contacto</a>
@@ -1037,6 +1078,28 @@
       });
     }
 
+    const subItem = document.querySelector('.nav-item.has-sub');
+    const subTrigger = document.querySelector('.nav-sub-trigger');
+    if (subItem && subTrigger) {
+      const setSubOpen = (open) => {
+        subItem.classList.toggle('is-open', open);
+        subTrigger.setAttribute('aria-expanded', String(open));
+      };
+      subTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSubOpen(!subItem.classList.contains('is-open'));
+      });
+      document.addEventListener('click', (e) => {
+        if (!subItem.contains(e.target)) setSubOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setSubOpen(false);
+      });
+      subItem.querySelectorAll('.nav-dropdown a').forEach((a) => {
+        a.addEventListener('click', () => setSubOpen(false));
+      });
+    }
+
     const resetMobileViewportOffset = () => {
       if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
       document.documentElement.scrollLeft = 0;
@@ -1458,41 +1521,162 @@
       });
     };
 
-    const renderDisciplineGallery = () => {
-      const data = disciplineData[currentDisciplineKey];
-      if (!data) return;
-      disciplineModalCode.textContent = data.code; disciplineModalTitle.textContent = data.title; disciplineModalDesc.textContent = data.desc;
-      const filtered = data.items.filter((item) => currentMediaFilter === 'all' || item.type === currentMediaFilter);
+    const renderLiquidCarousel = (items) => {
+      disciplineGallery.className = 'liquid-carousel-wrap';
+      let currentIdx = 0;
 
-      if (currentMediaFilter === 'video' && filtered.length > 0) {
-        renderVideoStage(filtered);
-        return;
-      }
+      const formatNum = (n) => String(n).padStart(2, '0');
 
-      disciplineGallery.className = 'discipline-gallery';
-      disciplineGallery.innerHTML = filtered.map((item, i) => {
-        let mediaHtml = '', actionHtml = '';
+      const buildMedia = (item, i) => {
         if (item.type === 'video' && item.vimeoId) {
-          mediaHtml = `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=1&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>`;
-          actionHtml = `<button type="button" class="card-expand-btn" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">Ampliar reproductor</button>`;
-        } else if (item.type === 'video' && item.localVideo) {
-          mediaHtml = `<video src="${item.localVideo}" controls controlsList="nodownload nofullscreen" disablePictureInPicture muted playsinline preload="metadata"></video>`;
-        } else if (item.artKey) {
-          mediaHtml = `<canvas data-gallery-art="${item.artKey}" data-gallery-idx="${i}" width="640" height="400"></canvas>`;
-          actionHtml = `<button type="button" class="card-expand-btn" data-art-key="${item.artKey}" data-art-title="${item.title}">Ampliar</button>`;
-        } else {
-          mediaHtml = `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
+          return `<iframe src="https://player.vimeo.com/video/${item.vimeoId}?badge=0&autopause=1&player_id=0&app_id=58479" title="${item.title}" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>`;
         }
-        return `<article class="gallery-item"><div class="gallery-media">${mediaHtml}</div><div class="gallery-body"><span class="gallery-type">${item.type === 'video' ? 'Video' : 'Imagen'}</span><h4>${item.title}</h4><p>${item.note}</p>${actionHtml ? `<div class="gallery-actions">${actionHtml}</div>` : ''}</div></article>`;
-      }).join('');
+        if (item.type === 'video' && item.localVideo) {
+          return `<video src="${item.localVideo}" controls controlsList="nodownload nofullscreen" disablePictureInPicture muted playsinline preload="metadata"></video>`;
+        }
+        if (item.artKey) {
+          return `<canvas data-gallery-art="${item.artKey}" data-gallery-idx="${i}" width="960" height="600"></canvas>`;
+        }
+        return `<img src="${item.src}" alt="${item.title}" loading="lazy" />`;
+      };
+
+      const buildAction = (item) => {
+        if (item.type === 'video' && item.vimeoId) {
+          return `<button type="button" class="liquid-slide-action" data-vimeo-id="${item.vimeoId}" data-vimeo-title="${item.title}">⤢ Modal</button>`;
+        }
+        if (item.artKey) {
+          return `<button type="button" class="liquid-slide-action" data-art-key="${item.artKey}" data-art-title="${item.title}">⤢ Ampliar</button>`;
+        }
+        return '';
+      };
+
+      disciplineGallery.innerHTML = `
+        <div class="liquid-stage" id="liquidStage">
+          ${items.map((item, i) => `
+            <div class="liquid-slide" data-slide-idx="${i}">
+              ${buildMedia(item, i)}
+              ${buildAction(item)}
+            </div>
+          `).join('')}
+        </div>
+        <div class="liquid-hud">
+          <div class="liquid-meta">
+            <span class="liquid-kicker" id="liquidKicker">${items[0].type === 'video' ? 'VIDEO' : 'IMAGEN'}</span>
+            <strong class="liquid-title" id="liquidTitle">${items[0].title}</strong>
+            <span class="liquid-note" id="liquidNote">${items[0].note}</span>
+          </div>
+          <div class="liquid-controls">
+            <div class="liquid-progress"><div class="liquid-progress-bar" id="liquidProgressBar"></div></div>
+            <span class="liquid-counter" id="liquidCounter">01 / ${formatNum(items.length)}</span>
+            <button type="button" class="liquid-nav-btn" id="liquidPrev" aria-label="Anterior">←</button>
+            <button type="button" class="liquid-nav-btn" id="liquidNext" aria-label="Siguiente">→</button>
+          </div>
+        </div>
+      `;
+
+      const slides = Array.from(disciplineGallery.querySelectorAll('.liquid-slide'));
+      const stage = document.getElementById('liquidStage');
+
+      const updateSlides = () => {
+        const total = items.length;
+        slides.forEach((slide, i) => {
+          let offset = i - currentIdx;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+
+          const abs = Math.abs(offset);
+          const isCenter = offset === 0;
+          slide.classList.toggle('is-center', isCenter);
+
+          if (abs > 2) {
+            slide.style.opacity = '0';
+            slide.style.pointerEvents = 'none';
+            slide.style.transform = `translate3d(${offset * 120}%, 0, -400px) scale(0.6)`;
+            return;
+          }
+
+          const translateX = offset * 68;
+          const translateZ = isCenter ? 0 : -abs * 150;
+          const rotateY = offset * -24;
+          const scale = isCenter ? 1 : abs === 1 ? 0.8 : 0.64;
+          const opacity = isCenter ? 1 : abs === 1 ? 0.68 : 0.34;
+          const blur = isCenter ? 0 : abs === 1 ? 0.5 : 1.5;
+
+          slide.style.opacity = String(opacity);
+          slide.style.pointerEvents = 'auto';
+          slide.style.zIndex = String(10 - abs);
+          slide.style.filter = `blur(${blur}px)`;
+          slide.style.transform = `translate3d(${translateX}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        });
+
+        const active = items[currentIdx];
+        document.getElementById('liquidKicker').textContent = active.type === 'video' ? 'VIDEO' : 'IMAGEN';
+        document.getElementById('liquidTitle').textContent = active.title;
+        document.getElementById('liquidNote').textContent = active.note;
+        document.getElementById('liquidCounter').textContent = `${formatNum(currentIdx + 1)} / ${formatNum(total)}`;
+        document.getElementById('liquidProgressBar').style.width = `${((currentIdx + 1) / total) * 100}%`;
+      };
+
+      const go = (dir) => {
+        currentIdx = (currentIdx + dir + items.length) % items.length;
+        updateSlides();
+      };
+
+      slides.forEach((slide, i) => {
+        slide.addEventListener('click', (e) => {
+          if (e.target.closest('.liquid-slide-action')) return;
+          if (i !== currentIdx) { currentIdx = i; updateSlides(); }
+        });
+      });
+
+      document.getElementById('liquidPrev').addEventListener('click', () => go(-1));
+      document.getElementById('liquidNext').addEventListener('click', () => go(1));
+
+      let startX = 0, dragging = false;
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, iframe, video')) return;
+        startX = e.clientX; dragging = true;
+      });
+      stage.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 40) go(diff < 0 ? 1 : -1);
+      });
 
       disciplineGallery.querySelectorAll('video').forEach((v) => lockFullscreen(v));
       disciplineGallery.querySelectorAll('[data-gallery-art]').forEach((c) => {
         const key = c.dataset.galleryArt;
         if (loadedArt[key]) drawContainCanvas(c, loadedArt[key], 'CHERRY FILMS MX');
       });
-      disciplineGallery.querySelectorAll('[data-vimeo-id]').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn.dataset.vimeoId, btn.dataset.vimeoTitle, btn)));
-      disciplineGallery.querySelectorAll('[data-art-key]').forEach((btn) => btn.addEventListener('click', () => openImageModal(btn.dataset.artKey, btn.dataset.artTitle, btn)));
+      disciplineGallery.querySelectorAll('[data-vimeo-id]').forEach((btn) =>
+        btn.addEventListener('click', () => openVideoModal(btn.dataset.vimeoId, btn.dataset.vimeoTitle, btn))
+      );
+      disciplineGallery.querySelectorAll('[data-art-key]').forEach((btn) =>
+        btn.addEventListener('click', () => openImageModal(btn.dataset.artKey, btn.dataset.artTitle, btn))
+      );
+
+      updateSlides();
+    };
+
+    const renderDisciplineGallery = () => {
+      const data = disciplineData[currentDisciplineKey];
+      if (!data) return;
+      disciplineModalCode.textContent = data.code;
+      disciplineModalTitle.textContent = data.title;
+      disciplineModalDesc.textContent = data.desc;
+      const filtered = data.items.filter((item) => currentMediaFilter === 'all' || item.type === currentMediaFilter);
+
+      if (currentMediaFilter === 'video' && filtered.length > 0) {
+        renderVideoStage(filtered);
+        return;
+      }
+      if (filtered.length === 0) {
+        disciplineGallery.className = 'discipline-gallery';
+        disciplineGallery.innerHTML = '<p style="color: var(--muted); padding: 1rem;">No hay archivos en esta categoría.</p>';
+        return;
+      }
+      renderLiquidCarousel(filtered);
     };
 
     const openDisciplineModal = (key, triggerEl) => {
@@ -1616,12 +1800,39 @@
       setTimeout(() => { copyEmailBtn.textContent = 'Copiar correo productora'; }, 2400);
     });
 
-    document.querySelectorAll('.filter-btn[data-filter]').forEach((btn) => {
+    const cardsGrid = document.querySelector('#proyectos .cards');
+    const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
+    let isFiltering = false;
+
+    const applyProjectFilter = (filter) => {
+      document.querySelectorAll('#proyectos .card').forEach((card) => {
+        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+      });
+    };
+
+    filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn[data-filter]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
         const filter = btn.dataset.filter;
-        document.querySelectorAll('.card').forEach((card) => { card.style.display = filter === 'all' || card.dataset.category === filter ? 'flex' : 'none'; });
+        if (btn.classList.contains('active') || isFiltering || !cardsGrid) return;
+
+        isFiltering = true;
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+
+        cardsGrid.classList.remove('is-mask-in');
+        cardsGrid.classList.add('is-mask-out');
+
+        setTimeout(() => {
+          applyProjectFilter(filter);
+
+          cardsGrid.classList.remove('is-mask-out');
+          void cardsGrid.offsetWidth;
+          cardsGrid.classList.add('is-mask-in');
+
+          setTimeout(() => {
+            cardsGrid.classList.remove('is-mask-in');
+            isFiltering = false;
+          }, 580);
+        }, 280);
       });
     });
 
